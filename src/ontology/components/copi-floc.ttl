@@ -240,28 +240,28 @@ copi:COPI_0009007 a owl:Class ;
         "código do local de instalação"@pt-br ;
     skos:altLabel "FL code"@en,
         "código LI"@pt-br ;
-    rdfs:subClassOf iof-constr:PhysicalLocationIdentifier,
+    rdfs:subClassOf iof-constr:Identifier,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009023 ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass copi:COPI_0009001 ] ;
+            owl:onClass copi:COPI_0009009 ] ;
     owl:disjointWith copi:COPI_0009008 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:FunctionalLocationCode" ;
-    rdfs:comment "A physical location identifier that designates exactly one functional location by encoding its place in the facility's hierarchical breakdown, one segment per hierarchy level."@en,
-        "Um identificador de localização física que designa exatamente um local de instalação codificando sua posição na estrutura hierárquica da instalação, um segmento por nível da hierarquia."@pt-br ;
+    rdfs:comment "An identifier that designates exactly one functional location specification by encoding the place of the position in the facility's hierarchical breakdown, one segment per hierarchy level."@en,
+        "Um identificador que designa exatamente uma especificação do local de instalação codificando o lugar da posição na estrutura hierárquica da instalação, um segmento por nível da hierarquia."@pt-br ;
     skos:example "30142.FSGE.FEW.10.01.1 (synthetic)",
         "30234.FSFS.FWSF.10.01.01 (synthetic)" ;
     iof-av:adaptedFrom "CMMS functional-location coding (e.g., SAP PM), aligned with the ISO 14224:2016 taxonomy" ;
-    iof-av:explanatoryNote "Distinct from the equipment tag: the code says WHERE the position sits in the breakdown, the tag says WHAT kind of item is expected there. Both designate the same functional location. ISO 14224 fixes the taxonomy levels, not the code syntax."@en,
-        "Distinto da tag de equipamento: o código diz ONDE a posição está na estrutura, a tag diz QUE tipo de item é esperado ali. Ambos designam o mesmo local de instalação. A ISO 14224 fixa os níveis da taxonomia, não a sintaxe do código."@pt-br ;
+    iof-av:explanatoryNote "Distinct from the equipment tag: the code says WHERE the position sits in the breakdown, the tag says WHAT kind of item is expected there. Both designate the same functional location specification, not the installation site: the superclass is iof:Identifier and not iof:PhysicalLocationIdentifier, which IOF Core defines as an identifier that designates some site. A code issued for a position that is cancelled before construction therefore entails no site. ISO 14224 fixes the taxonomy levels, not the code syntax."@en,
+        "Distinto da tag de equipamento: o código diz ONDE a posição está na estrutura, a tag diz QUE tipo de item é esperado ali. Ambos designam a mesma especificação do local de instalação, e não o sítio de instalação: a superclasse é iof:Identifier e não iof:PhysicalLocationIdentifier, que o IOF Core define como um identificador que designa algum sítio. Um código emitido para uma posição cancelada antes da construção, portanto, não implica sítio algum. A ISO 14224 fixa os níveis da taxonomia, não a sintaxe do código."@pt-br ;
     iof-av:usageNote "ODP-FL v0.8 placed this class under iao:CentrallyRegisteredIdentifier because the CMMS acts as registration authority. IOF Core has no centrally-registered-identifier class; the registry role is left to the deployment."@en ;
-    iof-av:firstOrderLogicAxiom "FunctionalLocationCode(x) → PhysicalLocationIdentifier(x) ∧ ∃!y(FunctionalLocation(y) ∧ identifies(x,y)) ∧ ¬EquipmentTag(x)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'functional location code' then x is a 'physical location identifier' that 'identifies' exactly one 'functional location' and x is not an 'equipment tag'"@en,
-        "se x é um 'código do local de instalação' então x é um 'identificador de localização física' que 'identifica' exatamente um 'local de instalação' e x não é uma 'tag de equipamento'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "FunctionalLocationCode(x) → Identifier(x) ∧ ∃!y(FunctionalLocationSpecification(y) ∧ identifies(x,y)) ∧ ¬EquipmentTag(x)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'functional location code' then x is an 'identifier' that 'identifies' exactly one 'functional location specification' and x is not an 'equipment tag'"@en,
+        "se x é um 'código do local de instalação' então x é um 'identificador' que 'identifica' exatamente uma 'especificação do local de instalação' e x não é uma 'tag de equipamento'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A physical location identifier that designates exactly one functional location by encoding its place in the facility's hierarchical breakdown, one segment per hierarchy level."@en,
-        "Um identificador de localização física que designa exatamente um local de instalação codificando sua posição na estrutura hierárquica da instalação, um segmento por nível da hierarquia."@pt-br .
+    iof-av:naturalLanguageDefinition "An identifier that designates exactly one functional location specification by encoding the place of the position in the facility's hierarchical breakdown, one segment per hierarchy level."@en,
+        "Um identificador que designa exatamente uma especificação do local de instalação codificando o lugar da posição na estrutura hierárquica da instalação, um segmento por nível da hierarquia."@pt-br .
 
 # equipment tag
 copi:COPI_0009008 a owl:Class ;
@@ -269,27 +269,27 @@ copi:COPI_0009008 a owl:Class ;
         "tag de equipamento"@pt-br ;
     skos:altLabel "tag"@en,
         "tag"@pt-br ;
-    rdfs:subClassOf iof-constr:PhysicalLocationIdentifier,
+    rdfs:subClassOf iof-constr:Identifier,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009024 ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass copi:COPI_0009001 ] ;
+            owl:onClass copi:COPI_0009009 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:EquipmentTag" ;
-    rdfs:comment "A physical location identifier that designates exactly one functional location through an industrial naming convention whose prefix encodes the kind of item expected at the position. The tag designates the position, not the equipment installed there."@en,
-        "Um identificador de localização física que designa exatamente um local de instalação por meio de uma convenção industrial de nomenclatura cujo prefixo codifica o tipo de item esperado na posição. A tag designa a posição, não o equipamento ali instalado."@pt-br ;
+    rdfs:comment "An identifier that designates exactly one functional location specification through an industrial naming convention whose prefix encodes the kind of item expected at the position. The tag designates the position as registered, not the equipment installed there."@en,
+        "Um identificador que designa exatamente uma especificação do local de instalação por meio de uma convenção industrial de nomenclatura cujo prefixo codifica o tipo de item esperado na posição. A tag designa a posição como registrada, não o equipamento ali instalado."@pt-br ;
     skos:example "PT-23424 (pressure transmitter position)"@en,
         "XV-23423 (control valve position)"@en ;
-    iof-av:explanatoryNote "Prefix conventions: XV = control valve, PSV = pressure safety valve, PT = pressure transmitter, FT = flow transmitter, LV = level valve. The prefix summarises the functional classification in the specification; it does not replace it."@en,
-        "Convenções de prefixo: XV = válvula de controle, PSV = válvula de segurança de pressão, PT = transmissor de pressão, FT = transmissor de vazão, LV = válvula de nível. O prefixo resume a classificação funcional da especificação; não a substitui."@pt-br ;
+    iof-av:explanatoryNote "Prefix conventions: XV = control valve, PSV = pressure safety valve, PT = pressure transmitter, FT = flow transmitter, LV = level valve. The prefix summarises the functional classification in the specification; it does not replace it. The tag designates the functional location specification, not the installation site (superclass iof:Identifier, not iof:PhysicalLocationIdentifier): a tag issued in a project that is later cancelled entails no site."@en,
+        "Convenções de prefixo: XV = válvula de controle, PSV = válvula de segurança de pressão, PT = transmissor de pressão, FT = transmissor de vazão, LV = válvula de nível. O prefixo resume a classificação funcional da especificação; não a substitui. A tag designa a especificação do local de instalação, e não o sítio de instalação (superclasse iof:Identifier, e não iof:PhysicalLocationIdentifier): uma tag emitida num projeto depois cancelado não implica sítio algum."@pt-br ;
     iof-av:usageNote "When engineers say 'valve XV-23424' they mean 'the item currently installed at the position designated by XV-23424'. That shorthand is captured by the derived relation copi:hasTag, not by making the tag designate the equipment."@en,
         "Quando engenheiros dizem 'válvula XV-23424' querem dizer 'o item atualmente instalado na posição designada por XV-23424'. Essa abreviação é capturada pela relação derivada copi:hasTag, e não fazendo a tag designar o equipamento."@pt-br ;
-    iof-av:firstOrderLogicAxiom "EquipmentTag(x) → PhysicalLocationIdentifier(x) ∧ ∃!y(FunctionalLocation(y) ∧ identifiesLocation(x,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'equipment tag' then x is a 'physical location identifier' that 'identifies location' exactly one 'functional location'"@en,
-        "se x é uma 'tag de equipamento' então x é um 'identificador de localização física' que 'identifica local' de exatamente um 'local de instalação'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "EquipmentTag(x) → Identifier(x) ∧ ∃!y(FunctionalLocationSpecification(y) ∧ identifiesLocation(x,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'equipment tag' then x is an 'identifier' that 'identifies location' exactly one 'functional location specification'"@en,
+        "se x é uma 'tag de equipamento' então x é um 'identificador' que 'identifica local' de exatamente uma 'especificação do local de instalação'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A physical location identifier that designates exactly one functional location through an industrial naming convention whose prefix encodes the kind of item expected at the position. The tag designates the position, not the equipment installed there."@en,
-        "Um identificador de localização física que designa exatamente um local de instalação por meio de uma convenção industrial de nomenclatura cujo prefixo codifica o tipo de item esperado na posição. A tag designa a posição, não o equipamento ali instalado."@pt-br .
+    iof-av:naturalLanguageDefinition "An identifier that designates exactly one functional location specification through an industrial naming convention whose prefix encodes the kind of item expected at the position. The tag designates the position as registered, not the equipment installed there."@en,
+        "Um identificador que designa exatamente uma especificação do local de instalação por meio de uma convenção industrial de nomenclatura cujo prefixo codifica o tipo de item esperado na posição. A tag designa a posição como registrada, não o equipamento ali instalado."@pt-br .
 
 # functional location specification
 copi:COPI_0009009 a owl:Class ;
@@ -413,18 +413,18 @@ copi:COPI_0009023 a owl:ObjectProperty, owl:FunctionalProperty ;
         "identifica"@pt-br ;
     rdfs:subPropertyOf iof-constr:designates ;
     rdfs:domain copi:COPI_0009007 ;
-    rdfs:range copi:COPI_0009001 ;
+    rdfs:range copi:COPI_0009009 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:identifies" ;
-    rdfs:comment "Relation from a functional location code to the single functional location it designates within the facility's hierarchy."@en,
-        "Relação de um código do local de instalação para o único local de instalação que ele designa dentro da hierarquia da instalação."@pt-br ;
+    rdfs:comment "Relation from a functional location code to the single functional location specification it designates within the facility's hierarchy."@en,
+        "Relação de um código do local de instalação para a única especificação do local de instalação que ele designa dentro da hierarquia da instalação."@pt-br ;
     iof-av:explanatoryNote "Specialises iof:designates (unique distinction), which replaces iao:denotes from v0.8."@en ;
-    iof-av:firstOrderLogicAxiom "identifies(x,y) → FunctionalLocationCode(x) ∧ FunctionalLocation(y) ∧ designates(x,y) ∧ ∀z(identifies(x,z) → z = y)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x 'identifies' y then x is a 'functional location code', y is a 'functional location', x 'designates' y, and x identifies nothing other than y"@en,
-        "se x 'identifica' y então x é um 'código do local de instalação', y é um 'local de instalação', x 'designa' y, e x não identifica nada além de y"@pt-br ;
+    iof-av:firstOrderLogicAxiom "identifies(x,y) → FunctionalLocationCode(x) ∧ FunctionalLocationSpecification(y) ∧ designates(x,y) ∧ ∀z(identifies(x,z) → z = y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'identifies' y then x is a 'functional location code', y is a 'functional location specification', x 'designates' y, and x identifies nothing other than y"@en,
+        "se x 'identifica' y então x é um 'código do local de instalação', y é uma 'especificação do local de instalação', x 'designa' y, e x não identifica nada além de y"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation from a functional location code to the single functional location it designates within the facility's hierarchy."@en,
-        "Relação de um código do local de instalação para o único local de instalação que ele designa dentro da hierarquia da instalação."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from a functional location code to the single functional location specification it designates within the facility's hierarchy."@en,
+        "Relação de um código do local de instalação para a única especificação do local de instalação que ele designa dentro da hierarquia da instalação."@pt-br .
 
 # identifies location
 copi:COPI_0009024 a owl:ObjectProperty, owl:FunctionalProperty ;
@@ -433,19 +433,19 @@ copi:COPI_0009024 a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:subPropertyOf iof-constr:designates ;
     owl:inverseOf copi:COPI_0009025 ;
     rdfs:domain copi:COPI_0009008 ;
-    rdfs:range copi:COPI_0009001 ;
+    rdfs:range copi:COPI_0009009 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:identifiesLocation" ;
-    rdfs:comment "Relation from an equipment tag to the single functional location it designates, the position where an item of the kind encoded by the tag prefix is or can be installed."@en,
-        "Relação de uma tag de equipamento para o único local de instalação que ela designa, a posição onde um item do tipo codificado pelo prefixo da tag está ou pode ser instalado."@pt-br ;
-    iof-av:explanatoryNote "Key design decision: the tag designates the functional location (the position), NOT the physical equipment. Tag and equipment are related only through the site, via the copi:hasTag chain."@en,
-        "Decisão de projeto central: a tag designa o local de instalação (a posição), NÃO o equipamento físico. Tag e equipamento se relacionam apenas através do sítio, pela cadeia copi:hasTag."@pt-br ;
-    iof-av:firstOrderLogicAxiom "identifiesLocation(x,y) → EquipmentTag(x) ∧ FunctionalLocation(y) ∧ designates(x,y) ∧ ∀z(identifiesLocation(x,z) → z = y)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x 'identifies location' y then x is an 'equipment tag', y is a 'functional location', x 'designates' y, and x identifies no location other than y"@en,
-        "se x 'identifica local' y então x é uma 'tag de equipamento', y é um 'local de instalação', x 'designa' y, e x não identifica nenhum local além de y"@pt-br ;
+    rdfs:comment "Relation from an equipment tag to the single functional location specification it designates, that of the position where an item of the kind encoded by the tag prefix is or can be installed."@en,
+        "Relação de uma tag de equipamento para a única especificação do local de instalação que ela designa, a da posição onde um item do tipo codificado pelo prefixo da tag está ou pode ser instalado."@pt-br ;
+    iof-av:explanatoryNote "Key design decision: the tag designates the functional location specification (the position as registered), NOT the physical equipment and NOT the installation site. Tag and equipment are related only through the installation site and its specification, via the copi:hasTag chain. The label keeps 'location' in the register sense of 'functional location'."@en,
+        "Decisão de projeto central: a tag designa a especificação do local de instalação (a posição como registrada), NÃO o equipamento físico e NÃO o sítio de instalação. Tag e equipamento se relacionam apenas através do sítio de instalação e da sua especificação, pela cadeia copi:hasTag. O rótulo mantém 'local' no sentido cadastral de 'local de instalação'."@pt-br ;
+    iof-av:firstOrderLogicAxiom "identifiesLocation(x,y) → EquipmentTag(x) ∧ FunctionalLocationSpecification(y) ∧ designates(x,y) ∧ ∀z(identifiesLocation(x,z) → z = y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'identifies location' y then x is an 'equipment tag', y is a 'functional location specification', x 'designates' y, and x identifies no location other than y"@en,
+        "se x 'identifica local' y então x é uma 'tag de equipamento', y é uma 'especificação do local de instalação', x 'designa' y, e x não identifica nenhum local além de y"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation from an equipment tag to the single functional location it designates, the position where an item of the kind encoded by the tag prefix is or can be installed."@en,
-        "Relação de uma tag de equipamento para o único local de instalação que ela designa, a posição onde um item do tipo codificado pelo prefixo da tag está ou pode ser instalado."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from an equipment tag to the single functional location specification it designates, that of the position where an item of the kind encoded by the tag prefix is or can be installed."@en,
+        "Relação de uma tag de equipamento para a única especificação do local de instalação que ela designa, a da posição onde um item do tipo codificado pelo prefixo da tag está ou pode ser instalado."@pt-br .
 
 # location identified by
 copi:COPI_0009025 a owl:ObjectProperty ;
@@ -453,11 +453,11 @@ copi:COPI_0009025 a owl:ObjectProperty ;
         "local identificado por"@pt-br ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:locationIdentifiedBy" ;
-    rdfs:comment "Inverse of 'identifies location': relation from a functional location to the equipment tag that designates it."@en,
-        "Inversa de 'identifica local': relação de um local de instalação para a tag de equipamento que o designa."@pt-br ;
+    rdfs:comment "Inverse of 'identifies location': relation from a functional location specification to the equipment tag that designates it."@en,
+        "Inversa de 'identifica local': relação de uma especificação do local de instalação para a tag de equipamento que a designa."@pt-br ;
     iof-av:isPrimitive false ;
-    iof-av:naturalLanguageDefinition "Inverse of 'identifies location': relation from a functional location to the equipment tag that designates it."@en,
-        "Inversa de 'identifica local': relação de um local de instalação para a tag de equipamento que o designa."@pt-br .
+    iof-av:naturalLanguageDefinition "Inverse of 'identifies location': relation from a functional location specification to the equipment tag that designates it."@en,
+        "Inversa de 'identifica local': relação de uma especificação do local de instalação para a tag de equipamento que a designa."@pt-br .
 
 # has tag
 copi:COPI_0009026 a owl:ObjectProperty ;
