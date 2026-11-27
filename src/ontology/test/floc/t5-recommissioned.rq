@@ -1,0 +1,16 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Recommissioned positions: an in-service period that starts at or after the end
+# of an out-of-service period of the same position. Expected: A, back in 2021.
+SELECT ?position ?backInService WHERE {
+  ?out rdf:type copi:COPI_0009014 ; copi:COPI_0009035 ?position ; copi:COPI_0009046 ?outEnd .
+  ?in rdf:type copi:COPI_0009013 ; copi:COPI_0009035 ?position ; copi:COPI_0009045 ?backInService .
+  FILTER (?backInService >= ?outEnd)
+}
+ORDER BY ?position

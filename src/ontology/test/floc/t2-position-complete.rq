@@ -1,0 +1,17 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Control query (expected: one row): the design-phase position has its code, its
+# tag, its parent and its planned period, so the empty result of t2-no-site.rq
+# is not the result of an empty graph.
+SELECT ?position ?code ?tag ?parent ?planned WHERE {
+  ?code copi:COPI_0009023 ?position ; rdf:type copi:COPI_0009007 .
+  ?tag copi:COPI_0009024 ?position ; rdf:type copi:COPI_0009008 .
+  ?position copi:COPI_0009021 ?parent .
+  ?planned copi:COPI_0009035 ?position ; rdf:type copi:COPI_0009012 .
+}

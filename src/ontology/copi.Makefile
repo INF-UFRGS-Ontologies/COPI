@@ -90,3 +90,16 @@ copi-floc.ttl: $(COMPONENTSDIR)/copi-floc.ttl
 
 .PHONY: modules
 modules: $(MODULE_PRODUCTS)
+
+# ----------------------------------------
+# copi-floc module tests (regression)
+# ----------------------------------------
+# Profile and HermiT on copi-floc, copi-floc + lifecycle and both with
+# copi-core v2; the design-phase, required-function, site-is-not-a-bearer and
+# lifecycle scenarios; the competency queries. Test ABoxes live in test/floc/,
+# are imported by no component and appear in no release artefact. The checks
+# that need the generated component copi-floc-functions are skipped, and said
+# to be, while it has not been generated.
+.PHONY: test-floc
+test-floc: | $(TMPDIR)
+	ROBOT="$(ROBOT)" FLOC_TEST_OUT=$(TMPDIR)/floc-tests sh test/floc/run-tests.sh

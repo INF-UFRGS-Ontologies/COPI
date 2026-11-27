@@ -1,0 +1,75 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Test 5 — lifecycle. Three positions:
+#   A  in service 2015–2019, out of service 2019–2021, in service since 2021
+#      (recommissioned); its site holds a pump again since 2021.
+#   B  in service 2010–2020, out of service since 2020, superseded by C;
+#      its site is empty since 2020.
+#   C  planned 2019–2020, in service since 2020, supersedes B; its site has
+#      been built and nothing is installed at it yet.
+# Test-only ABox: not imported by any component, not in any release artefact.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t5-lifecycle> a owl:Ontology .
+
+ex:spec-A a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-B a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-C a owl:NamedIndividual, copi:COPI_0009009 ;
+    copi:COPI_0009036 ex:spec-B .
+
+ex:A-in-service-1 a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-A ;
+    copi:COPI_0009045 "2015-01-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009046 "2019-06-01T00:00:00"^^xsd:dateTime .
+ex:A-out-of-service a owl:NamedIndividual, copi:COPI_0009014 ;
+    copi:COPI_0009035 ex:spec-A ;
+    copi:COPI_0009045 "2019-06-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009046 "2021-03-01T00:00:00"^^xsd:dateTime .
+ex:A-in-service-2 a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-A ;
+    copi:COPI_0009045 "2021-03-01T00:00:00"^^xsd:dateTime .
+
+ex:B-in-service a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-B ;
+    copi:COPI_0009045 "2010-01-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009046 "2020-09-01T00:00:00"^^xsd:dateTime .
+ex:B-out-of-service a owl:NamedIndividual, copi:COPI_0009014 ;
+    copi:COPI_0009035 ex:spec-B ;
+    copi:COPI_0009045 "2020-09-01T00:00:00"^^xsd:dateTime .
+
+ex:C-planned a owl:NamedIndividual, copi:COPI_0009012 ;
+    copi:COPI_0009035 ex:spec-C ;
+    copi:COPI_0009045 "2019-02-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009046 "2020-09-01T00:00:00"^^xsd:dateTime .
+ex:C-in-service a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-C ;
+    copi:COPI_0009045 "2020-09-01T00:00:00"^^xsd:dateTime .
+
+ex:frame a owl:NamedIndividual, obo:BFO_0000040 .
+ex:site-A a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-A ; copi:COPI_0009020 ex:frame .
+ex:site-B a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-B ; copi:COPI_0009020 ex:frame .
+ex:site-C a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-C ; copi:COPI_0009020 ex:frame .
+
+ex:pump-1 a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:pump-2 a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:pump-3 a owl:NamedIndividual, iof-constr:MaterialArtifact .
+
+ex:inst-A-1 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pump-1 ; copi:COPI_0009032 ex:site-A ;
+    copi:COPI_0009043 "2015-01-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009044 "2019-06-01T00:00:00"^^xsd:dateTime .
+ex:inst-A-2 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pump-2 ; copi:COPI_0009032 ex:site-A ;
+    copi:COPI_0009043 "2021-03-01T00:00:00"^^xsd:dateTime .
+ex:inst-B-1 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pump-3 ; copi:COPI_0009032 ex:site-B ;
+    copi:COPI_0009043 "2010-01-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009044 "2020-09-01T00:00:00"^^xsd:dateTime .

@@ -1,0 +1,20 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Empty positions: a position that has an installation site and no installation
+# period still open at any of its sites. Closed-world reading (FILTER NOT EXISTS).
+# Expected: B and C.
+SELECT DISTINCT ?position WHERE {
+  ?site copi:COPI_0009034 ?position .
+  FILTER NOT EXISTS {
+    ?anySite copi:COPI_0009034 ?position .
+    ?installation copi:COPI_0009032 ?anySite .
+    FILTER NOT EXISTS { ?installation copi:COPI_0009044 ?removed }
+  }
+}
+ORDER BY ?position

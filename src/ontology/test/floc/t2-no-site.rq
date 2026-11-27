@@ -1,0 +1,15 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Violation query (must return no row): after reasoning, no individual is a
+# bfo:site, and no identifier is an iof:PhysicalLocationIdentifier, which IOF
+# Core defines as an identifier that designates some site.
+SELECT DISTINCT ?x ?type WHERE {
+  VALUES ?type { obo:BFO_0000029 iof-constr:PhysicalLocationIdentifier }
+  ?x rdf:type/rdfs:subClassOf* ?type .
+}
