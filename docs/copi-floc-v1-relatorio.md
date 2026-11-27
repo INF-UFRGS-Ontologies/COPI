@@ -2,7 +2,7 @@
 
 Branch `feat/copi-floc-v1`, criado de `copi-core-v2`, 11 commits locais. Sem merge, rebase, push, release ou tag. `copi-core.ttl`, `copi-enriched.owl`, `copi-vocab.ttl` e `components/v2/` não foram tocados (`git diff copi-core-v2` vazio nesses caminhos).
 
-**Estado: incompleto.** O trabalho parou antes do fim por limite de uso da sessão. Este relatório foi escrito de forma resumida; as seções marcadas "pendente" não estão fechadas.
+**Estado: não fechado.** Quatro pontos esperam decisão do autor (seção 1) e o que depende deles está fora dos commits (seção 2).
 
 ## 1. Parado à espera do autor
 
@@ -36,26 +36,40 @@ Branch `feat/copi-floc-v1`, criado de `copi-core-v2`, 11 commits locais. Sem mer
 
 ## 3. Termo a termo
 
-| IRI | Rótulo antigo | Rótulo novo | Axioma |
+| IRI (COPI_) | Rótulo antigo | Rótulo novo | O que mudou no axioma |
 |---|---|---|---|
-| 0009001 | functional location | installation site | + exatamente 1 `0009034` para `0009009`; adaptedFrom sem a citação, TODO |
-| 0009002–0009006 | … site | (pendente) | subclasse de `0009009` em vez de `0009001`; cadeia e disjunção mantidas |
-| 0009007 | functional location code | igual | `iof:Identifier`; exatamente 1 `0009023` para `0009009` |
-| 0009008 | equipment tag | igual | `iof:Identifier`; exatamente 1 `0009024` para `0009009` |
-| 0009009 | functional location specification | igual (+ altLabel) | sem mudança lógica; axioma FOL acrescentado |
-| 0009010 | installation period | igual | sem mudança |
+| 0009001 | functional location | installation site | + exatamente 1 `0009034` para `0009009`; definição sem a hierarquia; `adaptedFrom` sem a citação, com TODO |
+| 0009002 | plant site | (pendente) | subclasse de `0009009` em vez de `0009001` |
+| 0009003 | system site | (pendente) | subclasse de `0009009`; `0009021 some 0009002` mantida |
+| 0009004 | subsystem site | (pendente) | subclasse de `0009009`; `0009021 some 0009003` mantida |
+| 0009005 | equipment unit site | (pendente) | subclasse de `0009009`; `0009021 some 0009004` mantida |
+| 0009006 | maintainable item site | (pendente) | subclasse de `0009009`; `0009021 some 0009005` mantida; disjunção das cinco mantida |
+| 0009007 | functional location code | igual | superclasse `iof:Identifier` (era `PhysicalLocationIdentifier`); exatamente 1 `0009023` para `0009009` |
+| 0009008 | equipment tag | igual | superclasse `iof:Identifier`; exatamente 1 `0009024` para `0009009` |
+| 0009009 | functional location specification | igual; + altLabel "functional location" | sem mudança lógica; axiomas semiformal e FOL acrescentados; notas sobre a função exigida |
+| 0009010 | installation period | igual | sem mudança (textos: "installation site") |
 | 0009020 | has boundary determined by | igual | sem mudança |
-| 0009021 | part of system site | functional subdivision of | domínio e imagem `0009009`; sem `subPropertyOf BFO_0000176` |
-| 0009022 | has system site part | has functional subdivision | inversa, sem mudança |
-| 0009023, 0009024 | identifies, identifies location | iguais | imagem `0009009` |
-| 0009025 | location identified by | igual | domínio efetivo `0009009` (pela inversa) |
-| 0009026 | has tag | igual | cadeia `0009027 ∘ 0009034 ∘ 0009025` |
-| 0009027, 0009031, 0009033, 0009040–44 | iguais | iguais | sem mudança |
+| 0009021 | part of system site | functional subdivision of | domínio e imagem `0009009`; removido `subPropertyOf BFO_0000176`; continua transitiva |
+| 0009022 | has system site part | has functional subdivision | inversa de `0009021`, sem mudança |
+| 0009023 | identifies | igual | imagem `0009009` |
+| 0009024 | identifies location | igual | imagem `0009009` |
+| 0009025 | location identified by | igual | sem axioma próprio; pela inversa, parte da especificação |
+| 0009026 | has tag | igual | cadeia `0009027 ∘ 0009034 ∘ 0009025` (era `0009027 ∘ 0009025`) |
+| 0009027 | installed at | igual | sem mudança |
 | 0009028 | specifies location | igual | + `inverseOf 0009034` |
+| 0009029, 0009030 | (aposentados) | — | continuam aposentados, não reutilizados |
+| 0009031 | installation of | igual | sem mudança |
 | 0009032 | installation site | has installation site | sem mudança |
-| 0009034 (novo) | — | specified by | sítio → especificação; `subPropertyOf iof:prescribedBy` |
-| 0009050 (novo) | — | required function kind | propriedade de anotação |
-| 0009011–14, 0009035–37, 0009045–46 (novos, lifecycle) | — | position status period; planned / in-service / out-of-service period; status period of; supersedes; superseded by; status start / end date | ver `copi-floc-lifecycle.ttl` |
+| 0009033 | expects item type | igual | sem mudança; nota de uso reescrita (a função exigida agora é slot próprio) |
+| 0009034 | — (novo) | specified by | sítio → especificação; `subPropertyOf iof:prescribedBy`; inversa de `0009028` |
+| 0009040, 0009041, 0009042 | has coordinate X / Y / Z | iguais | sem mudança |
+| 0009043, 0009044 | installed date, removed date | iguais | sem mudança |
+| 0009050 | — (novo) | required function kind | propriedade de anotação, classe de especificação → classe de função |
+| 0009011 | — (novo, lifecycle) | position status period | `⊑ bfo:process`; exatamente 1 `0009035` para `0009009` |
+| 0009012, 0009013, 0009014 | — (novos, lifecycle) | planned period, in-service period, out-of-service period | subclasses de `0009011`, disjuntas |
+| 0009035 | — (novo, lifecycle) | status period of | funcional; `subPropertyOf BFO_0000057`; período → especificação |
+| 0009036, 0009037 | — (novos, lifecycle) | supersedes, superseded by | entre duas `0009009`; inversas |
+| 0009045, 0009046 | — (novos, lifecycle) | status start date, status end date | funcionais, `xsd:dateTime`, domínio `0009011` |
 
 IDs novos: 11. Aposentados: 0009029, 0009030. Livres no bloco: 0009015–19, 0009038–39, 0009047–49, 0009051–99 (59).
 
