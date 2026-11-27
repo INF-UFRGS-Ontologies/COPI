@@ -1,0 +1,213 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iof-av: <https://spec.industrialontologies.org/ontology/annotation/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix iof-ind: <https://spec.industrialontologies.org/ontology/individual/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#==============================================================================
+# COPI-FLOC-LIFECYCLE — status of a position over time
+#
+# Separate module: imports copi-floc and adds nothing to it. A position (its
+# functional location specification, copi:COPI_0009009) is planned, in service
+# or out of service during a position status period, and one position may
+# supersede another.
+#
+# IDs: taken from the copi-floc block COPI_0009001–COPI_0009099, in the same
+# sub-ranges (classes 0009011–0009014, object properties 0009035–0009037, data
+# properties 0009045–0009046).
+#==============================================================================
+
+copi:copi-floc-lifecycle a owl:Ontology ;
+    owl:imports <https://www.inf.ufrgs.br/ontologies/copi/copi-floc> ;
+    owl:versionInfo "1.0.0-rc.1" ;
+    dcterms:title "COPI Functional Location — position lifecycle"@en,
+        "COPI Local de Instalação — ciclo de vida da posição"@pt-br ;
+    dcterms:creator "Nicolau Oyhenard dos Santos" ;
+    dcterms:created "2026-11-27"^^xsd:date ;
+    dcterms:modified "2026-11-27"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
+    rdfs:comment "Lifecycle module of copi-floc. It gives a position, taken as its functional location specification, a status that holds during a period (planned, in service, out of service) and a relation from a position to the one it supersedes. It imports copi-floc and, through it, BFO 2020 and IOF Core 202603 only."@en,
+        "Módulo de ciclo de vida do copi-floc. Dá a uma posição, tomada como a sua especificação do local de instalação, um status que vale durante um período (planejada, em serviço, fora de serviço) e uma relação de uma posição para aquela que ela substitui. Importa o copi-floc e, por meio dele, apenas BFO 2020 e IOF Core 202603."@pt-br ;
+    iof-av:maturity iof-ind:Provisional .
+
+#==============================================================================
+# CLASSES
+#==============================================================================
+
+# position status period
+copi:COPI_0009011 a owl:Class ;
+    rdfs:label "position status period"@en,
+        "período de status da posição"@pt-br ;
+    rdfs:subClassOf obo:BFO_0000015,
+        [ a owl:Restriction ;
+            owl:onProperty copi:COPI_0009035 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass copi:COPI_0009009 ] ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "A process during which one position, taken as its functional location specification, holds one status, bounded by the moment the status begins and the moment it ends."@en,
+        "Um processo durante o qual uma posição, tomada como a sua especificação do local de instalação, mantém um status, delimitado pelo momento em que o status começa e pelo momento em que termina."@pt-br ;
+    skos:example "position 30234.TEG.CIRC.02.01 in service from 2018-03-01 to 2022-07-14"@en,
+        "posição 30234.TEG.CIRC.02.01 em serviço de 2018-03-01 a 2022-07-14"@pt-br ;
+    iof-av:explanatoryNote "A status that lasts is modelled as an occurrent, like the installation period of copi-floc (copi:COPI_0009010): the precedent is IOF Core 202603, which models iof:MaterialState as a subclass of bfo:process. The status of a position is distinct from the 'maintenance state' of the IOF maintenance ontology, which is a state of the material item: a position can be in service while the item installed at it is failed, and out of service with a healthy item still installed."@en,
+        "Um status que dura é modelado como ocorrente, como o período de instalação do copi-floc (copi:COPI_0009010): o precedente é o IOF Core 202603, que modela iof:MaterialState como subclasse de bfo:process. O status da posição é distinto do 'maintenance state' da ontologia de manutenção do IOF, que é estado do item material: uma posição pode estar em serviço com o item ali instalado em falha, e fora de serviço com um item íntegro ainda instalado."@pt-br ;
+    iof-av:usageNote "Beginning and end are given by copi:COPI_0009045 and copi:COPI_0009046, functional xsd:dateTime data properties on the period, in the same way copi:COPI_0009043 and copi:COPI_0009044 date the installation period. Those two are not reused as they are: their domain is the installation period, so a status period carrying them would be inferred to be an installation. The current status of a position is the one of its period with no end date: a closed-world reading, so a query (SPARQL FILTER NOT EXISTS), not an axiom."@en,
+        "Início e fim são dados por copi:COPI_0009045 e copi:COPI_0009046, propriedades de dados funcionais xsd:dateTime sobre o período, do mesmo modo que copi:COPI_0009043 e copi:COPI_0009044 datam o período de instalação. Essas duas não são reutilizadas tal como estão: o seu domínio é o período de instalação, e um período de status que as portasse seria inferido como uma instalação. O status atual de uma posição é o do seu período sem data de fim: leitura de mundo fechado, portanto uma consulta (SPARQL FILTER NOT EXISTS), e não um axioma."@pt-br ;
+    iof-av:firstOrderLogicAxiom "PositionStatusPeriod(x) → Process(x) ∧ ∃!y(FunctionalLocationSpecification(y) ∧ statusPeriodOf(x,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'position status period' then x is a 'process' that is the 'status period of' exactly one 'functional location specification'"@en,
+        "se x é um 'período de status da posição' então x é um 'processo' que é 'período de status de' exatamente uma 'especificação do local de instalação'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:primitiveRationale "Which status holds during the period is a matter of record in the plant's registers; OWL 2 DL carries the genus and the single position only."@en,
+        "Qual status vale durante o período é matéria de registro nos cadastros da planta; o OWL 2 DL carrega apenas o gênero e a posição única."@pt-br ;
+    iof-av:naturalLanguageDefinition "A process during which one position, taken as its functional location specification, holds one status, bounded by the moment the status begins and the moment it ends."@en,
+        "Um processo durante o qual uma posição, tomada como a sua especificação do local de instalação, mantém um status, delimitado pelo momento em que o status começa e pelo momento em que termina."@pt-br .
+
+# planned period
+copi:COPI_0009012 a owl:Class ;
+    rdfs:label "planned period"@en,
+        "período planejado"@pt-br ;
+    rdfs:subClassOf copi:COPI_0009011 ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "A position status period during which the position exists in design only and has not yet been put into service."@en,
+        "Um período de status da posição durante o qual a posição existe apenas no projeto e ainda não foi posta em serviço."@pt-br ;
+    skos:example "position PT-23424 from the issue of its datasheet to the commissioning of the unit"@en,
+        "posição PT-23424 da emissão da sua folha de dados ao comissionamento da unidade"@pt-br ;
+    iof-av:usageNote "A planned position needs no installation site: the code, the tag and the place in the functional breakdown are all stated on the specification."@en,
+        "Uma posição planejada não precisa de sítio de instalação: o código, a tag e o lugar na estrutura funcional são todos declarados na especificação."@pt-br ;
+    iof-av:firstOrderLogicAxiom "PlannedPeriod(x) → PositionStatusPeriod(x) ∧ ¬InServicePeriod(x) ∧ ¬OutOfServicePeriod(x)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'planned period' then x is a 'position status period' and x is neither an 'in-service period' nor an 'out-of-service period'"@en,
+        "se x é um 'período planejado' então x é um 'período de status da posição' e x não é um 'período em serviço' nem um 'período fora de serviço'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "A position status period during which the position exists in design only and has not yet been put into service."@en,
+        "Um período de status da posição durante o qual a posição existe apenas no projeto e ainda não foi posta em serviço."@pt-br .
+
+# in-service period
+copi:COPI_0009013 a owl:Class ;
+    rdfs:label "in-service period"@en,
+        "período em serviço"@pt-br ;
+    rdfs:subClassOf copi:COPI_0009011 ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "A position status period during which the position is part of the operating plant."@en,
+        "Um período de status da posição durante o qual a posição faz parte da planta em operação."@pt-br ;
+    skos:example "position 30234.TEG.CIRC.02.01 from the commissioning of the TEG unit to its mothballing"@en,
+        "posição 30234.TEG.CIRC.02.01 do comissionamento da unidade de TEG à sua hibernação"@pt-br ;
+    iof-av:usageNote "A position recommissioned after a period out of service has two in-service periods, not one reopened."@en,
+        "Uma posição recomissionada depois de um período fora de serviço tem dois períodos em serviço, e não um reaberto."@pt-br ;
+    iof-av:firstOrderLogicAxiom "InServicePeriod(x) → PositionStatusPeriod(x) ∧ ¬PlannedPeriod(x) ∧ ¬OutOfServicePeriod(x)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'in-service period' then x is a 'position status period' and x is neither a 'planned period' nor an 'out-of-service period'"@en,
+        "se x é um 'período em serviço' então x é um 'período de status da posição' e x não é um 'período planejado' nem um 'período fora de serviço'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "A position status period during which the position is part of the operating plant."@en,
+        "Um período de status da posição durante o qual a posição faz parte da planta em operação."@pt-br .
+
+# out-of-service period
+copi:COPI_0009014 a owl:Class ;
+    rdfs:label "out-of-service period"@en,
+        "período fora de serviço"@pt-br ;
+    rdfs:subClassOf copi:COPI_0009011 ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "A position status period during which the position, having been in service, is no longer part of the operating plant."@en,
+        "Um período de status da posição durante o qual a posição, tendo estado em serviço, não faz mais parte da planta em operação."@pt-br ;
+    skos:example "position 30234.TEG.CIRC.02.01 while the TEG unit is mothballed"@en,
+        "posição 30234.TEG.CIRC.02.01 enquanto a unidade de TEG está hibernada"@pt-br ;
+    iof-av:usageNote "Temporary and final decommissioning are not two classes: whether a position came back is read from the periods that follow, by query."@en,
+        "Descomissionamento temporário e definitivo não são duas classes: se a posição voltou é lido dos períodos seguintes, por consulta."@pt-br ;
+    iof-av:firstOrderLogicAxiom "OutOfServicePeriod(x) → PositionStatusPeriod(x) ∧ ¬PlannedPeriod(x) ∧ ¬InServicePeriod(x)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'out-of-service period' then x is a 'position status period' and x is neither a 'planned period' nor an 'in-service period'"@en,
+        "se x é um 'período fora de serviço' então x é um 'período de status da posição' e x não é um 'período planejado' nem um 'período em serviço'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "A position status period during which the position, having been in service, is no longer part of the operating plant."@en,
+        "Um período de status da posição durante o qual a posição, tendo estado em serviço, não faz mais parte da planta em operação."@pt-br .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( copi:COPI_0009012 copi:COPI_0009013 copi:COPI_0009014 ) .
+
+#==============================================================================
+# OBJECT PROPERTIES
+#==============================================================================
+
+# status period of
+copi:COPI_0009035 a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "status period of"@en,
+        "período de status de"@pt-br ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    rdfs:domain copi:COPI_0009011 ;
+    rdfs:range copi:COPI_0009009 ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "Relation from a position status period to the single functional location specification whose position holds the status during that period."@en,
+        "Relação de um período de status da posição para a única especificação do local de instalação cuja posição mantém o status durante esse período."@pt-br ;
+    iof-av:explanatoryNote "Specialises bfo:has participant (BFO_0000057), whose range admits generically dependent continuants, as copi:COPI_0009031 (installation of) does for the artifact of an installation period. Functional: one period concerns one position."@en,
+        "Especializa bfo:has participant (BFO_0000057), cuja imagem admite continuantes genericamente dependentes, como copi:COPI_0009031 (instalação de) faz para o artefato de um período de instalação. Funcional: um período diz respeito a uma posição."@pt-br ;
+    iof-av:firstOrderLogicAxiom "statusPeriodOf(x,y) → PositionStatusPeriod(x) ∧ FunctionalLocationSpecification(y) ∧ hasParticipant(x,y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is the 'status period of' y then x is a 'position status period', y is a 'functional location specification', and x 'has participant' y"@en,
+        "se x é 'período de status de' y então x é um 'período de status da posição', y é uma 'especificação do local de instalação', e x 'tem participante' y"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "Relation from a position status period to the single functional location specification whose position holds the status during that period."@en,
+        "Relação de um período de status da posição para a única especificação do local de instalação cuja posição mantém o status durante esse período."@pt-br .
+
+# supersedes
+copi:COPI_0009036 a owl:ObjectProperty ;
+    rdfs:label "supersedes"@en,
+        "substitui"@pt-br ;
+    owl:inverseOf copi:COPI_0009037 ;
+    rdfs:domain copi:COPI_0009009 ;
+    rdfs:range copi:COPI_0009009 ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "Relation from a functional location specification to an earlier one whose position it replaces in the plant's registers: the new supersedes the old."@en,
+        "Relação de uma especificação do local de instalação para uma anterior cuja posição ela substitui nos cadastros da planta: a nova substitui a antiga."@pt-br ;
+    skos:example "after a revamp, position 30234.TEG.CIRC.03.01 supersedes position 30234.TEG.CIRC.02.01"@en,
+        "depois de um revamp, a posição 30234.TEG.CIRC.03.01 substitui a posição 30234.TEG.CIRC.02.01"@pt-br ;
+    iof-av:usageNote "Relates two positions, not two items: the replacement of the item installed at one position is a new installation period of copi-floc, and leaves the position as it is."@en,
+        "Relaciona duas posições, e não dois itens: a troca do item instalado numa posição é um novo período de instalação do copi-floc, e deixa a posição como está."@pt-br ;
+    iof-av:firstOrderLogicAxiom "supersedes(x,y) → FunctionalLocationSpecification(x) ∧ FunctionalLocationSpecification(y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'supersedes' y then x and y are 'functional location specification's"@en,
+        "se x 'substitui' y então x e y são 'especificações do local de instalação'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "Relation from a functional location specification to an earlier one whose position it replaces in the plant's registers."@en,
+        "Relação de uma especificação do local de instalação para uma anterior cuja posição ela substitui nos cadastros da planta."@pt-br .
+
+# superseded by
+copi:COPI_0009037 a owl:ObjectProperty ;
+    rdfs:label "superseded by"@en,
+        "substituída por"@pt-br ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "Inverse of 'supersedes'."@en,
+        "Inversa de 'substitui'."@pt-br ;
+    iof-av:isPrimitive false ;
+    iof-av:naturalLanguageDefinition "Inverse of 'supersedes'."@en,
+        "Inversa de 'substitui'."@pt-br .
+
+#==============================================================================
+# DATA PROPERTIES
+#==============================================================================
+
+# status start date
+copi:COPI_0009045 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "status start date"@en,
+        "data de início do status"@pt-br ;
+    rdfs:domain copi:COPI_0009011 ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "The time at which the position status period began."@en,
+        "O instante em que o período de status da posição começou."@pt-br ;
+    iof-av:naturalLanguageDefinition "The time at which the position status period began."@en,
+        "O instante em que o período de status da posição começou."@pt-br .
+
+# status end date
+copi:COPI_0009046 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "status end date"@en,
+        "data de fim do status"@pt-br ;
+    rdfs:domain copi:COPI_0009011 ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy copi:copi-floc-lifecycle ;
+    rdfs:comment "The time at which the position status period ended. No value means the period is still open."@en,
+        "O instante em que o período de status da posição terminou. A ausência de valor indica que o período continua aberto."@pt-br ;
+    iof-av:usageNote "'No value means the status still holds' is a closed-world reading; under OWL's open world it holds only in the application layer (e.g. SPARQL FILTER NOT EXISTS)."@en ;
+    iof-av:naturalLanguageDefinition "The time at which the position status period ended. No value means the period is still open."@en,
+        "O instante em que o período de status da posição terminou. A ausência de valor indica que o período continua aberto."@pt-br .
