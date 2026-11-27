@@ -11,46 +11,76 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 #==============================================================================
-# COPI-FLOC — functional location module (DRAFT)
+# COPI-FLOC — functional location module (1.0.0-rc.1)
 #
 # Migrated from ODP-FL v0.8 (../ODP-FunctionalLocations/functional-location.ttl,
-# https://www.inf.ufrgs.br/ontologies/odp/functional-location/0.8).
+# https://www.inf.ufrgs.br/ontologies/odp/functional-location/0.8); term by term
+# correspondence in ../copi-floc-odp-map.sssom.tsv.
+#
+# THREE LEVELS (decisions of 2026-11-27). What plants call a 'functional
+# location' is modelled as three things:
+#
+#  1. functional location specification (copi:COPI_0009009), an
+#     iof:RequirementSpecification. It exists from design onwards, one per
+#     position. It is what the functional location code (COPI_0009007) and the
+#     equipment tag (COPI_0009008) designate, and it carries the functional
+#     hierarchy: the five level classes (COPI_0009002–0009006) are its
+#     subclasses and COPI_0009021 (functional subdivision of) relates two
+#     specifications. The function a position requires is stated by typing the
+#     specification with a class of the generated component
+#     copi-floc-functions (annotation COPI_0009050, required function kind).
+#  2. installation site (copi:COPI_0009001), a bfo:Site. It exists from
+#     construction onwards and has no hierarchy of its own. Each site is
+#     specified by (COPI_0009034) exactly one specification; a specification
+#     may have no site, or more than one over time.
+#  3. installation period (copi:COPI_0009010), a process that ties exactly one
+#     material artifact to exactly one installation site.
+#
+# What satisfies a specification (iof:satisfiesRequirement) is the installed
+# item, never the site.
 #
 # Imports BFO 2020 and IOF Core 202603 only — no IAO, no copi-core, no SOSA.
+# The status of a position over time is in copi-floc-lifecycle.ttl, which
+# imports this file.
+#
 # IDs: block COPI_0009001–COPI_0009099 reserved for this module, kept clear of
 # the sequential allocator in COPIeditor/scripts/regen_enriched_owl.py
-# (max(copi-iri-map.tsv) + 1).
+# (max(copi-iri-map.tsv) + 1). In use here: classes 0009001–0009010, object
+# properties 0009020–0009028 and 0009031–0009034, data properties
+# 0009040–0009044, annotation property 0009050. copi-floc-lifecycle uses
+# 0009011–0009014, 0009035–0009037 and 0009045–0009046.
 #
 # Left out of v0.8 on purpose (destination in brackets):
 #   fl:Sensor, fl:Valve, fl:SeparationEquipment, fl:GasLiquidSeparator,
 #   fl:*Function (4 classes), fl:hostedBy                     [copi-core / vocab]
 #   fl:TimeStampedMeasuredDataset, fl:indexedBySite,
-#   fl:hasSeriesLabel, fl:storedAt                             [copi-floc-sosa]
+#   fl:hasSeriesLabel, fl:storedAt                   [observation bridge, later]
 #   fl:MaintenanceNote, fl:noteText, fl:noteTimestamp,
-#   fl:performedAt, fl:performedAtLocation                     [maintenance bridge]
-#   fl:RequiredRole, fl:requiresFunction, fl:requiresRole      [see PENDING 2]
+#   fl:performedAt, fl:performedAtLocation           [maintenance bridge, later]
+#   fl:RequiredRole, fl:requiresFunction, fl:requiresRole      [retired, see 3]
 #   all named individuals                                      [test ABox]
 #
-# PENDING (agreed 2026-09-11, not resolved here):
-#  1. Design phase. copi:COPI_0009008/0009007 are iof:PhysicalLocationIdentifier,
-#     and iof:Identifier is subClassOf (designates some Entity), so a tag still
-#     commits to a designated site. A cancelled project therefore still entails a
-#     site. Depends on the stratified (FunctionalPositionSpecification /
-#     InstallationSite) decision.
-#  2. Requirement content. A real position requirement is a class plus a set of
-#     property-value pairs with units and a revision (CFIHOS tag class + tag
-#     properties; SAP PM functional-location classification + characteristics),
-#     carried by dated documents (datasheet, line list, piping class). Model that
-#     before claiming CQ-07/CQ-08. copi:COPI_0009009 is kept as the anchor only.
+# PENDING (agreed 2026-09-11; state on 2026-11-27):
+#  1. Design phase. RESOLVED. The code and the tag are iof:Identifier, no longer
+#     iof:PhysicalLocationIdentifier, and designate the specification. A tag
+#     issued in a project that is cancelled entails no site
+#     (test/floc/t2-design-phase.ttl).
+#  2. Requirement content. PARTIAL. Only the required function entered, as a
+#     universal restriction on the typed specification classes. Still open: a
+#     real position requirement is a class plus a set of property-value pairs
+#     with units and a revision (CFIHOS tag class + tag properties; SAP PM
+#     functional-location classification + characteristics), carried by dated
+#     documents (datasheet, line list, piping class). Model that before
+#     claiming CQ-07/CQ-08.
 #  3. IDs COPI_0009029 (requires function) and COPI_0009030 (requires role) are
-#     retired within this draft and must not be reused.
+#     retired and must not be reused. KEPT.
 #==============================================================================
 
 copi:copi-floc a owl:Ontology ;
     owl:versionIRI <https://www.inf.ufrgs.br/ontologies/copi/releases/2026-09-10/copi-floc> ;
     owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo.owl>,
         <https://spec.industrialontologies.org/ontology/core/Core/> ;
-    owl:versionInfo "0.1.0-draft (copi-floc; migrated from ODP-FL v0.8)" ;
+    owl:versionInfo "1.0.0-rc.1" ;
     dcterms:title "COPI Functional Location: a content pattern for functional locations in BFO/IOF"@en,
         "COPI Local de Instalação: um padrão de conteúdo para locais de instalação em BFO/IOF"@pt-br ;
     dcterms:creator "Nicolau Oyhenard dos Santos" ;
@@ -61,32 +91,40 @@ copi:copi-floc a owl:Ontology ;
         "Rafael Petry",
         "Regis Romeu" ;
     dcterms:created "2025-12-17"^^xsd:date ;
-    dcterms:modified "2026-09-10"^^xsd:date ;
+    dcterms:modified "2026-11-27"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
     dcterms:source <https://www.inf.ufrgs.br/ontologies/odp/functional-location/0.8> ;
-    rdfs:comment """COPI Functional Location (copi-floc) models a functional location as a
-persistent bfo:Site whose boundaries are fixed by delimiting material entities,
-not by the equipment that occupies it. The pattern separates four concerns: the
-site itself, organised in a hierarchy; two identifiers that both designate the
-site (the functional location code, WHERE in the breakdown, and the equipment
-tag, WHAT kind of item is expected); the specification that prescribes what the
-position requires; and the material artifacts that are installed at the site
-over time through installation periods. The module imports only BFO 2020 and
-IOF Core 202603 and can be imported on its own; equipment types, sensor observations and maintenance
-records are attached through copi-core and separate bridge modules."""@en,
-        """COPI Local de Instalação (copi-floc) modela um local de instalação como um
-bfo:Site persistente cujos limites são fixados por entidades materiais
-delimitadoras, e não pelo equipamento que o ocupa. O padrão separa quatro
-preocupações: o próprio sítio, organizado em uma hierarquia; dois
-identificadores que designam o sítio (o código do local de instalação, ONDE na
-estrutura, e a tag de equipamento, QUE tipo de item é esperado); a
-especificação que prescreve o que a posição requer; e os artefatos materiais
-instalados no sítio ao longo do tempo por meio de períodos de instalação. O
-módulo importa apenas BFO 2020 e IOF Core 202603 e pode ser importado
-isoladamente; tipos de equipamento,
-observações de sensores e registros de manutenção são ligados via copi-core e
-módulos-ponte separados."""@pt-br ;
+    rdfs:comment """COPI Functional Location (copi-floc) models what plants call a
+functional location as three things. The functional location specification is
+an IOF requirement specification that exists from design onwards, one per
+position: it is what the functional location code (WHERE in the breakdown) and
+the equipment tag (WHAT kind of item is expected) designate, it carries the
+functional hierarchy, and it states the function the position requires. The
+installation site is a persistent bfo:Site that exists from construction
+onwards, whose boundaries are fixed by delimiting material entities and not by
+the equipment that occupies it; each site is specified by exactly one
+specification. The installation period is a process that ties one material
+artifact to one installation site, so that items come and go while the position
+stays. The module imports only BFO 2020 and IOF Core 202603 and can be imported
+on its own; equipment types, sensor observations and maintenance records are
+attached through copi-core and separate bridge modules, and the status of a
+position over time through copi-floc-lifecycle."""@en,
+        """COPI Local de Instalação (copi-floc) modela o que as plantas chamam de
+local de instalação como três coisas. A especificação do local de instalação é
+uma especificação de requisitos do IOF que existe desde o projeto, uma por
+posição: é o que o código do local de instalação (ONDE na estrutura) e a tag de
+equipamento (QUE tipo de item é esperado) designam, carrega a hierarquia
+funcional e declara a função que a posição exige. O sítio de instalação é um
+bfo:Site persistente que existe desde a construção, cujos limites são fixados
+por entidades materiais delimitadoras e não pelo equipamento que o ocupa; cada
+sítio é especificado por exatamente uma especificação. O período de instalação
+é um processo que liga um artefato material a um sítio de instalação, de modo
+que os itens vêm e vão enquanto a posição permanece. O módulo importa apenas
+BFO 2020 e IOF Core 202603 e pode ser importado isoladamente; tipos de
+equipamento, observações de sensores e registros de manutenção são ligados via
+copi-core e módulos-ponte separados, e o status da posição ao longo do tempo
+via copi-floc-lifecycle."""@pt-br ;
     iof-av:copyright "Copyright (c) 2026 Universidade Federal do Rio Grande do Sul (UFRGS). Released under CC BY 4.0. Portions derived from ODP-FL v0.8, Copyright (c) 2025-2026 Nicolau Santos, Cauã Antunes, Haroldo Rojas, Joel Carbonera, Mara Abel, Rafael Petry, Regis Romeu, used under the MIT License."@en ;
     iof-av:maturity iof-ind:Provisional .
 
