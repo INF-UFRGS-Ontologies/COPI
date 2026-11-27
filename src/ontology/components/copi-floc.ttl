@@ -108,7 +108,11 @@ copi:COPI_0009001 a owl:Class ;
     rdfs:subClassOf obo:BFO_0000029,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009020 ;
-            owl:someValuesFrom obo:BFO_0000040 ] ;
+            owl:someValuesFrom obo:BFO_0000040 ],
+        [ a owl:Restriction ;
+            owl:onProperty copi:COPI_0009034 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass copi:COPI_0009009 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:FunctionalLocation" ;
     rdfs:comment "A site that is the persistent physical place in an industrial facility at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
@@ -126,12 +130,12 @@ copi:COPI_0009001 a owl:Class ;
         "Um sítio de instalação existe desde a construção e persiste quando vazio: quando o equipamento é removido, os bocais, flanges e chumbadores permanecem, e os limites do sítio continuam ancorados."@pt-br,
         "'Functional location' is kept as an alternative label in the sense of the physical place: the site in the plant where the item sits. In the sense of the register entry that a functional location code and an equipment tag designate, the term names copi:COPI_0009009 (functional location specification). The position's place in the functional breakdown is stated on the specification, not on the site: the installation site has no hierarchy of its own."@en,
         "'Local de instalação' é mantido como rótulo alternativo no sentido do lugar físico: o sítio da planta onde o item fica. No sentido do registro do cadastro que um código do local de instalação e uma tag de equipamento designam, o termo nomeia copi:COPI_0009009 (especificação do local de instalação). O lugar da posição na estrutura funcional é declarado na especificação, não no sítio: o sítio de instalação não tem hierarquia própria."@pt-br ;
-    iof-av:firstOrderLogicAxiom "InstallationSite(x) → Site(x) ∧ ∃y(MaterialEntity(y) ∧ hasBoundaryDeterminedBy(x,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'installation site' then x is a 'site' that 'has boundary determined by' some 'material entity'"@en,
-        "se x é um 'sítio de instalação' então x é um 'sítio' que 'tem limite determinado por' alguma 'entidade material'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "InstallationSite(x) → Site(x) ∧ ∃y(MaterialEntity(y) ∧ hasBoundaryDeterminedBy(x,y)) ∧ ∃!s(FunctionalLocationSpecification(s) ∧ specifiedBy(x,s))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'installation site' then x is a 'site' that 'has boundary determined by' some 'material entity' and is 'specified by' exactly one 'functional location specification'"@en,
+        "se x é um 'sítio de instalação' então x é um 'sítio' que 'tem limite determinado por' alguma 'entidade material' e é 'especificado por' exatamente uma 'especificação do local de instalação'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:primitiveRationale "Persistence through equipment replacement is an identity condition that OWL 2 DL cannot state as a sufficient condition; the OWL form carries the genus and the boundary restriction only."@en,
-        "A persistência através da substituição de equipamento é uma condição de identidade que o OWL 2 DL não expressa como condição suficiente; a forma OWL carrega apenas o gênero e a restrição de limite."@pt-br ;
+    iof-av:primitiveRationale "Persistence through equipment replacement is an identity condition that OWL 2 DL cannot state as a sufficient condition; the OWL form carries the genus, the boundary restriction and the single specification only."@en,
+        "A persistência através da substituição de equipamento é uma condição de identidade que o OWL 2 DL não expressa como condição suficiente; a forma OWL carrega apenas o gênero, a restrição de limite e a especificação única."@pt-br ;
     iof-av:naturalLanguageDefinition "A site that is the persistent physical place in an industrial facility at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
         "Um sítio que é o lugar físico persistente de uma instalação industrial no qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br .
 
@@ -465,19 +469,19 @@ copi:COPI_0009026 a owl:ObjectProperty ;
         "tem tag"@pt-br ;
     rdfs:domain iof-constr:MaterialArtifact ;
     rdfs:range copi:COPI_0009008 ;
-    owl:propertyChainAxiom ( copi:COPI_0009027 copi:COPI_0009025 ) ;
+    owl:propertyChainAxiom ( copi:COPI_0009027 copi:COPI_0009034 copi:COPI_0009025 ) ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:hasTag" ;
-    rdfs:comment "Derived relation from a material artifact to the equipment tag of a functional location at which the artifact is installed at some time. Entailed by the chain installedAt ∘ locationIdentifiedBy; not meant to be asserted."@en,
-        "Relação derivada de um artefato material para a tag de equipamento de um local de instalação no qual o artefato está instalado em algum tempo. Inferida pela cadeia installedAt ∘ locationIdentifiedBy; não deve ser assertada."@pt-br ;
+    rdfs:comment "Derived relation from a material artifact to the equipment tag that designates the specification of an installation site at which the artifact is installed at some time. Entailed by the chain installedAt ∘ specifiedBy ∘ locationIdentifiedBy; not meant to be asserted."@en,
+        "Relação derivada de um artefato material para a tag de equipamento que designa a especificação de um sítio de instalação no qual o artefato está instalado em algum tempo. Inferida pela cadeia installedAt ∘ specifiedBy ∘ locationIdentifiedBy; não deve ser assertada."@pt-br ;
     iof-av:explanatoryNote "Captures the industrial shorthand 'valve XV-23424' = 'the valve currently installed at the position designated by XV-23424'. The tag keeps designating the position; this relation only records that the artifact occupied the position at some time — for the current occupant, filter by the installation period with no removed date."@en,
         "Captura a abreviação industrial 'válvula XV-23424' = 'a válvula atualmente instalada na posição designada por XV-23424'. A tag continua designando a posição; esta relação apenas registra que o artefato ocupou a posição em algum tempo — para o ocupante atual, filtre pelo período de instalação sem data de remoção."@pt-br ;
-    iof-av:firstOrderLogicDefinition "hasTag(x,y) ↔ ∃z(FunctionalLocation(z) ∧ installedAt(x,z) ∧ identifiesLocation(y,z))" ;
-    iof-av:semiFormalNaturalLanguageDefinition "x 'has tag' y if and only if there is a 'functional location' z such that x is 'installed at' z and y 'identifies location' z"@en,
-        "x 'tem tag' y se e somente se existe um 'local de instalação' z tal que x está 'instalado em' z e y 'identifica local' z"@pt-br ;
+    iof-av:firstOrderLogicDefinition "hasTag(x,y) ↔ ∃z∃s(InstallationSite(z) ∧ FunctionalLocationSpecification(s) ∧ installedAt(x,z) ∧ specifiedBy(z,s) ∧ identifiesLocation(y,s))" ;
+    iof-av:semiFormalNaturalLanguageDefinition "x 'has tag' y if and only if there are an 'installation site' z and a 'functional location specification' s such that x is 'installed at' z, z is 'specified by' s and y 'identifies location' s"@en,
+        "x 'tem tag' y se e somente se existem um 'sítio de instalação' z e uma 'especificação do local de instalação' s tais que x está 'instalado em' z, z é 'especificado por' s e y 'identifica local' s"@pt-br ;
     iof-av:isPrimitive false ;
-    iof-av:naturalLanguageDefinition "Derived relation from a material artifact to the equipment tag of the functional location where the artifact is installed."@en,
-        "Relação derivada de um artefato material para a tag de equipamento do local de instalação onde o artefato está instalado."@pt-br .
+    iof-av:naturalLanguageDefinition "Derived relation from a material artifact to the equipment tag of the position where the artifact is installed."@en,
+        "Relação derivada de um artefato material para a tag de equipamento da posição onde o artefato está instalado."@pt-br .
 
 # installed at (at some time)
 copi:COPI_0009027 a owl:ObjectProperty ;
@@ -508,18 +512,21 @@ copi:COPI_0009028 a owl:ObjectProperty ;
     rdfs:label "specifies location"@en,
         "especifica local"@pt-br ;
     rdfs:subPropertyOf iof-constr:isAbout ;
+    owl:inverseOf copi:COPI_0009034 ;
     rdfs:domain copi:COPI_0009009 ;
     rdfs:range copi:COPI_0009001 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:specifiesLocation" ;
-    rdfs:comment "Relation from a functional location specification to the functional location whose requirements it states."@en,
-        "Relação de uma especificação do local de instalação para o local de instalação cujos requisitos ela declara."@pt-br ;
-    iof-av:firstOrderLogicAxiom "specifiesLocation(x,y) → FunctionalLocationSpecification(x) ∧ FunctionalLocation(y) ∧ isAbout(x,y)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x 'specifies location' y then x is a 'functional location specification', y is a 'functional location', and x 'is about' y"@en,
-        "se x 'especifica local' y então x é uma 'especificação do local de instalação', y é um 'local de instalação', e x 'é sobre' y"@pt-br ;
+    rdfs:comment "Relation from a functional location specification to an installation site built for the position it specifies."@en,
+        "Relação de uma especificação do local de instalação para um sítio de instalação construído para a posição que ela especifica."@pt-br ;
+    iof-av:firstOrderLogicAxiom "specifiesLocation(x,y) → FunctionalLocationSpecification(x) ∧ InstallationSite(y) ∧ isAbout(x,y) ∧ specifiedBy(y,x)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'specifies location' y then x is a 'functional location specification', y is an 'installation site', x 'is about' y, and y is 'specified by' x"@en,
+        "se x 'especifica local' y então x é uma 'especificação do local de instalação', y é um 'sítio de instalação', x 'é sobre' y, e y é 'especificado por' x"@pt-br ;
+    iof-av:explanatoryNote "Inverse of copi:COPI_0009034 (specified by). Not functional: a specification may have no site (a position that exists only in design) or more than one over time (a position rebuilt elsewhere)."@en,
+        "Inversa de copi:COPI_0009034 (especificado por). Não é funcional: uma especificação pode não ter sítio (posição que só existe no projeto) ou ter mais de um ao longo do tempo (posição reconstruída em outro lugar)."@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation from a functional location specification to the functional location whose requirements it states."@en,
-        "Relação de uma especificação do local de instalação para o local de instalação cujos requisitos ela declara."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from a functional location specification to an installation site built for the position it specifies."@en,
+        "Relação de uma especificação do local de instalação para um sítio de instalação construído para a posição que ela especifica."@pt-br .
 
 # installation of
 copi:COPI_0009031 a owl:ObjectProperty, owl:FunctionalProperty ;
@@ -578,6 +585,29 @@ copi:COPI_0009033 a owl:ObjectProperty ;
     iof-av:isPrimitive true ;
     iof-av:naturalLanguageDefinition "Relation from an installation site to the class of material artifact that may be installed there."@en,
         "Relação de um sítio de instalação para a classe de artefato material que pode ali ser instalada."@pt-br .
+
+# specified by
+copi:COPI_0009034 a owl:ObjectProperty ;
+    rdfs:label "specified by"@en,
+        "especificado por"@pt-br ;
+    rdfs:subPropertyOf iof-constr:prescribedBy ;
+    rdfs:domain copi:COPI_0009001 ;
+    rdfs:range copi:COPI_0009009 ;
+    rdfs:isDefinedBy copi:copi-floc ;
+    rdfs:comment "Relation from an installation site to the functional location specification of the position the site was built for."@en,
+        "Relação de um sítio de instalação para a especificação do local de instalação da posição para a qual o sítio foi construído."@pt-br ;
+    skos:example "the site of PT-23424 on Deck C is specified by the functional location specification that the tag PT-23424 designates"@en,
+        "o sítio do PT-23424 no Convés C é especificado pela especificação do local de instalação que a tag PT-23424 designa"@pt-br ;
+    iof-av:explanatoryNote "The site is NOT linked to its specification by iof:satisfiesRequirement. What satisfies the specification is the installed item, never the site: a typed specification says that everything that satisfies it bears a function of the required kind, so a site that satisfied it would be inferred to bear a function. Specialises iof:prescribedBy (IOF Core 202603: domain bfo:entity, range iof:InformationContentEntity), whose inverse iof:prescribes is a sub-property of iof:isAbout; the inverse of this property is copi:COPI_0009028 (specifies location)."@en,
+        "O sítio NÃO é ligado à sua especificação por iof:satisfiesRequirement. Quem satisfaz a especificação é o item instalado, nunca o sítio: uma especificação tipada diz que tudo o que a satisfaz porta uma função do tipo exigido, de modo que um sítio que a satisfizesse seria inferido portador de uma função. Especializa iof:prescribedBy (IOF Core 202603: domínio bfo:entity, imagem iof:InformationContentEntity), cuja inversa iof:prescribes é subpropriedade de iof:isAbout; a inversa desta propriedade é copi:COPI_0009028 (especifica local)."@pt-br ;
+    iof-av:usageNote "Every installation site has exactly one specification (cardinality restriction on copi:COPI_0009001). The converse is not required: see copi:COPI_0009028."@en,
+        "Todo sítio de instalação tem exatamente uma especificação (restrição de cardinalidade em copi:COPI_0009001). A recíproca não é exigida: ver copi:COPI_0009028."@pt-br ;
+    iof-av:firstOrderLogicAxiom "specifiedBy(x,y) → InstallationSite(x) ∧ FunctionalLocationSpecification(y) ∧ prescribedBy(x,y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is 'specified by' y then x is an 'installation site', y is a 'functional location specification', and x is 'prescribed by' y"@en,
+        "se x é 'especificado por' y então x é um 'sítio de instalação', y é uma 'especificação do local de instalação', e x é 'prescrito por' y"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "Relation from an installation site to the functional location specification of the position the site was built for."@en,
+        "Relação de um sítio de instalação para a especificação do local de instalação da posição para a qual o sítio foi construído."@pt-br .
 
 #==============================================================================
 # DATA PROPERTIES
