@@ -115,7 +115,11 @@ copi:COPI_0009001 a owl:Class ;
         "Um sítio que é o lugar físico persistente de uma instalação industrial no qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br ;
     skos:example "the site for pressure transmitter PT-23424 in the gas dehydration system"@en,
         "o sítio para o transmissor de pressão PT-23424 no sistema de desidratação de gás"@pt-br ;
-    iof-av:adaptedFrom "ISO 14224:2016 — 'a position in a functional hierarchy where a maintainable item is or can be installed'" ;
+    # TODO(author): fix the source. The draft quoted ISO 14224:2016 as defining
+    # 'functional location'; the standard defines 'tag number' (3.91) and says in
+    # Note 3 to entry that some systems call it so. The pointer below gives the
+    # clause only, with no wording, until the author checks it against the text.
+    iof-av:adaptedFrom "ISO 14224:2016, term 3.91 (tag number) and Note 3 to entry" ;
     iof-av:explanatoryNote "bfo:Site is chosen by elimination: a material entity does not persist when the position is empty; a role requires a bearer and so does not persist either; an information content entity cannot answer spatial queries; a spatial region is not relative to the plant structure. Only a site meets all four requirements."@en,
         "bfo:Site é escolhido por eliminação: uma entidade material não persiste quando a posição está vazia; um papel requer um portador e também não persiste; uma entidade de conteúdo informacional não responde a consultas espaciais; uma região espacial não é relativa à estrutura da planta. Apenas o sítio atende aos quatro requisitos."@pt-br ;
     iof-av:usageNote "An installation site exists from construction onwards and persists when empty: when the equipment is removed, the nozzles, flanges and foundation bolts remain, so the site boundaries stay anchored."@en,
