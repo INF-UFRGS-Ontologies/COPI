@@ -139,11 +139,17 @@ copi:COPI_0009001 a owl:Class ;
     iof-av:naturalLanguageDefinition "A site that is the persistent physical place in an industrial facility at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
         "Um sítio que é o lugar físico persistente de uma instalação industrial no qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br .
 
+# TODO(author): labels pending approval. The five level classes below are now
+# subclasses of copi:COPI_0009009 (decision A, 2026-11-27): they are levels of
+# the functional breakdown of specifications, not sites. Their labels and the
+# annotation text that quotes them still read '... site' until the new labels
+# are approved; only the OWL axioms were changed.
+
 # plant site
 copi:COPI_0009002 a owl:Class ;
     rdfs:label "plant site"@en,
         "sítio da planta"@pt-br ;
-    rdfs:subClassOf copi:COPI_0009001 ;
+    rdfs:subClassOf copi:COPI_0009009 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:PlantSite" ;
     rdfs:comment "A functional location at the top of a facility's functional hierarchy, standing for an entire plant or installation."@en,
@@ -158,7 +164,7 @@ copi:COPI_0009002 a owl:Class ;
 copi:COPI_0009003 a owl:Class ;
     rdfs:label "system site"@en,
         "sítio do sistema"@pt-br ;
-    rdfs:subClassOf copi:COPI_0009001,
+    rdfs:subClassOf copi:COPI_0009009,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009021 ;
             owl:someValuesFrom copi:COPI_0009002 ] ;
@@ -179,7 +185,7 @@ copi:COPI_0009003 a owl:Class ;
 copi:COPI_0009004 a owl:Class ;
     rdfs:label "subsystem site"@en,
         "sítio do subsistema"@pt-br ;
-    rdfs:subClassOf copi:COPI_0009001,
+    rdfs:subClassOf copi:COPI_0009009,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009021 ;
             owl:someValuesFrom copi:COPI_0009003 ] ;
@@ -201,7 +207,7 @@ copi:COPI_0009004 a owl:Class ;
 copi:COPI_0009005 a owl:Class ;
     rdfs:label "equipment unit site"@en,
         "sítio da unidade de equipamento"@pt-br ;
-    rdfs:subClassOf copi:COPI_0009001,
+    rdfs:subClassOf copi:COPI_0009009,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009021 ;
             owl:someValuesFrom copi:COPI_0009004 ] ;
@@ -221,7 +227,7 @@ copi:COPI_0009005 a owl:Class ;
 copi:COPI_0009006 a owl:Class ;
     rdfs:label "maintainable item site"@en,
         "sítio do item manutenível"@pt-br ;
-    rdfs:subClassOf copi:COPI_0009001,
+    rdfs:subClassOf copi:COPI_0009009,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009021 ;
             owl:someValuesFrom copi:COPI_0009005 ] ;
@@ -378,38 +384,43 @@ copi:COPI_0009020 a owl:ObjectProperty ;
     iof-av:naturalLanguageDefinition "Relation from an installation site to a material entity that provides the reference frame fixing the installation site's boundaries."@en,
         "Relação de um sítio de instalação para uma entidade material que fornece o referencial que fixa os limites do sítio de instalação."@pt-br .
 
-# part of system site
+# functional subdivision of
 copi:COPI_0009021 a owl:ObjectProperty, owl:TransitiveProperty ;
-    rdfs:label "part of system site"@en,
+    rdfs:label "functional subdivision of"@en,
+        "subdivisão funcional de"@pt-br ;
+    skos:altLabel "part of system site"@en,
         "parte de sítio do sistema"@pt-br ;
-    rdfs:subPropertyOf obo:BFO_0000176 ;
     owl:inverseOf copi:COPI_0009022 ;
-    rdfs:domain copi:COPI_0009001 ;
-    rdfs:range copi:COPI_0009001 ;
+    rdfs:domain copi:COPI_0009009 ;
+    rdfs:range copi:COPI_0009009 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:partOfSystemSite" ;
-    rdfs:comment "Relation between two functional locations such that the first is a part of the second in the facility's functional hierarchy. Transitive, so queries can cross hierarchy levels."@en,
-        "Relação entre dois locais de instalação tal que o primeiro é parte do segundo na hierarquia funcional da instalação. Transitiva, permitindo consultas através dos níveis da hierarquia."@pt-br ;
-    skos:example "a maintainable item site is part of system site its equipment unit site"@en ;
-    iof-av:explanatoryNote "Specialises bfo:continuant part of (BFO_0000176). v0.8 used BFO_0000050 (part of), which BFO 2020 core does not declare."@en ;
-    iof-av:firstOrderLogicAxiom "partOfSystemSite(x,y) → FunctionalLocation(x) ∧ FunctionalLocation(y) ∧ continuantPartOf(x,y)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is 'part of system site' y then x and y are 'functional location's and x is 'continuant part of' y"@en,
-        "se x é 'parte de sítio do sistema' de y então x e y são 'locais de instalação' e x é 'parte continuante de' y"@pt-br ;
+    rdfs:comment "Relation between two functional location specifications such that the position the first specifies is a subdivision, at a lower level of the facility's functional breakdown, of the position the second specifies. Transitive, so queries can cross hierarchy levels."@en,
+        "Relação entre duas especificações do local de instalação tal que a posição que a primeira especifica é uma subdivisão, num nível inferior da estrutura funcional da instalação, da posição que a segunda especifica. Transitiva, permitindo consultas através dos níveis da hierarquia."@pt-br ;
+    skos:example "the specification of position PT-23424 is a functional subdivision of the specification of the inlet separator unit it belongs to"@en,
+        "a especificação da posição PT-23424 é subdivisão funcional da especificação da unidade do separador de entrada a que ela pertence"@pt-br ;
+    iof-av:explanatoryNote "The functional hierarchy lives on the specifications, not on the installation sites, which have no hierarchy of their own. NOT a sub-property of bfo:continuant part of (BFO_0000176), which the 0.1.0 draft asserted when the relation held between sites: a functional decomposition between specifications is not mereology. It orders positions in the breakdown structure and does not say that one specification is a part of the other. v0.8 used BFO_0000050 (part of) between sites."@en,
+        "A hierarquia funcional vive nas especificações, e não nos sítios de instalação, que não têm hierarquia própria. NÃO é subpropriedade de bfo:continuant part of (BFO_0000176), como o rascunho 0.1.0 asseria quando a relação valia entre sítios: uma decomposição funcional entre especificações não é mereologia. Ela ordena posições na estrutura de decomposição e não diz que uma especificação é parte da outra. A v0.8 usava BFO_0000050 (part of) entre sítios."@pt-br ;
+    iof-av:firstOrderLogicAxiom "functionalSubdivisionOf(x,y) → FunctionalLocationSpecification(x) ∧ FunctionalLocationSpecification(y); functionalSubdivisionOf(x,y) ∧ functionalSubdivisionOf(y,z) → functionalSubdivisionOf(x,z)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'functional subdivision of' y then x and y are 'functional location specification's; if x is a 'functional subdivision of' y and y of z then x is a 'functional subdivision of' z"@en,
+        "se x é 'subdivisão funcional de' y então x e y são 'especificações do local de instalação'; se x é 'subdivisão funcional de' y e y de z então x é 'subdivisão funcional de' z"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation between two functional locations such that the first is a part of the second in the facility's functional hierarchy."@en,
-        "Relação entre dois locais de instalação tal que o primeiro é parte do segundo na hierarquia funcional da instalação."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation between two functional location specifications such that the position the first specifies is a subdivision, at a lower level of the facility's functional breakdown, of the position the second specifies."@en,
+        "Relação entre duas especificações do local de instalação tal que a posição que a primeira especifica é uma subdivisão, num nível inferior da estrutura funcional da instalação, da posição que a segunda especifica."@pt-br .
 
-# has system site part
+# has functional subdivision
 copi:COPI_0009022 a owl:ObjectProperty ;
-    rdfs:label "has system site part"@en,
+    rdfs:label "has functional subdivision"@en,
+        "tem subdivisão funcional"@pt-br ;
+    skos:altLabel "has system site part"@en,
         "tem parte de sítio do sistema"@pt-br ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:hasSystemSitePart" ;
-    rdfs:comment "Inverse of 'part of system site'."@en,
-        "Inversa de 'parte de sítio do sistema'."@pt-br ;
+    rdfs:comment "Inverse of 'functional subdivision of'."@en,
+        "Inversa de 'subdivisão funcional de'."@pt-br ;
     iof-av:isPrimitive false ;
-    iof-av:naturalLanguageDefinition "Inverse of 'part of system site'."@en,
-        "Inversa de 'parte de sítio do sistema'."@pt-br .
+    iof-av:naturalLanguageDefinition "Inverse of 'functional subdivision of'."@en,
+        "Inversa de 'subdivisão funcional de'."@pt-br .
 
 # identifies
 copi:COPI_0009023 a owl:ObjectProperty, owl:FunctionalProperty ;
