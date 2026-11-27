@@ -94,13 +94,15 @@ módulos-ponte separados."""@pt-br ;
 # CLASSES
 #==============================================================================
 
-# functional location
+# installation site
 copi:COPI_0009001 a owl:Class ;
-    rdfs:label "functional location"@en,
-        "local de instalação"@pt-br ;
-    skos:altLabel "FL"@en,
+    rdfs:label "installation site"@en,
+        "sítio de instalação"@pt-br ;
+    skos:altLabel "functional location"@en,
+        "FL"@en,
         "installation position"@en,
         "tag location"@en,
+        "local de instalação"@pt-br,
         "LI"@pt-br,
         "posição de instalação"@pt-br ;
     rdfs:subClassOf obo:BFO_0000029,
@@ -109,23 +111,25 @@ copi:COPI_0009001 a owl:Class ;
             owl:someValuesFrom obo:BFO_0000040 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:FunctionalLocation" ;
-    rdfs:comment "A site that is a persistent position in an industrial facility's functional hierarchy at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
-        "Um sítio que é uma posição persistente na hierarquia funcional de uma instalação industrial, na qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br ;
+    rdfs:comment "A site that is the persistent physical place in an industrial facility at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
+        "Um sítio que é o lugar físico persistente de uma instalação industrial no qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br ;
     skos:example "the site for pressure transmitter PT-23424 in the gas dehydration system"@en,
         "o sítio para o transmissor de pressão PT-23424 no sistema de desidratação de gás"@pt-br ;
     iof-av:adaptedFrom "ISO 14224:2016 — 'a position in a functional hierarchy where a maintainable item is or can be installed'" ;
     iof-av:explanatoryNote "bfo:Site is chosen by elimination: a material entity does not persist when the position is empty; a role requires a bearer and so does not persist either; an information content entity cannot answer spatial queries; a spatial region is not relative to the plant structure. Only a site meets all four requirements."@en,
         "bfo:Site é escolhido por eliminação: uma entidade material não persiste quando a posição está vazia; um papel requer um portador e também não persiste; uma entidade de conteúdo informacional não responde a consultas espaciais; uma região espacial não é relativa à estrutura da planta. Apenas o sítio atende aos quatro requisitos."@pt-br ;
-    iof-av:usageNote "A functional location persists when empty: when the equipment is removed, the nozzles, flanges and foundation bolts remain, so the site boundaries stay anchored."@en,
-        "Um local de instalação persiste quando vazio: quando o equipamento é removido, os bocais, flanges e chumbadores permanecem, e os limites do sítio continuam ancorados."@pt-br ;
-    iof-av:firstOrderLogicAxiom "FunctionalLocation(x) → Site(x) ∧ ∃y(MaterialEntity(y) ∧ hasBoundaryDeterminedBy(x,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'functional location' then x is a 'site' that 'has boundary determined by' some 'material entity'"@en,
-        "se x é um 'local de instalação' então x é um 'sítio' que 'tem limite determinado por' alguma 'entidade material'"@pt-br ;
+    iof-av:usageNote "An installation site exists from construction onwards and persists when empty: when the equipment is removed, the nozzles, flanges and foundation bolts remain, so the site boundaries stay anchored."@en,
+        "Um sítio de instalação existe desde a construção e persiste quando vazio: quando o equipamento é removido, os bocais, flanges e chumbadores permanecem, e os limites do sítio continuam ancorados."@pt-br,
+        "'Functional location' is kept as an alternative label in the sense of the physical place: the site in the plant where the item sits. In the sense of the register entry that a functional location code and an equipment tag designate, the term names copi:COPI_0009009 (functional location specification). The position's place in the functional breakdown is stated on the specification, not on the site: the installation site has no hierarchy of its own."@en,
+        "'Local de instalação' é mantido como rótulo alternativo no sentido do lugar físico: o sítio da planta onde o item fica. No sentido do registro do cadastro que um código do local de instalação e uma tag de equipamento designam, o termo nomeia copi:COPI_0009009 (especificação do local de instalação). O lugar da posição na estrutura funcional é declarado na especificação, não no sítio: o sítio de instalação não tem hierarquia própria."@pt-br ;
+    iof-av:firstOrderLogicAxiom "InstallationSite(x) → Site(x) ∧ ∃y(MaterialEntity(y) ∧ hasBoundaryDeterminedBy(x,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'installation site' then x is a 'site' that 'has boundary determined by' some 'material entity'"@en,
+        "se x é um 'sítio de instalação' então x é um 'sítio' que 'tem limite determinado por' alguma 'entidade material'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:primitiveRationale "Persistence through equipment replacement and position within a functional hierarchy are identity conditions that OWL 2 DL cannot state as sufficient conditions; the OWL form carries the genus and the boundary restriction only."@en,
-        "A persistência através da substituição de equipamento e a posição numa hierarquia funcional são condições de identidade que o OWL 2 DL não expressa como condições suficientes; a forma OWL carrega apenas o gênero e a restrição de limite."@pt-br ;
-    iof-av:naturalLanguageDefinition "A site that is a persistent position in an industrial facility's functional hierarchy at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
-        "Um sítio que é uma posição persistente na hierarquia funcional de uma instalação industrial, na qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br .
+    iof-av:primitiveRationale "Persistence through equipment replacement is an identity condition that OWL 2 DL cannot state as a sufficient condition; the OWL form carries the genus and the boundary restriction only."@en,
+        "A persistência através da substituição de equipamento é uma condição de identidade que o OWL 2 DL não expressa como condição suficiente; a forma OWL carrega apenas o gênero e a restrição de limite."@pt-br ;
+    iof-av:naturalLanguageDefinition "A site that is the persistent physical place in an industrial facility at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
+        "Um sítio que é o lugar físico persistente de uma instalação industrial no qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br .
 
 # plant site
 copi:COPI_0009002 a owl:Class ;
@@ -287,23 +291,27 @@ copi:COPI_0009008 a owl:Class ;
 copi:COPI_0009009 a owl:Class ;
     rdfs:label "functional location specification"@en,
         "especificação do local de instalação"@pt-br ;
-    skos:altLabel "FL specification"@en,
-        "especificação LI"@pt-br ;
+    skos:altLabel "functional location"@en,
+        "FL specification"@en,
+        "especificação LI"@pt-br,
+        "local de instalação"@pt-br ;
     rdfs:subClassOf iof-constr:RequirementSpecification ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:FunctionalLocationSpecification" ;
-    rdfs:comment "A requirement specification that states the requirements a material artifact must meet to be installed at a functional location."@en,
-        "Uma especificação de requisitos que declara os requisitos que um artefato material deve atender para ser instalado em um local de instalação."@pt-br ;
+    rdfs:comment "A requirement specification that states the requirements a material artifact must meet to occupy one position of an industrial facility's functional breakdown. It exists from design onwards, one per position, and is what the functional location code and the equipment tag designate."@en,
+        "Uma especificação de requisitos que declara os requisitos que um artefato material deve atender para ocupar uma posição da estrutura funcional de uma instalação industrial. Existe desde o projeto, uma por posição, e é o que o código do local de instalação e a tag de equipamento designam."@pt-br ;
     skos:example "the instrument datasheet for position PT-23424: pressure sensing duty, 0–350 bar, ATEX Zone 1"@en,
         "a folha de dados de instrumento da posição PT-23424: serviço de medição de pressão, 0–350 bar, ATEX Zona 1"@pt-br ;
     iof-av:explanatoryNote "Placed under iof:RequirementSpecification so that CQ-08 ('does the installed item satisfy the requirements of its functional location?') is asked with iof:satisfiesRequirement."@en,
         "Colocada sob iof:RequirementSpecification para que a CQ-08 ('o item instalado satisfaz os requisitos do seu local de instalação?') seja consultada com iof:satisfiesRequirement."@pt-br ;
-    iof-av:usageNote "No existential restriction is asserted on this class. v0.8 required an instance of bfo:Function (fl:requiresFunction), which forced a function instance with no bearer whenever the position was empty — the very case the pattern exists to represent."@en,
+    iof-av:usageNote "'Functional location' is kept as an alternative label in the sense of the register entry: what the engineering and maintenance registers record for a position under a code and a tag, from design onwards and whether or not the position has been built. In the sense of the physical place, the term names copi:COPI_0009001 (installation site)."@en,
+        "'Local de instalação' é mantido como rótulo alternativo no sentido do registro do cadastro: o que os cadastros de engenharia e de manutenção registram para uma posição sob um código e uma tag, desde o projeto e tenha a posição sido construída ou não. No sentido do lugar físico, o termo nomeia copi:COPI_0009001 (sítio de instalação)."@pt-br,
+        "No existential restriction is asserted on this class. v0.8 required an instance of bfo:Function (fl:requiresFunction), which forced a function instance with no bearer whenever the position was empty — the very case the pattern exists to represent."@en,
         "Nenhuma restrição existencial é asserida nesta classe. A v0.8 exigia uma instância de bfo:Function (fl:requiresFunction), o que forçava uma instância de função sem portador sempre que a posição estivesse vazia — justamente o caso que o padrão existe para representar."@pt-br,
         "NOT YET GROUNDED IN A SOURCE: none of the 17 OBDA mappings of the deployed OntoKG pipeline produces an instance of this class, and none of the four source tables carries one. The real counterpart is the position's class plus its required property values (CFIHOS tag class and tag properties; SAP PM functional-location classification and characteristics), carried by dated documents. See PENDING 2 in the file header. The expected item class, which IS in the source (tb_locais.class_code), is carried by copi:COPI_0009033 on the position itself."@en ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A requirement specification that states the requirements a material artifact must meet to be installed at a functional location."@en,
-        "Uma especificação de requisitos que declara os requisitos que um artefato material deve atender para ser instalado em um local de instalação."@pt-br .
+    iof-av:naturalLanguageDefinition "A requirement specification that states the requirements a material artifact must meet to occupy one position of an industrial facility's functional breakdown. It exists from design onwards, one per position, and is what the functional location code and the equipment tag designate."@en,
+        "Uma especificação de requisitos que declara os requisitos que um artefato material deve atender para ocupar uma posição da estrutura funcional de uma instalação industrial. Existe desde o projeto, uma por posição, e é o que o código do local de instalação e a tag de equipamento designam."@pt-br .
 
 # installation period
 copi:COPI_0009010 a owl:Class ;
@@ -319,20 +327,20 @@ copi:COPI_0009010 a owl:Class ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass copi:COPI_0009001 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
-    rdfs:comment "A process during which one material artifact occupies one functional location, bounded by the moment it is installed and the moment it is removed."@en,
-        "Um processo durante o qual um artefato material ocupa um local de instalação, delimitado pelo momento em que é instalado e pelo momento em que é removido."@pt-br ;
+    rdfs:comment "A process during which one material artifact occupies one installation site, bounded by the moment it is installed and the moment it is removed."@en,
+        "Um processo durante o qual um artefato material ocupa um sítio de instalação, delimitado pelo momento em que é instalado e pelo momento em que é removido."@pt-br ;
     skos:example "pump EQ-0001 at position 30234.TEG.CIRC.02.01 from 2018-03-01 to 2022-07-14"@en,
         "bomba EQ-0001 na posição 30234.TEG.CIRC.02.01 de 2018-03-01 a 2022-07-14"@pt-br ;
     iof-av:explanatoryNote "Introduced in place of the v0.8 encoding, which made fl:installedAt functional and put fl:installedDate and fl:removedDate on the artifact as functional data properties. That encoding allowed one installation per artifact for its whole life: a rotable spare returning from the workshop to a second position made the ontology inconsistent. The dates belong to the period, where being functional is correct."@en,
         "Introduzida no lugar da codificação da v0.8, que fazia fl:installedAt funcional e punha fl:installedDate e fl:removedDate no artefato como propriedades de dados funcionais. Aquela codificação permitia uma única instalação por artefato em toda a sua vida: um sobressalente rotativo que voltasse da oficina para uma segunda posição tornava a ontologia inconsistente. As datas pertencem ao período, onde ser funcional é o comportamento correto."@pt-br ;
     iof-av:usageNote "The item currently installed at a position is the one whose installation period has no removed date. That is a closed-world reading, so it is a query (SPARQL FILTER NOT EXISTS), not an axiom."@en,
         "O item atualmente instalado numa posição é aquele cujo período de instalação não tem data de remoção. Essa é uma leitura de mundo fechado, portanto é uma consulta (SPARQL FILTER NOT EXISTS), e não um axioma."@pt-br ;
-    iof-av:firstOrderLogicAxiom "InstallationPeriod(x) → Process(x) ∧ ∃!y(MaterialArtifact(y) ∧ installationOf(x,y)) ∧ ∃!z(FunctionalLocation(z) ∧ installationSite(x,z))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'installation period' then x is a 'process' that is the 'installation of' exactly one 'material artifact' and has 'installation site' exactly one 'functional location'"@en,
-        "se x é um 'período de instalação' então x é um 'processo' que é a 'instalação de' exatamente um 'artefato material' e tem 'sítio de instalação' exatamente um 'local de instalação'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "InstallationPeriod(x) → Process(x) ∧ ∃!y(MaterialArtifact(y) ∧ installationOf(x,y)) ∧ ∃!z(InstallationSite(z) ∧ hasInstallationSite(x,z))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'installation period' then x is a 'process' that is the 'installation of' exactly one 'material artifact' and 'has installation site' exactly one 'installation site'"@en,
+        "se x é um 'período de instalação' então x é um 'processo' que é a 'instalação de' exatamente um 'artefato material' e 'tem sítio de instalação' exatamente um 'sítio de instalação'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A process during which one material artifact occupies one functional location, bounded by the moment it is installed and the moment it is removed."@en,
-        "Um processo durante o qual um artefato material ocupa um local de instalação, delimitado pelo momento em que é instalado e pelo momento em que é removido."@pt-br .
+    iof-av:naturalLanguageDefinition "A process during which one material artifact occupies one installation site, bounded by the moment it is installed and the moment it is removed."@en,
+        "Um processo durante o qual um artefato material ocupa um sítio de instalação, delimitado pelo momento em que é instalado e pelo momento em que é removido."@pt-br .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( copi:COPI_0009002 copi:COPI_0009003 copi:COPI_0009004 copi:COPI_0009005 copi:COPI_0009006 ) .
@@ -349,18 +357,18 @@ copi:COPI_0009020 a owl:ObjectProperty ;
     rdfs:range obo:BFO_0000040 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:hasBoundaryDeterminedBy" ;
-    rdfs:comment "Relation from a functional location to a material entity that provides the reference frame fixing the functional location's boundaries."@en,
-        "Relação de um local de instalação para uma entidade material que fornece o referencial que fixa os limites do local de instalação."@pt-br ;
+    rdfs:comment "Relation from an installation site to a material entity that provides the reference frame fixing the installation site's boundaries."@en,
+        "Relação de um sítio de instalação para uma entidade material que fornece o referencial que fixa os limites do sítio de instalação."@pt-br ;
     skos:example "the PT-23424 site has boundary determined by the Deck C mounting structure"@en ;
     iof-av:explanatoryNote "Range widened from bfo:Object (v0.8 OWL) to bfo:MaterialEntity, to match the v0.8 first-order axiom: delimiting structures such as a deck frame with its brackets are often object aggregates or fiat parts, not objects."@en,
         "Imagem ampliada de bfo:Object (OWL da v0.8) para bfo:MaterialEntity, para coincidir com o axioma de primeira ordem da v0.8: estruturas delimitadoras como uma estrutura de convés com seus suportes são frequentemente agregados de objetos ou partes fiat, e não objetos."@pt-br ;
     iof-av:usageNote "Implements BFO site semantics: a site's boundaries are determined in relation to material entities without coinciding with them."@en ;
-    iof-av:firstOrderLogicAxiom "hasBoundaryDeterminedBy(x,y) → FunctionalLocation(x) ∧ MaterialEntity(y)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x 'has boundary determined by' y then x is a 'functional location' and y is a 'material entity'"@en,
-        "se x 'tem limite determinado por' y então x é um 'local de instalação' e y é uma 'entidade material'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "hasBoundaryDeterminedBy(x,y) → InstallationSite(x) ∧ MaterialEntity(y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'has boundary determined by' y then x is an 'installation site' and y is a 'material entity'"@en,
+        "se x 'tem limite determinado por' y então x é um 'sítio de instalação' e y é uma 'entidade material'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation from a functional location to a material entity that provides the reference frame fixing the functional location's boundaries."@en,
-        "Relação de um local de instalação para uma entidade material que fornece o referencial que fixa os limites do local de instalação."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from an installation site to a material entity that provides the reference frame fixing the installation site's boundaries."@en,
+        "Relação de um sítio de instalação para uma entidade material que fornece o referencial que fixa os limites do sítio de instalação."@pt-br .
 
 # part of system site
 copi:COPI_0009021 a owl:ObjectProperty, owl:TransitiveProperty ;
@@ -477,19 +485,19 @@ copi:COPI_0009027 a owl:ObjectProperty ;
     owl:propertyChainAxiom ( [ owl:inverseOf copi:COPI_0009031 ] copi:COPI_0009032 ) ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:installedAt" ;
-    rdfs:comment "Relation from a material artifact to a functional location at which it is installed at some time. Entailed by the chain inverse(installation of) ∘ installation site, so it holds for every installation period of the artifact, past or current."@en,
-        "Relação de um artefato material para um local de instalação no qual ele está instalado em algum tempo. Inferida pela cadeia inversa de 'instalação de' composta com 'sítio de instalação', valendo para todo período de instalação do artefato, passado ou atual."@pt-br ;
+    rdfs:comment "Relation from a material artifact to an installation site at which it is installed at some time. Entailed by the chain inverse(installation of) ∘ has installation site, so it holds for every installation period of the artifact, past or current."@en,
+        "Relação de um artefato material para um sítio de instalação no qual ele está instalado em algum tempo. Inferida pela cadeia inversa de 'instalação de' composta com 'tem sítio de instalação', valendo para todo período de instalação do artefato, passado ou atual."@pt-br ;
     skos:example "pump EQ-0001 installed at position A (2018–2022) and, after refurbishment, at position B (2024–)"@en ;
     iof-av:explanatoryNote "Not functional. v0.8 made it functional (and equivalently asserted installedAt some Thing ⊑ installedAt max 1 FunctionalLocation), which made a rotable spare reinstalled at a second position inconsistent."@en,
         "Não é funcional. A v0.8 a fazia funcional (e, de forma equivalente, asseria installedAt some Thing ⊑ installedAt max 1 FunctionalLocation), o que tornava inconsistente um sobressalente rotativo reinstalado numa segunda posição."@pt-br ;
     iof-av:usageNote "Reads 'at some time', following the IOF naming convention (componentPartOfAtSomeTime). For the item installed now, query the installation period with no removed date; for the item installed on a given date, query the period whose interval contains it."@en,
         "Lê-se 'em algum tempo', seguindo a convenção de nomes do IOF (componentPartOfAtSomeTime). Para o item instalado agora, consulte o período de instalação sem data de remoção; para o item instalado numa data dada, consulte o período cujo intervalo a contém."@pt-br ;
-    iof-av:firstOrderLogicAxiom "installedAt(x,y) → MaterialArtifact(x) ∧ FunctionalLocation(y) ∧ ∃p(InstallationPeriod(p) ∧ installationOf(p,x) ∧ installationSite(p,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is 'installed at' y then there is an 'installation period' that is the 'installation of' x and has 'installation site' y"@en,
-        "se x está 'instalado em' y então existe um 'período de instalação' que é a 'instalação de' x e tem 'sítio de instalação' y"@pt-br ;
+    iof-av:firstOrderLogicAxiom "installedAt(x,y) → MaterialArtifact(x) ∧ InstallationSite(y) ∧ ∃p(InstallationPeriod(p) ∧ installationOf(p,x) ∧ hasInstallationSite(p,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is 'installed at' y then there is an 'installation period' that is the 'installation of' x and 'has installation site' y"@en,
+        "se x está 'instalado em' y então existe um 'período de instalação' que é a 'instalação de' x e 'tem sítio de instalação' y"@pt-br ;
     iof-av:isPrimitive false ;
-    iof-av:naturalLanguageDefinition "Relation from a material artifact to a functional location at which it is installed at some time."@en,
-        "Relação de um artefato material para um local de instalação no qual ele está instalado em algum tempo."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from a material artifact to an installation site at which it is installed at some time."@en,
+        "Relação de um artefato material para um sítio de instalação no qual ele está instalado em algum tempo."@pt-br .
 
 # specifies location
 copi:COPI_0009028 a owl:ObjectProperty ;
@@ -517,35 +525,37 @@ copi:COPI_0009031 a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain copi:COPI_0009010 ;
     rdfs:range iof-constr:MaterialArtifact ;
     rdfs:isDefinedBy copi:copi-floc ;
-    rdfs:comment "Relation from an installation period to the single material artifact that occupies the functional location during that period."@en,
-        "Relação de um período de instalação para o único artefato material que ocupa o local de instalação durante esse período."@pt-br ;
+    rdfs:comment "Relation from an installation period to the single material artifact that occupies the installation site during that period."@en,
+        "Relação de um período de instalação para o único artefato material que ocupa o sítio de instalação durante esse período."@pt-br ;
     iof-av:explanatoryNote "Specialises bfo:has participant (BFO_0000057). Functional: one period concerns one artifact; an artifact with several installations has several periods."@en,
         "Especializa bfo:has participant (BFO_0000057). Funcional: um período diz respeito a um artefato; um artefato com várias instalações tem vários períodos."@pt-br ;
     iof-av:firstOrderLogicAxiom "installationOf(x,y) → InstallationPeriod(x) ∧ MaterialArtifact(y) ∧ hasParticipant(x,y)" ;
     iof-av:semiFormalNaturalLanguageAxiom "if x is the 'installation of' y then x is an 'installation period', y is a 'material artifact', and x 'has participant' y"@en,
         "se x é a 'instalação de' y então x é um 'período de instalação', y é um 'artefato material', e x 'tem participante' y"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation from an installation period to the single material artifact that occupies the functional location during that period."@en,
-        "Relação de um período de instalação para o único artefato material que ocupa o local de instalação durante esse período."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from an installation period to the single material artifact that occupies the installation site during that period."@en,
+        "Relação de um período de instalação para o único artefato material que ocupa o sítio de instalação durante esse período."@pt-br .
 
-# installation site
+# has installation site
 copi:COPI_0009032 a owl:ObjectProperty, owl:FunctionalProperty ;
-    rdfs:label "installation site"@en,
+    rdfs:label "has installation site"@en,
+        "tem sítio de instalação"@pt-br ;
+    skos:altLabel "installation site"@en,
         "sítio de instalação"@pt-br ;
     rdfs:subPropertyOf obo:BFO_0000066 ;
     rdfs:domain copi:COPI_0009010 ;
     rdfs:range copi:COPI_0009001 ;
     rdfs:isDefinedBy copi:copi-floc ;
-    rdfs:comment "Relation from an installation period to the single functional location occupied during that period."@en,
-        "Relação de um período de instalação para o único local de instalação ocupado durante esse período."@pt-br ;
+    rdfs:comment "Relation from an installation period to the single installation site occupied during that period."@en,
+        "Relação de um período de instalação para o único sítio de instalação ocupado durante esse período."@pt-br ;
     iof-av:explanatoryNote "Specialises bfo:occurs in (BFO_0000066), whose range already admits sites. Functional: a period concerns one position; an artifact moved to another position starts a new period."@en,
         "Especializa bfo:occurs in (BFO_0000066), cuja imagem já admite sítios. Funcional: um período diz respeito a uma posição; um artefato movido para outra posição inicia um novo período."@pt-br ;
-    iof-av:firstOrderLogicAxiom "installationSite(x,y) → InstallationPeriod(x) ∧ FunctionalLocation(y) ∧ occursIn(x,y)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x has 'installation site' y then x is an 'installation period', y is a 'functional location', and x 'occurs in' y"@en,
-        "se x tem 'sítio de instalação' y então x é um 'período de instalação', y é um 'local de instalação', e x 'ocorre em' y"@pt-br ;
+    iof-av:firstOrderLogicAxiom "hasInstallationSite(x,y) → InstallationPeriod(x) ∧ InstallationSite(y) ∧ occursIn(x,y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'has installation site' y then x is an 'installation period', y is an 'installation site', and x 'occurs in' y"@en,
+        "se x 'tem sítio de instalação' y então x é um 'período de instalação', y é um 'sítio de instalação', e x 'ocorre em' y"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation from an installation period to the single functional location occupied during that period."@en,
-        "Relação de um período de instalação para o único local de instalação ocupado durante esse período."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from an installation period to the single installation site occupied during that period."@en,
+        "Relação de um período de instalação para o único sítio de instalação ocupado durante esse período."@pt-br .
 
 # expects item type
 copi:COPI_0009033 a owl:ObjectProperty ;
@@ -554,16 +564,16 @@ copi:COPI_0009033 a owl:ObjectProperty ;
     rdfs:domain copi:COPI_0009001 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:EquipmentTag prefix conventions (tag prefix encodes the expected item type)" ;
-    rdfs:comment "Relation from a functional location to the class of material artifact that may be installed there. The value is a class IRI, used as an individual (OWL 2 punning); no range is declared."@en,
-        "Relação de um local de instalação para a classe de artefato material que pode ali ser instalada. O valor é o IRI de uma classe, usado como indivíduo (punning do OWL 2); nenhuma imagem é declarada."@pt-br ;
+    rdfs:comment "Relation from an installation site to the class of material artifact that may be installed there. The value is a class IRI, used as an individual (OWL 2 punning); no range is declared."@en,
+        "Relação de um sítio de instalação para a classe de artefato material que pode ali ser instalada. O valor é o IRI de uma classe, usado como indivíduo (punning do OWL 2); nenhuma imagem é declarada."@pt-br ;
     skos:example "copi:COPI_0009001 instance 30234.TEG.CIRC.02.01 expects item type copi:COPI_0000155"@en ;
     iof-av:explanatoryNote "This is the one requirement slot with a source: the equipment-class code sits on the position row (tb_locais.class_code) in the deployed OntoKG pipeline, and is the SAP PM functional-location class / CFIHOS tag class. The pipeline currently asserts that class of the installed equipment instead, which is the position/item conflation this pattern exists to prevent."@en,
         "Este é o único slot de requisito com fonte: o código de classe de equipamento está na linha da posição (tb_locais.class_code) no pipeline OntoKG implantado, e corresponde à classe do local de instalação no SAP PM e à classe de tag do CFIHOS. Hoje o pipeline asserta essa classe do equipamento instalado, que é justamente a confusão entre posição e item que este padrão existe para evitar."@pt-br ;
     iof-av:usageNote "The required function is NOT a separate slot: COPI equipment categories are defined by their identity-giving function, so the function follows from the expected class through copi-core. Conformance is a closed-world check, e.g. ASK { ?p copi:COPI_0009032 ?fl ; copi:COPI_0009031 ?item . ?fl copi:COPI_0009033 ?C . FILTER NOT EXISTS { ?item rdf:type/rdfs:subClassOf* ?C } }."@en,
         "A função requerida NÃO é um slot separado: as categorias de equipamento da COPI são definidas pela função identitária, então a função decorre da classe esperada via copi-core. A conformidade é uma checagem de mundo fechado, com a consulta acima."@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation from a functional location to the class of material artifact that may be installed there."@en,
-        "Relação de um local de instalação para a classe de artefato material que pode ali ser instalada."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from an installation site to the class of material artifact that may be installed there."@en,
+        "Relação de um sítio de instalação para a classe de artefato material que pode ali ser instalada."@pt-br .
 
 #==============================================================================
 # DATA PROPERTIES
@@ -577,10 +587,10 @@ copi:COPI_0009040 a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:range xsd:double ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:hasCoordinateX" ;
-    rdfs:comment "The X coordinate of a functional location in the reference frame of the material entity that determines its boundary."@en,
-        "A coordenada X de um local de instalação no referencial da entidade material que determina seu limite."@pt-br ;
-    iof-av:naturalLanguageDefinition "The X coordinate of a functional location in the reference frame of the material entity that determines its boundary."@en,
-        "A coordenada X de um local de instalação no referencial da entidade material que determina seu limite."@pt-br .
+    rdfs:comment "The X coordinate of an installation site in the reference frame of the material entity that determines its boundary."@en,
+        "A coordenada X de um sítio de instalação no referencial da entidade material que determina seu limite."@pt-br ;
+    iof-av:naturalLanguageDefinition "The X coordinate of an installation site in the reference frame of the material entity that determines its boundary."@en,
+        "A coordenada X de um sítio de instalação no referencial da entidade material que determina seu limite."@pt-br .
 
 # has coordinate Y
 copi:COPI_0009041 a owl:DatatypeProperty, owl:FunctionalProperty ;
@@ -590,10 +600,10 @@ copi:COPI_0009041 a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:range xsd:double ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:hasCoordinateY" ;
-    rdfs:comment "The Y coordinate of a functional location in the reference frame of the material entity that determines its boundary."@en,
-        "A coordenada Y de um local de instalação no referencial da entidade material que determina seu limite."@pt-br ;
-    iof-av:naturalLanguageDefinition "The Y coordinate of a functional location in the reference frame of the material entity that determines its boundary."@en,
-        "A coordenada Y de um local de instalação no referencial da entidade material que determina seu limite."@pt-br .
+    rdfs:comment "The Y coordinate of an installation site in the reference frame of the material entity that determines its boundary."@en,
+        "A coordenada Y de um sítio de instalação no referencial da entidade material que determina seu limite."@pt-br ;
+    iof-av:naturalLanguageDefinition "The Y coordinate of an installation site in the reference frame of the material entity that determines its boundary."@en,
+        "A coordenada Y de um sítio de instalação no referencial da entidade material que determina seu limite."@pt-br .
 
 # has coordinate Z
 copi:COPI_0009042 a owl:DatatypeProperty, owl:FunctionalProperty ;
@@ -603,11 +613,11 @@ copi:COPI_0009042 a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:range xsd:double ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:hasCoordinateZ" ;
-    rdfs:comment "The Z coordinate (elevation) of a functional location in the reference frame of the material entity that determines its boundary."@en,
-        "A coordenada Z (elevação) de um local de instalação no referencial da entidade material que determina seu limite."@pt-br ;
+    rdfs:comment "The Z coordinate (elevation) of an installation site in the reference frame of the material entity that determines its boundary."@en,
+        "A coordenada Z (elevação) de um sítio de instalação no referencial da entidade material que determina seu limite."@pt-br ;
     skos:example "+12.6 m (Deck C level, synthetic)"@en ;
-    iof-av:naturalLanguageDefinition "The Z coordinate (elevation) of a functional location in the reference frame of the material entity that determines its boundary."@en,
-        "A coordenada Z (elevação) de um local de instalação no referencial da entidade material que determina seu limite."@pt-br .
+    iof-av:naturalLanguageDefinition "The Z coordinate (elevation) of an installation site in the reference frame of the material entity that determines its boundary."@en,
+        "A coordenada Z (elevação) de um sítio de instalação no referencial da entidade material que determina seu limite."@pt-br .
 
 # installed date
 copi:COPI_0009043 a owl:DatatypeProperty, owl:FunctionalProperty ;
@@ -617,8 +627,8 @@ copi:COPI_0009043 a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:range xsd:dateTime ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:installedDate (domain moved from the artifact to the installation period)" ;
-    rdfs:comment "The time at which the installation period began, that is, when the artifact was installed at the functional location."@en,
-        "O instante em que o período de instalação começou, isto é, quando o artefato foi instalado no local de instalação."@pt-br ;
+    rdfs:comment "The time at which the installation period began, that is, when the artifact was installed at the installation site."@en,
+        "O instante em que o período de instalação começou, isto é, quando o artefato foi instalado no sítio de instalação."@pt-br ;
     iof-av:explanatoryNote "In v0.8 this was a functional data property of the artifact, which allowed a single installation date per artifact for its whole life. On the period, being functional is correct."@en,
         "Na v0.8 esta era uma propriedade de dados funcional do artefato, o que permitia uma única data de instalação por artefato em toda a sua vida. No período, ser funcional é o comportamento correto."@pt-br ;
     iof-av:naturalLanguageDefinition "The time at which the installation period began."@en,
@@ -632,8 +642,8 @@ copi:COPI_0009044 a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:range xsd:dateTime ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:removedDate (domain moved from the artifact to the installation period)" ;
-    rdfs:comment "The time at which the installation period ended, that is, when the artifact was removed from the functional location. No value means the period is still open."@en,
-        "O instante em que o período de instalação terminou, isto é, quando o artefato foi removido do local de instalação. A ausência de valor indica que o período continua aberto."@pt-br ;
+    rdfs:comment "The time at which the installation period ended, that is, when the artifact was removed from the installation site. No value means the period is still open."@en,
+        "O instante em que o período de instalação terminou, isto é, quando o artefato foi removido do sítio de instalação. A ausência de valor indica que o período continua aberto."@pt-br ;
     iof-av:usageNote "'No value means still installed' is a closed-world reading; under OWL's open world it holds only in the application layer (e.g. SPARQL FILTER NOT EXISTS)."@en ;
     iof-av:naturalLanguageDefinition "The time at which the installation period ended. No value means the period is still open."@en,
         "O instante em que o período de instalação terminou. A ausência de valor indica que o período continua aberto."@pt-br .
