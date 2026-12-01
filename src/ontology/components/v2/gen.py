@@ -397,19 +397,21 @@ ids["copi:COPI_0000015"]="copi:COPI_0000015"
 cls("copi:COPI_0000015","loss of containment","perda de contenção", supers=[PROCESS], nld="process in which contained material leaves its containment device other than through an outflow of its storing function", source="ODR-009 §3")
 
 # ---------------------------------------------------------------- annotation properties used by the export
-for key,en,nld in [("signature","signature","JSON signature of a term function: verb, secondary, tertiary, inflows, outflows, primary flow, interface, measured quantity, force, actuation, protection. A flow takes as value a class that carries a Functional Basis flow path or a declared COPI extension; the measured quantity is the quality class that the measurement content describes, and is filled only when an outflow is a measurement signal. Force says where the differentia of the term lies: 'functional', 'constructive' or 'mixed'; it is not filled on its own but derived from the kinds of differentia that step 3 of the method reads from the definition (functional, constructive, positional, parametric; more than one may hold): functional gives 'functional', constructive gives 'constructive', the two together give 'mixed', and a term whose differentia is only positional or parametric keeps the force of its genus. Actuation is the flow that commands the operation, given as a controlled flow value or 'none'; it applies only when the primary verb is Control magnitude and is 'not applicable' otherwise. Protection is 'yes' when the definition states a protective purpose and 'not declared' otherwise"),
-                   ("primaryFunction","primary function","IRI of the function that gives the artifact its box (curation convention; design context)"),
-                   ("identityFunction","identity function","IRI of the term function whose signature individuates the artifact type, alone or together with a declared differentia outside the signature"),
-                   ("constructiveType","constructive type","constructive differentia of the term (gate, ball, shell-and-tube), kept as annotation, never as functional subclass"),
-                   ("fbTerm","Functional Basis term","path, from the root of its table, of the term of the Functional Basis (Hirtz et al. 2002) that the class renders: 'Function/…' for the function terms of Table 5, 'Flow/…' for the flow terms of Table 3")]:
+def annotation_property(key, en, nld):
     w(f'{nid(key)} a owl:AnnotationProperty ;')
     w(f'    rdfs:label "{en}"@en , "{esc(ANN[key]["label_pt"])}"@pt-br ;')
     a = ANN[key]
     for prop,val,lang in [("iof-av:naturalLanguageDefinition",nld,"en"),("iof-av:naturalLanguageDefinition",a["nld_pt"],"pt-br"),("skos:example",a["ex_en"],"en"),("skos:example",a["ex_pt"],"pt-br"),("iof-av:explanatoryNote",a["note_en"],"en"),("iof-av:explanatoryNote",a["note_pt"],"pt-br")]:
         w(f'    {prop} "{esc(val)}"@{lang} ;')
     if a.get("adapted"): w(f'    iof-av:adaptedFrom "{esc(a["adapted"])}" ;')
-    for sr in ([] if key=="fbTerm" else ["ODR-025"]) + a["sources"]: w(f'    dcterms:source "{esc(sr)}" ;')
+    for sr in ([] if key in ("fbTerm","definitionDefect") else ["ODR-025"]) + a["sources"]: w(f'    dcterms:source "{esc(sr)}" ;')
     w("    rdfs:isDefinedBy copi:copi-core .")
+for key,en,nld in [("signature","signature","JSON signature of a term function: verb, secondary, tertiary, inflows, outflows, primary flow, interface, measured quantity, force, actuation, protection. A flow takes as value a class that carries a Functional Basis flow path or a declared COPI extension; the measured quantity is the quality class that the measurement content describes, and is filled only when an outflow is a measurement signal. Force says where the differentia of the term lies: 'functional', 'constructive' or 'mixed'; it is not filled on its own but derived from the kinds of differentia that step 3 of the method reads from the definition (functional, constructive, positional, parametric; more than one may hold): functional gives 'functional', constructive gives 'constructive', the two together give 'mixed', and a term whose differentia is only positional or parametric keeps the force of its genus. Actuation is the flow that commands the operation, given as a controlled flow value or 'none'; it applies only when the primary verb is Control magnitude and is 'not applicable' otherwise. Protection is 'yes' when the definition states a protective purpose and 'not declared' otherwise"),
+                   ("primaryFunction","primary function","IRI of the function that gives the artifact its box (curation convention; design context)"),
+                   ("identityFunction","identity function","IRI of the term function whose signature individuates the artifact type, alone or together with a declared differentia outside the signature"),
+                   ("constructiveType","constructive type","constructive differentia of the term (gate, ball, shell-and-tube), kept as annotation, never as functional subclass"),
+                   ("fbTerm","Functional Basis term","path, from the root of its table, of the term of the Functional Basis (Hirtz et al. 2002) that the class renders: 'Function/…' for the function terms of Table 5, 'Flow/…' for the flow terms of Table 3")]:
+    annotation_property(key, en, nld)
 w()
 assert ids["fbTerm"] == FBTERM, ids["fbTerm"]
 
@@ -422,6 +424,13 @@ for sk, tk, ten, tpt, tfb, tnld in TERTIARIES:
     sen, spt, sfb, snld = sec_nld[sk]
     cls(tk+"Function", ten, tpt, supers=[ids[sk+"Function"]], nld=tnld,
         adapted=f"Hirtz et al. (2002), Appendix B, tertiary '{tfb}' under '{sfb}'", fb=f"Function/{_PRIM_OF[sk]}/{sfb}/{tfb}")
+# ---------------------------------------------------------------- definition defect (2026-12-01)
+# The marks of ODR-027 §15 go on an annotation property of their own. Allocated here, after every earlier entity,
+# so that no existing IRI moves.
+DEFINITION_DEFECT = "copi:COPI_0001097"
+annotation_property("definitionDefect", "definition defect", "mark that the definitions used for the class leave a gap the method records instead of filling: 'no_differentia' (the definition gives no differentia against the genus), 'differentia_by_reference' (the only differentia is the host the label already names) or 'unsupported_qualifier' (the label carries a qualifier no definition of the term states), followed, for the last two, by what the mark refers to")
+w()
+assert ids["definitionDefect"] == DEFINITION_DEFECT, ids["definitionDefect"]
 # ---------------------------------------------------------------- material flows (2026-11-17)
 # Material: no class is declared here. The Functional Basis material terms are rendered by the portions of matter of
 # copi-vocab, which are participants of a material flow, not subclasses of flow. The path is asserted here; copi-vocab

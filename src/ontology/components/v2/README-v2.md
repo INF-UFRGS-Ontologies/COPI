@@ -170,3 +170,9 @@ Pendências que esta decisão cria:
 ## ODR-027
 
 As decisões das revisões de 2026-11-17 e 2026-11-18 estão registradas no ODR-027 (`COPIeditor/docs/ontology-decisions/`), que emenda o ODR-024 §1, o ODR-025 §1 e §5 e o ODR-023. As anotações que citavam "ODR pending" passaram a citá-lo.
+
+## 2026-12-01 — anotação `definition defect`
+
+Propriedade de anotação nova, `definition defect` / `defeito de definição` (COPI_0001097), para as marcas do item 15 do ODR-027 (`no_differentia`, `differentia_by_reference`, `unsupported_qualifier`), que o export gravava em `skos:editorialNote` com prefixo. Foi alocada depois de todas as entidades anteriores, então nenhum IRI existente mudou (`ids.txt`); o bloco do core v2 passa a ser COPI_0001000 a COPI_0001097. A tabela de anotação está em `ann_ops.py` e o `gen.py` a emite no fim, como fez com os terciários.
+
+Verificação: ROBOT 1.9.5 + HermiT, 53/53 no `check.py`, 124 entidades no padrão de anotação (123 antes). O merge desta verificação não incluiu o `ro-extracted.owl` do MENO, que não estava na máquina; o mesmo merge sobre o TTL anterior também deu 53/53.
