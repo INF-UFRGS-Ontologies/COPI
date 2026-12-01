@@ -511,10 +511,10 @@ copi:COPI_0009024 a owl:ObjectProperty, owl:FunctionalProperty ;
     iof-av:naturalLanguageDefinition "Relation from an equipment tag to the single functional location specification it designates, that of the position where an item of the kind encoded by the tag prefix is or can be installed."@en,
         "Relação de uma tag de equipamento para a única especificação do local de instalação que ela designa, a da posição onde um item do tipo codificado pelo prefixo da tag está ou pode ser instalado."@pt-br .
 
-# specification designated by tag
+# designated by tag
 copi:COPI_0009025 a owl:ObjectProperty ;
-    rdfs:label "specification designated by tag"@en,
-        "especificação designada por tag"@pt-br ;
+    rdfs:label "designated by tag"@en,
+        "designada por tag"@pt-br ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:locationIdentifiedBy" ;
     rdfs:comment "Inverse of 'designates specification by tag': relation from a functional location specification to the equipment tag that designates it."@en,
