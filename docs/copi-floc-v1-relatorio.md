@@ -1,4 +1,4 @@
-# copi-floc 1.0.0-rc.1 — relatório (2026-11-27, fechado em 2026-12-01)
+# copi-floc 1.0.0-rc.1 — relatório (2026-11-27, fechado em 2026-12-01; revisão do autor aplicada no mesmo dia)
 
 Branch `feat/copi-floc-v1`, criado de `copi-core-v2`, só com commits locais. Sem merge, rebase, push, release ou tag. `copi-core.ttl`, `copi-enriched.owl`, `copi-vocab.ttl` e `components/v2/` não foram tocados (`git diff copi-core-v2` vazio nesses caminhos).
 
@@ -23,7 +23,7 @@ Sobre os arquivos não trazidos, para quando a publicação for decidida: `index
 
 | IRI (COPI_) | Rótulo antigo | Rótulo novo | O que mudou no axioma |
 |---|---|---|---|
-| 0009001 | functional location | installation site | + exatamente 1 `0009034` para `0009009`; definição sem a hierarquia; `adaptedFrom` sem a citação, com TODO |
+| 0009001 | functional location | installation site | + `0009034 some 0009009` (pelo menos uma especificação; era "exatamente uma" até a correção de 2026-12-01); definição sem a hierarquia; `adaptedFrom` sem a citação, com TODO |
 | 0009002 | plant site | plant-level specification | subclasse de `0009009` em vez de `0009001` |
 | 0009003 | system site | system-level specification | subclasse de `0009009`; `0009021 some 0009002` mantida |
 | 0009004 | subsystem site | subsystem-level specification | subclasse de `0009009`; `0009021 some 0009003` mantida |
@@ -66,7 +66,7 @@ Comando, a partir de `src/ontology` (no ODK: `make test-floc`):
 ROBOT="java -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=9 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=9 -jar ../../../ODP-FunctionalLocations/robot.jar --catalog catalog-v001.xml" sh test/floc/run-tests.sh
 ```
 
-ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execução de 2026-12-01 é offline, sobre os arquivos commitados. Resultado: 27 verificações, 27 PASS.
+ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execução de 2026-12-01 é offline, sobre os arquivos commitados. Resultado da última execução, depois da correção da cardinalidade e sobre os arquivos commitados: 31 verificações, 31 PASS.
 
 | # | Verificação | Resultado |
 |---|---|---|
@@ -75,7 +75,9 @@ ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execu
 | 3 | Função exigida | PASS: o artefato é inferido portador de storing function; o artefato declarado sem a função torna a ontologia inconsistente |
 | 4 | Armadilha | PASS: sítio ligado por `0009034` e declarado não portador de função continua consistente e não é classificado como portador |
 | 5 | Ciclo de vida | PASS: consistente; vazia = {B, C}; descomissionada em definitivo = {B, substituída por C}; recomissionada = {A, 2021} |
-| 6 | Consultas de competência e SSSOM | PASS: conjunto de dados consistente; cq1, cq3, cq4, cq5, cq6 e cq7 devolvem as linhas esperadas (CQ2 fica para as pontes de observação e de manutenção). SSSOM: 46 linhas, os 44 termos do v0.8 cobertos |
+| 8 | Consultas de competência e SSSOM | PASS: conjunto de dados consistente; cq1, cq3, cq4, cq5, cq6 e cq7 devolvem as linhas esperadas (CQ2 fica para as pontes de observação e de manutenção). SSSOM: 46 linhas, os 44 termos do v0.8 cobertos |
+| 6 | Um sítio, duas especificações (novo) | PASS: duas especificações declaradas diferentes, a segunda substituindo a primeira, o mesmo sítio ligado às duas, períodos de status coerentes: consistente; o sítio tem as duas; "em serviço neste sítio hoje" devolve só a segunda. Com a restrição antiga ("exatamente uma") o mesmo arquivo é inconsistente (conferido contra a versão anterior do `copi-floc.ttl`) |
+| 7 | IDs gerados (novo) | PASS: `test/floc/check_generated_ids.py` confere que cada classe gerada é função + 10000, está em 10000–19999, não aparece em outro componente nem no `copi-iri-map.tsv`, e que nenhum outro arquivo usa a faixa. Autoteste: trocando um ID gerado por `COPI_0001040` o script sai com erro e aponta `copi-enriched.owl` e `copi-core-v2.ttl` |
 
 A combinação com o copi-core-v2 segue a receita do `README-v2.md` (core v2 e copi-vocab sem `owl:imports`, mirrors juntados à mão), sem o `ro-extracted.owl`, que não existe nesta máquina; o perfil DL passou mesmo assim.
 
@@ -92,14 +94,63 @@ Limite conhecido: o ROBOT materializa só os tipos diretos dos indivíduos. As c
 5. **`0009033` (expects item type)** continua com domínio no sítio; no modelo de três níveis talvez pertença à especificação.
 6. **"Próximo ID livre"**: segui as subfaixas do rascunho (classes 01–19, propriedades de objeto 20–39, de dados 40–49) e abri 0009050 para anotação. O lifecycle usa o mesmo bloco.
 7. **Datas do status**: `0009043`/`0009044` não foram reutilizadas (o domínio delas faria de um período de status um período de instalação); criei `0009045`/`0009046` no mesmo padrão.
-8. **Sítio com exatamente uma especificação × supersedes**: quando uma posição substitui outra no mesmo lugar físico, o sítio antigo não pode passar à nova especificação; o teste usa um sítio novo.
+8. **Sítio e especificação**: corrigido em 2026-12-01 a pedido do autor. O sítio tem pelo menos uma especificação; "uma só em vigor de cada vez" é leitura do ciclo de vida, por consulta (teste 6). Consequência a conferir: `has tag` devolve, para um artefato instalado num sítio com duas especificações, a tag de cada uma; está dito na nota da propriedade.
 9. **Leituras das consultas** "vazia" (tem sítio e nenhum período de instalação aberto) e "descomissionada em definitivo" (período out of service aberto e posição substituída) são minhas.
 10. **Componente gerado** não importa o copi-core: `copi:copi-core` resolve, pelo catálogo, para o arquivo congelado. Ele só declara as classes de função. Cobertura: as 59 classes declaradas no core v2; funções de termo do vocab e do enriched ficam de fora.
 11. O lifecycle entrou só no catálogo, não em `copi-edit.owl`, `copi-odk.yaml` nem `OTHER_SRC`.
 12. `owl:versionIRI` do copi-floc ficou em 2026-09-10.
-13. **Autor dos commits**: o git está configurado como "Nicolau Santos", não "n0santos". Usei o configurado.
+13. **Autor dos commits**: resolvido, ver seção 9. O committer dos 19 commits reescritos continua "Nicolau Santos", porque a autorização foi só para o autor; nos commits do COPIeditor autor e committer são ambos n0santos.
 
-## 6. Verificado × inferido
+## 6. Conferências pedidas em 2026-12-01
+
+**a. `adaptedFrom` das classes de nível.** Mantidos, iguais aos do rascunho: `0009002` nível 4 (plant/unit), `0009003` nível 5 (section/system), `0009005` nível 6 (equipment class/unit), `0009006` nível 8 (component/maintainable item). `0009004` não tem `adaptedFrom`, como no rascunho, e mantém a nota de que nenhum nível da ISO 14224 lhe corresponde. Nada a repor.
+
+**b. `0009028` e `0009034` lado a lado.**
+
+| | COPI_0009028 specifies location | COPI_0009034 specified by |
+|---|---|---|
+| Domínio | `0009009` especificação (nível 1) | `0009001` sítio (nível 2) |
+| Imagem | `0009001` sítio (nível 2) | `0009009` especificação (nível 1) |
+| Pai | `iof:isAbout` | `iof:prescribedBy` |
+| Inversa | `0009034` | (declarada em `0009028`) |
+| Funcional | não | não |
+| Restrição de classe | nenhuma: uma especificação pode não ter sítio | `0009001 ⊑ 0009034 some 0009009` |
+
+Coerentes com os três níveis: a mesma ligação lida nos dois sentidos, sempre entre nível 1 e nível 2. Dois pontos para o autor: pela inversa, `0009028` passa a implicar `iof:prescribes` (que é subpropriedade de `isAbout`, então não há conflito com o pai asserido); e o rótulo "specifies location" usa "location" para o sítio, enquanto `0009024` "identifies location" usa a mesma palavra para a especificação.
+
+**c. Teste de colisão de IDs gerados.** Não existia além de uma checagem do gerador contra as classes de função. Acrescentado (verificação 7).
+
+**d. AnnotationVocabulary no mirror.**
+- Está num commit só dele e da entrada do catálogo (a0c5a85), mas a mensagem desse commit não traz a URL nem o SHA-256. Como a autorização para reescrever cobria só o autor, não mexi na mensagem: a proveniência entrou num commit novo (5439dfe) e num comentário ao lado da entrada do catálogo.
+- URL versionada: `https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/` (Accept: application/rdf+xml), baixado em 2026-12-01, 41274 bytes.
+- SHA-256: `26342082a23e629ea27777543b2e400fcd4feee8d6be22dedc72969917b01c00`.
+- **A adição some com o ODK.** `make clean` faz `rm -rf mirror/*` (Makefile, alvo `clean`, linhas 685–690), e `refresh-imports` chama `clean`. `bfo.owl` e `iof-core.owl` voltam pelos alvos `mirror-bfo` e `mirror-iof-core`, gerados dos produtos de `import_group` em `copi-odk.yaml`; o arquivo novo não é produto e não volta. `mirror/` também está no `.gitignore` (os três arquivos entraram com `git add -f`).
+- **O que mudaria na configuração** (não editei, e não testei no contêiner): acrescentar em `copi-odk.yaml`, em `import_group.products`, um produto com `mirror_from` na URL acima e regenerar com `sh run.sh make update_repo`. O ODK grava o mirror como `mirror/<id>.owl`, então a entrada do catálogo teria de apontar para esse nome. A conferir no ODK: um produto de import também gera um módulo `imports/<id>_import.owl` e um `Import` no `copi-edit.owl`, o que aqui não se quer; e se `update_repo` preserva o grupo `upstream-mirrors` do catálogo, que não é o grupo gerenciado. A alternativa sem tocar no ODK é uma regra em `copi.Makefile`, que é mantido à mão.
+
+## 7. Faixas de ID e o alocador do editor
+
+As faixas estão num lugar só: `src/ontology/ID-RANGES.md` (core v2 1000–1096; módulo 9001–9099; geradas 10000–19999; aposentados 9029 e 9030). Não subdividi o `copi-idranges.owl`: ele declara uma faixa única (1–99999) e é validado pelo `dicer-cli` no alvo `validate_idranges`, que não posso rodar aqui.
+
+Leitura do `../COPIeditor` (nada alterado lá; branch `odr-024-026` em d3c97b9, `scripts/regen_enriched_owl.py` sem modificações locais):
+
+- **Como aloca.** `allocate_missing_iris` (linhas 185–265): `used` são os números do mapa (245); `taken = used | PROTECTED_EXTRA | declared_copi_numbers()` (249); começa em `max(used) + 1` (250) e pula o que está em `taken` (253–254).
+- **Pula o bloco 1000 da core v2: sim.** `PROTECTED_EXTRA` (66–67) contém `range(1000, 1097)`, e `declared_copi_numbers()` (268–280) soma os números declarados em `DECLARING_MODULES`.
+- **Não respeita 9001–9099 nem 10000–19999.** `DECLARING_MODULES` (40–44) lista só `copi-core.ttl`, `copi-vocab.ttl` e `copi-core-v2.ttl` de `enrichment/ontologies/copi-context/`; nenhuma constante cita as duas faixas e não há limite superior.
+- **Distância.** O maior número que encontrei no mapa do editor é 808 (795 IDs distintos), não 862: confira se o 862 está noutro branch ou noutra cópia. A partir de 809, pulando 1000–1096, o alocador chega a 9001 depois de cerca de 8.090 alocações. Uma rodada que aloque centenas de IRIs atravessa o bloco 1000 sem colidir e fica longe do 9001.
+- **Fragilidades.** A proteção do bloco 1000 depende de uma constante escrita à mão, que precisa acompanhar a core v2 se ela passar de 1096 (a leitura de `copi-core-v2.ttl` cobre isso só enquanto a cópia em `copi-context/` estiver atualizada). O `copi-iri-map.tsv` deste repositório (`src/ontology/`, maior ID 385) está atrás do do editor (449 IDs a menos).
+
+## 8. Para o fechamento da 1.0
+
+1. Incluir `copi-floc`, `copi-floc-lifecycle` e `copi-floc-functions` no deploy, sobre o `deploy.yml` da v2. Hoje só o `copi-floc` tem alvos de publicação em `copi.Makefile` (`MODULE_PRODUCTS`); o lifecycle e o componente gerado não têm, nem estão em `copi-edit.owl`, `copi-odk.yaml` ou `OTHER_SRC`.
+2. Escrever a seção do README para os três níveis.
+3. Fixar a fonte do `adaptedFrom` de `COPI_0009001` (TODO no arquivo: ISO 14224:2016, termo 3.91 e nota 3).
+4. Decorrentes desta rodada: gerar as 59 classes de `copi-floc-functions` (hoje 3); resolver o mirror do AnnotationVocabulary na configuração do ODK; regenerar `docs/copi-floc.html`; atualizar o `owl:versionIRI`; decidir se o alocador do editor passa a conhecer 9001–9099 e 10000–19999.
+
+## 9. Autor dos commits
+
+Com a autorização do autor, os 19 commits locais tiveram só o nome do autor reescrito de "Nicolau Santos" para "n0santos" (`git filter-branch --env-filter` sobre `copi-core-v2..feat/copi-floc-v1`), e o `user.name` deste repositório passou a `n0santos`. Conferido: árvore de cada commit, datas de autor e de committer e mensagens idênticas antes e depois; árvore final `d779011ca8a7428ae567cb0d75d25c68283999d1` nos dois casos; `git diff` entre a ponta antiga (1241b8d) e a nova (30e08f4) vazio. A ponta antiga continua em `refs/original/refs/heads/feat/copi-floc-v1`. Os hashes citados neste relatório antes desta seção são os novos.
+
+## 10. Verificado × inferido
 
 **Verificado** (rodado ou lido): os resultados da seção 4; domínios e imagens de `prescribedBy`, `designates` (funcional), `requirementSatisfiedBy`, `has participant`; `iof:MaterialState ⊑ bfo:process`; `PhysicalLocationIdentifier ≡ Identifier ⊓ designates some Site`; a frase atribuída à ISO 14224 aparece neste repositório só em `feat/copi-floc-module` (`copi-floc.ttl`, `docs/copi-floc.html`) e em `src/ontology/tmp/reasoned-copi.owl`, e no repositório vizinho em `ODP-FunctionalLocations/functional-location.ttl:516`, `odp-fl-public-v0.7.ttl:537`, `docs/ontology.ttl` e `docs/ontology.owl`.
 
