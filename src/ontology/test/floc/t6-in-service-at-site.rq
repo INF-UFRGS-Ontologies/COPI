@@ -1,0 +1,14 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Which specification is in service at this site today? Of the specifications
+# of the site, the one with an in-service period still open (no end date).
+# 'Only one in force at a time' is this closed-world reading, not an axiom.
+# Expected: NEW alone.
+SELECT ?specification WHERE {
+  ex:site-X copi:COPI_0009034 ?specification .
+  ?period rdf:type copi:COPI_0009013 ; copi:COPI_0009035 ?specification .
+  FILTER NOT EXISTS { ?period copi:COPI_0009046 ?end }
+}
+ORDER BY ?specification

@@ -1,0 +1,9 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+
+# Control (expected: two rows): the site is specified by both specifications, so
+# the single row of t6-in-service-at-site.rq is selected by the status periods.
+SELECT ?specification WHERE {
+  ex:site-X copi:COPI_0009034 ?specification .
+}
+ORDER BY ?specification

@@ -1,0 +1,43 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Test 6 — one site, two specifications over time. Position OLD is superseded
+# by position NEW at the same physical place: the SAME installation site is
+# specified by both specifications, which are declared different individuals.
+#   OLD  in service 2012–2022, out of service since 2022
+#   NEW  planned 2021–2022, in service since 2022, supersedes OLD
+# The ontology must be consistent (with 'exactly one specification per site' it
+# was not: the two specifications would have to be the same individual), and
+# the specification in service at the site today must be NEW alone.
+# Test-only ABox: not imported by any component, not in any release artefact.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t6-superseded-same-site> a owl:Ontology .
+
+ex:spec-OLD a owl:NamedIndividual, copi:COPI_0009009 ;
+    owl:differentFrom ex:spec-NEW .
+ex:spec-NEW a owl:NamedIndividual, copi:COPI_0009009 ;
+    copi:COPI_0009036 ex:spec-OLD .
+
+ex:foundation a owl:NamedIndividual, obo:BFO_0000040 .
+ex:site-X a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-OLD, ex:spec-NEW ;
+    copi:COPI_0009020 ex:foundation .
+
+ex:OLD-in-service a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-OLD ;
+    copi:COPI_0009045 "2012-04-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009046 "2022-10-01T00:00:00"^^xsd:dateTime .
+ex:OLD-out-of-service a owl:NamedIndividual, copi:COPI_0009014 ;
+    copi:COPI_0009035 ex:spec-OLD ;
+    copi:COPI_0009045 "2022-10-01T00:00:00"^^xsd:dateTime .
+
+ex:NEW-planned a owl:NamedIndividual, copi:COPI_0009012 ;
+    copi:COPI_0009035 ex:spec-NEW ;
+    copi:COPI_0009045 "2021-06-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009046 "2022-10-01T00:00:00"^^xsd:dateTime .
+ex:NEW-in-service a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-NEW ;
+    copi:COPI_0009045 "2022-10-01T00:00:00"^^xsd:dateTime .
