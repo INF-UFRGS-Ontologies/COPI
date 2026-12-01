@@ -60,7 +60,7 @@
 #   fl:RequiredRole, fl:requiresFunction, fl:requiresRole      [retired, see 3]
 #   all named individuals                                      [test ABox]
 #
-# PENDING (agreed 2026-09-11; state on 2026-11-27):
+# PENDING (agreed 2026-09-11; state on 2026-12-01):
 #  1. Design phase. RESOLVED. The code and the tag are iof:Identifier, no longer
 #     iof:PhysicalLocationIdentifier, and designate the specification. A tag
 #     issued in a project that is cancelled entails no site
@@ -91,7 +91,7 @@ copi:copi-floc a owl:Ontology ;
         "Rafael Petry",
         "Regis Romeu" ;
     dcterms:created "2025-12-17"^^xsd:date ;
-    dcterms:modified "2026-11-27"^^xsd:date ;
+    dcterms:modified "2026-12-01"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
     dcterms:source <https://www.inf.ufrgs.br/ontologies/odp/functional-location/0.8> ;
@@ -177,110 +177,107 @@ copi:COPI_0009001 a owl:Class ;
     iof-av:naturalLanguageDefinition "A site that is the persistent physical place in an industrial facility at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
         "Um sítio que é o lugar físico persistente de uma instalação industrial no qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br .
 
-# TODO(author): labels pending approval. The five level classes below are now
-# subclasses of copi:COPI_0009009 (decision A, 2026-11-27): they are levels of
-# the functional breakdown of specifications, not sites. Their labels and the
-# annotation text that quotes them still read '... site' until the new labels
-# are approved; only the OWL axioms were changed.
-
-# plant site
+# plant-level specification
 copi:COPI_0009002 a owl:Class ;
-    rdfs:label "plant site"@en,
-        "sítio da planta"@pt-br ;
+    rdfs:label "plant-level specification"@en,
+        "especificação de nível de planta"@pt-br ;
     rdfs:subClassOf copi:COPI_0009009 ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:PlantSite" ;
-    rdfs:comment "A functional location at the top of a facility's functional hierarchy, standing for an entire plant or installation."@en,
-        "Um local de instalação no topo da hierarquia funcional de uma instalação, representando uma planta ou instalação inteira."@pt-br ;
-    skos:example "offshore platform FPSO Atlântida (synthetic)"@en ;
+    rdfs:comment "A functional location specification at the top of a facility's functional breakdown, whose position stands for an entire plant or installation."@en,
+        "Uma especificação do local de instalação no topo da estrutura funcional de uma instalação, cuja posição representa uma planta ou instalação inteira."@pt-br ;
+    skos:example "the specification of the position of offshore platform FPSO Atlântida as a whole (synthetic)"@en ;
     iof-av:adaptedFrom "ISO 14224:2016 taxonomy, level 4 (plant/unit)" ;
+    iof-av:firstOrderLogicAxiom "PlantLevelSpecification(x) → FunctionalLocationSpecification(x)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'plant-level specification' then x is a 'functional location specification'"@en,
+        "se x é uma 'especificação de nível de planta' então x é uma 'especificação do local de instalação'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A functional location at the top of a facility's functional hierarchy, standing for an entire plant or installation."@en,
-        "Um local de instalação no topo da hierarquia funcional de uma instalação, representando uma planta ou instalação inteira."@pt-br .
+    iof-av:naturalLanguageDefinition "A functional location specification at the top of a facility's functional breakdown, whose position stands for an entire plant or installation."@en,
+        "Uma especificação do local de instalação no topo da estrutura funcional de uma instalação, cuja posição representa uma planta ou instalação inteira."@pt-br .
 
-# system site
+# system-level specification
 copi:COPI_0009003 a owl:Class ;
-    rdfs:label "system site"@en,
-        "sítio do sistema"@pt-br ;
+    rdfs:label "system-level specification"@en,
+        "especificação de nível de sistema"@pt-br ;
     rdfs:subClassOf copi:COPI_0009009,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009021 ;
             owl:someValuesFrom copi:COPI_0009002 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:SystemSite" ;
-    rdfs:comment "A functional location that stands for a major system within a plant site."@en,
-        "Um local de instalação que representa um sistema principal dentro de um sítio da planta."@pt-br ;
-    skos:example "gas dehydration system site within FPSO Atlântida (synthetic)"@en ;
+    rdfs:comment "A functional location specification whose position stands for a major system within a plant."@en,
+        "Uma especificação do local de instalação cuja posição representa um sistema principal dentro de uma planta."@pt-br ;
+    skos:example "the specification of the gas dehydration system position within FPSO Atlântida (synthetic)"@en ;
     iof-av:adaptedFrom "ISO 14224:2016 taxonomy, level 5 (section/system)" ;
-    iof-av:firstOrderLogicAxiom "SystemSite(x) → FunctionalLocation(x) ∧ ∃y(PlantSite(y) ∧ partOfSystemSite(x,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'system site' then x is a 'functional location' that is 'part of system site' some 'plant site'"@en,
-        "se x é um 'sítio do sistema' então x é um 'local de instalação' que é 'parte de sítio do sistema' de algum 'sítio da planta'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "SystemLevelSpecification(x) → FunctionalLocationSpecification(x) ∧ ∃y(PlantLevelSpecification(y) ∧ functionalSubdivisionOf(x,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'system-level specification' then x is a 'functional location specification' that is a 'functional subdivision of' some 'plant-level specification'"@en,
+        "se x é uma 'especificação de nível de sistema' então x é uma 'especificação do local de instalação' que é 'subdivisão funcional de' alguma 'especificação de nível de planta'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A functional location that stands for a major system within a plant site."@en,
-        "Um local de instalação que representa um sistema principal dentro de um sítio da planta."@pt-br .
+    iof-av:naturalLanguageDefinition "A functional location specification whose position stands for a major system within a plant."@en,
+        "Uma especificação do local de instalação cuja posição representa um sistema principal dentro de uma planta."@pt-br .
 
-# subsystem site
+# subsystem-level specification
 copi:COPI_0009004 a owl:Class ;
-    rdfs:label "subsystem site"@en,
-        "sítio do subsistema"@pt-br ;
+    rdfs:label "subsystem-level specification"@en,
+        "especificação de nível de subsistema"@pt-br ;
     rdfs:subClassOf copi:COPI_0009009,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009021 ;
             owl:someValuesFrom copi:COPI_0009003 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:SubsystemSite" ;
-    rdfs:comment "A functional location that stands for a subsystem within a system site."@en,
-        "Um local de instalação que representa um subsistema dentro de um sítio do sistema."@pt-br ;
-    skos:example "inlet separator subsystem site within the gas dehydration system (synthetic)"@en ;
+    rdfs:comment "A functional location specification whose position stands for a subsystem within a system."@en,
+        "Uma especificação do local de instalação cuja posição representa um subsistema dentro de um sistema."@pt-br ;
+    skos:example "the specification of the inlet separator subsystem position within the gas dehydration system (synthetic)"@en ;
     iof-av:explanatoryNote "No ISO 14224:2016 taxonomic level matches this class: level 7 (subunit) lies below the equipment unit, not above it. The class models the organisation-specific intermediate level found in CMMS functional-location structures (e.g., SAP PM) between system and equipment unit."@en,
         "Nenhum nível taxonômico da ISO 14224:2016 corresponde a esta classe: o nível 7 (subunidade) fica abaixo da unidade de equipamento, não acima. A classe modela o nível intermediário específico da organização encontrado em estruturas de locais de instalação de sistemas CMMS (p. ex., SAP PM) entre sistema e unidade de equipamento."@pt-br ;
-    iof-av:firstOrderLogicAxiom "SubsystemSite(x) → FunctionalLocation(x) ∧ ∃y(SystemSite(y) ∧ partOfSystemSite(x,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'subsystem site' then x is a 'functional location' that is 'part of system site' some 'system site'"@en,
-        "se x é um 'sítio do subsistema' então x é um 'local de instalação' que é 'parte de sítio do sistema' de algum 'sítio do sistema'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "SubsystemLevelSpecification(x) → FunctionalLocationSpecification(x) ∧ ∃y(SystemLevelSpecification(y) ∧ functionalSubdivisionOf(x,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'subsystem-level specification' then x is a 'functional location specification' that is a 'functional subdivision of' some 'system-level specification'"@en,
+        "se x é uma 'especificação de nível de subsistema' então x é uma 'especificação do local de instalação' que é 'subdivisão funcional de' alguma 'especificação de nível de sistema'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A functional location that stands for a subsystem within a system site."@en,
-        "Um local de instalação que representa um subsistema dentro de um sítio do sistema."@pt-br .
+    iof-av:naturalLanguageDefinition "A functional location specification whose position stands for a subsystem within a system."@en,
+        "Uma especificação do local de instalação cuja posição representa um subsistema dentro de um sistema."@pt-br .
 
-# equipment unit site
+# equipment-unit-level specification
 copi:COPI_0009005 a owl:Class ;
-    rdfs:label "equipment unit site"@en,
-        "sítio da unidade de equipamento"@pt-br ;
+    rdfs:label "equipment-unit-level specification"@en,
+        "especificação de nível de unidade de equipamento"@pt-br ;
     rdfs:subClassOf copi:COPI_0009009,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009021 ;
             owl:someValuesFrom copi:COPI_0009004 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:EquipmentUnitSite" ;
-    rdfs:comment "A functional location at which an equipment unit is or can be installed, within a subsystem site."@en,
-        "Um local de instalação no qual uma unidade de equipamento está ou pode ser instalada, dentro de um sítio do subsistema."@pt-br ;
+    rdfs:comment "A functional location specification whose position, within a subsystem, is one at which an equipment unit is or can be installed."@en,
+        "Uma especificação do local de instalação cuja posição, dentro de um subsistema, é uma na qual uma unidade de equipamento está ou pode ser instalada."@pt-br ;
     iof-av:adaptedFrom "ISO 14224:2016 taxonomy, level 6 (equipment class/unit)" ;
-    iof-av:firstOrderLogicAxiom "EquipmentUnitSite(x) → FunctionalLocation(x) ∧ ∃y(SubsystemSite(y) ∧ partOfSystemSite(x,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'equipment unit site' then x is a 'functional location' that is 'part of system site' some 'subsystem site'"@en,
-        "se x é um 'sítio da unidade de equipamento' então x é um 'local de instalação' que é 'parte de sítio do sistema' de algum 'sítio do subsistema'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "EquipmentUnitLevelSpecification(x) → FunctionalLocationSpecification(x) ∧ ∃y(SubsystemLevelSpecification(y) ∧ functionalSubdivisionOf(x,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'equipment-unit-level specification' then x is a 'functional location specification' that is a 'functional subdivision of' some 'subsystem-level specification'"@en,
+        "se x é uma 'especificação de nível de unidade de equipamento' então x é uma 'especificação do local de instalação' que é 'subdivisão funcional de' alguma 'especificação de nível de subsistema'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A functional location at which an equipment unit is or can be installed, within a subsystem site."@en,
-        "Um local de instalação no qual uma unidade de equipamento está ou pode ser instalada, dentro de um sítio do subsistema."@pt-br .
+    iof-av:naturalLanguageDefinition "A functional location specification whose position, within a subsystem, is one at which an equipment unit is or can be installed."@en,
+        "Uma especificação do local de instalação cuja posição, dentro de um subsistema, é uma na qual uma unidade de equipamento está ou pode ser instalada."@pt-br .
 
-# maintainable item site
+# maintainable-item-level specification
 copi:COPI_0009006 a owl:Class ;
-    rdfs:label "maintainable item site"@en,
-        "sítio do item manutenível"@pt-br ;
+    rdfs:label "maintainable-item-level specification"@en,
+        "especificação de nível de item manutenível"@pt-br ;
     rdfs:subClassOf copi:COPI_0009009,
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009021 ;
             owl:someValuesFrom copi:COPI_0009005 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:MaintainableItemSite" ;
-    rdfs:comment "A functional location at the lowest level of the functional hierarchy, at which a single maintainable item is or can be installed."@en,
-        "Um local de instalação no nível mais baixo da hierarquia funcional, no qual um único item manutenível está ou pode ser instalado."@pt-br ;
-    skos:example "the site for pressure transmitter PT-23424 (synthetic)"@en ;
+    rdfs:comment "A functional location specification at the lowest level of the functional breakdown, whose position is one at which a single maintainable item is or can be installed."@en,
+        "Uma especificação do local de instalação no nível mais baixo da estrutura funcional, cuja posição é uma na qual um único item manutenível está ou pode ser instalado."@pt-br ;
+    skos:example "the specification of the position of pressure transmitter PT-23424 (synthetic)"@en ;
     iof-av:adaptedFrom "ISO 14224:2016 taxonomy, level 8 (component/maintainable item)" ;
-    iof-av:firstOrderLogicAxiom "MaintainableItemSite(x) → FunctionalLocation(x) ∧ ∃y(EquipmentUnitSite(y) ∧ partOfSystemSite(x,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'maintainable item site' then x is a 'functional location' that is 'part of system site' some 'equipment unit site'"@en,
-        "se x é um 'sítio do item manutenível' então x é um 'local de instalação' que é 'parte de sítio do sistema' de algum 'sítio da unidade de equipamento'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "MaintainableItemLevelSpecification(x) → FunctionalLocationSpecification(x) ∧ ∃y(EquipmentUnitLevelSpecification(y) ∧ functionalSubdivisionOf(x,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'maintainable-item-level specification' then x is a 'functional location specification' that is a 'functional subdivision of' some 'equipment-unit-level specification'"@en,
+        "se x é uma 'especificação de nível de item manutenível' então x é uma 'especificação do local de instalação' que é 'subdivisão funcional de' alguma 'especificação de nível de unidade de equipamento'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "A functional location at the lowest level of the functional hierarchy, at which a single maintainable item is or can be installed."@en,
-        "Um local de instalação no nível mais baixo da hierarquia funcional, no qual um único item manutenível está ou pode ser instalado."@pt-br .
+    iof-av:naturalLanguageDefinition "A functional location specification at the lowest level of the functional breakdown, whose position is one at which a single maintainable item is or can be installed."@en,
+        "Uma especificação do local de instalação no nível mais baixo da estrutura funcional, cuja posição é uma na qual um único item manutenível está ou pode ser instalado."@pt-br .
 
 # functional location code
 copi:COPI_0009007 a owl:Class ;
