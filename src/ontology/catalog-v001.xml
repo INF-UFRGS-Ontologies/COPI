@@ -13,6 +13,7 @@
     <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo.owl" uri="mirror/bfo.owl" />
     <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl" uri="mirror/bfo.owl" />
     <uri name="https://spec.industrialontologies.org/ontology/core/Core/" uri="mirror/iof-core.owl" />
+    <uri name="https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/" uri="mirror/iof-annotation-vocabulary.rdf" />
   </group>
   <group id="components" prefer="public">
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-core" uri="components/copi-core.ttl" />
