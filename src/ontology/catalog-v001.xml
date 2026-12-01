@@ -13,11 +13,12 @@
     <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo.owl" uri="mirror/bfo.owl" />
     <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl" uri="mirror/bfo.owl" />
     <uri name="https://spec.industrialontologies.org/ontology/core/Core/" uri="mirror/iof-core.owl" />
-    <!-- Imported by mirror/iof-core.owl. Not an ODK import product: `make clean` empties mirror/ and no
-         target downloads this file again. Source (fetched 2026-12-01, Accept: application/rdf+xml):
+    <!-- Imported by mirror/iof-core.owl. Kept in vendor/, not in mirror/: `make clean` (and
+         refresh-imports, which calls it) empties mirror/, tmp/ and target/, and no ODK target
+         downloads this file again. Source (fetched 2026-12-01, Accept: application/rdf+xml):
          https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/
          SHA-256 26342082a23e629ea27777543b2e400fcd4feee8d6be22dedc72969917b01c00 -->
-    <uri name="https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/" uri="mirror/iof-annotation-vocabulary.rdf" />
+    <uri name="https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/" uri="vendor/iof-annotation-vocabulary.rdf" />
   </group>
   <group id="components" prefer="public">
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-core" uri="components/copi-core.ttl" />
