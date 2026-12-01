@@ -92,6 +92,23 @@ copi-floc.ttl: $(COMPONENTSDIR)/copi-floc.ttl
 modules: $(MODULE_PRODUCTS)
 
 # ----------------------------------------
+# Generated component: copi-floc-functions
+# ----------------------------------------
+# One '<F> position specification' class per function class of copi-core v2,
+# written by scripts/gen_floc_function_specs.py; never edited by hand. The ID
+# of a generated class is the ID of its function class plus the offset
+# (COPI_0010000–COPI_0019999). Only the function classes the tests use are
+# generated for now; empty FLOC_FUNCTIONS (make floc-functions FLOC_FUNCTIONS=)
+# generates all of them.
+FLOC_FUNCTION_ID_OFFSET = 10000
+FLOC_FUNCTIONS = COPI_0001021 COPI_0001033 COPI_0001035
+
+.PHONY: floc-functions
+floc-functions:
+	python3 ../../scripts/gen_floc_function_specs.py --id-offset $(FLOC_FUNCTION_ID_OFFSET) \
+		$(if $(strip $(FLOC_FUNCTIONS)),--only $(FLOC_FUNCTIONS))
+
+# ----------------------------------------
 # copi-floc module tests (regression)
 # ----------------------------------------
 # Profile and HermiT on copi-floc, copi-floc + lifecycle and both with

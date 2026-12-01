@@ -21,5 +21,6 @@
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-enriched" uri="components/copi-enriched.owl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc" uri="components/copi-floc.ttl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-lifecycle" uri="components/copi-floc-lifecycle.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-functions" uri="components/copi-floc-functions.ttl" />
   </group>
 </catalog>

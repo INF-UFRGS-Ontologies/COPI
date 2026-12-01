@@ -49,6 +49,9 @@
 # properties 0009020–0009028 and 0009031–0009034, data properties
 # 0009040–0009044, annotation property 0009050. copi-floc-lifecycle uses
 # 0009011–0009014, 0009035–0009037 and 0009045–0009046.
+# The generated classes of copi-floc-functions are outside this block: the
+# specification class of the function COPI_<n> is COPI_<n + 10000>
+# (COPI_0010000–COPI_0019999).
 #
 # Left out of v0.8 on purpose (destination in brackets):
 #   fl:Sensor, fl:Valve, fl:SeparationEquipment, fl:GasLiquidSeparator,
