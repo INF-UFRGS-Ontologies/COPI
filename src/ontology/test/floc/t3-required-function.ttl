@@ -1,0 +1,34 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Test 3 — required function. The specification of position V-300 is a storing
+# position specification (generated class for copi:COPI_0001033, storing
+# function). An artifact that satisfies it must be inferred to bear a storing
+# function, although no function instance is asserted.
+#
+# The inference is an existential, which a reasoner does not materialise as a
+# triple, so two probe classes make it visible as class membership:
+#   ex:StoringFunctionBearer ≡ bearer of some storing function
+#   ex:FunctionBearer        ≡ bearer of some bfo:function
+# Test-only ABox: not imported by any component, not in any release artefact.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t3-required-function> a owl:Ontology .
+
+ex:StoringFunctionBearer a owl:Class ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000196 ;
+            owl:someValuesFrom copi:COPI_0001033 ] .
+
+ex:FunctionBearer a owl:Class ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000196 ;
+            owl:someValuesFrom obo:BFO_0000034 ] .
+
+ex:spec-V-300 a owl:NamedIndividual, copi:COPI_0011033 .
+
+ex:vessel-1 a owl:NamedIndividual, iof-constr:MaterialArtifact ;
+    iof-constr:satisfiesRequirement ex:spec-V-300 .

@@ -1,0 +1,23 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Violation query (must return no row). A row is returned when
+#   - an installation site is classified as a bearer of a function, or
+#   - the control fails: the vessel installed at the site, which satisfies the
+#     specification, is NOT classified as a bearer of a storing function (the
+#     probes would then be blind and the first branch would prove nothing).
+SELECT ?x ?problem WHERE {
+  {
+    ?x rdf:type copi:COPI_0009001 .
+    VALUES ?probe { ex:FunctionBearer ex:StoringFunctionBearer }
+    ?x rdf:type ?probe .
+    BIND ("site inferred to bear a function" AS ?problem)
+  }
+  UNION
+  {
+    VALUES ?x { ex:vessel-1 }
+    FILTER NOT EXISTS { ?x rdf:type ex:StoringFunctionBearer }
+    BIND ("control failed: the installed artifact is not inferred to bear the function" AS ?problem)
+  }
+}

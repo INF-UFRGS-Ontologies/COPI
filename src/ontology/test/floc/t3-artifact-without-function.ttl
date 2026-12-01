@@ -1,0 +1,19 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Test 3, negative half. An artifact declared NOT to bear any storing function
+# is said to satisfy the storing position specification of t3-required-function.ttl.
+# Loaded together, the two files must be inconsistent.
+# Test-only ABox: not imported by any component, not in any release artefact.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t3-artifact-without-function> a owl:Ontology .
+
+ex:pipe-spool-1 a owl:NamedIndividual, iof-constr:MaterialArtifact,
+        [ a owl:Class ;
+            owl:complementOf [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom copi:COPI_0001033 ] ] ;
+    iof-constr:satisfiesRequirement ex:spec-V-300 .

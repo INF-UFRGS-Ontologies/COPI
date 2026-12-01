@@ -1,0 +1,9 @@
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Violation query (must return no row): the artifact that satisfies the storing
+# position specification is inferred to be a bearer of a storing function.
+SELECT ?artifact WHERE {
+  VALUES ?artifact { ex:vessel-1 }
+  FILTER NOT EXISTS { ?artifact rdf:type ex:StoringFunctionBearer }
+}
