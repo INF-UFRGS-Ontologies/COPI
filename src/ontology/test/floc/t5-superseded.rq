@@ -1,0 +1,11 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Superseded positions: the specification is superseded by another
+# (copi:COPI_0009037, or its inverse copi:COPI_0009036 as asserted).
+# Says nothing about status: read it with t5-out-of-service.rq.
+# Expected: B, superseded by C.
+SELECT DISTINCT ?position ?supersededBy WHERE {
+  ?position (copi:COPI_0009037|^copi:COPI_0009036) ?supersededBy .
+}
+ORDER BY ?position

@@ -1,20 +1,18 @@
 PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
-PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
-PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
-PREFIX obo: <http://purl.obolibrary.org/obo/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-# Empty positions: a position that has an installation site and no installation
-# period still open at any of its sites. Closed-world reading (FILTER NOT EXISTS).
-# Expected: B and C.
-SELECT DISTINCT ?position WHERE {
+# Empty positions: the specification has an in-service period still open, has an
+# installation site, and that site has no installation period still open.
+# Without the in-service condition the query would confuse an empty position
+# with a deactivated one (B, which t5-unoccupied.rq returns too).
+# Closed-world reading. Expected: C at its site.
+SELECT ?position ?site WHERE {
+  ?period rdf:type copi:COPI_0009013 ; copi:COPI_0009035 ?position .
+  FILTER NOT EXISTS { ?period copi:COPI_0009046 ?end }
   ?site copi:COPI_0009034 ?position .
   FILTER NOT EXISTS {
-    ?anySite copi:COPI_0009034 ?position .
-    ?installation copi:COPI_0009032 ?anySite .
+    ?installation copi:COPI_0009032 ?site .
     FILTER NOT EXISTS { ?installation copi:COPI_0009044 ?removed }
   }
 }
-ORDER BY ?position
+ORDER BY ?position ?site

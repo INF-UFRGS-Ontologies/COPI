@@ -1,3 +1,2 @@
-position
-https://www.inf.ufrgs.br/ontologies/copi/test/floc/spec-B
-https://www.inf.ufrgs.br/ontologies/copi/test/floc/spec-C
+position,site
+https://www.inf.ufrgs.br/ontologies/copi/test/floc/spec-C,https://www.inf.ufrgs.br/ontologies/copi/test/floc/site-C

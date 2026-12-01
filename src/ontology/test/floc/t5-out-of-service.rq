@@ -1,0 +1,14 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Positions out of service today: an out-of-service period still open (no end
+# date). The successor, when the position has been superseded, is an optional
+# column. The data do not say 'for good': a position out of service may come
+# back (see t5-recommissioned.rq). Closed-world reading.
+# Expected: B, with successor C; D, with none.
+SELECT DISTINCT ?position ?supersededBy WHERE {
+  ?period rdf:type copi:COPI_0009014 ; copi:COPI_0009035 ?position .
+  FILTER NOT EXISTS { ?period copi:COPI_0009046 ?end }
+  OPTIONAL { ?position (copi:COPI_0009037|^copi:COPI_0009036) ?supersededBy }
+}
+ORDER BY ?position

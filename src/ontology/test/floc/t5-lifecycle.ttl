@@ -6,13 +6,15 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Test 5 — lifecycle. Three positions:
+# Test 5 — lifecycle. Four positions:
 #   A  in service 2015–2019, out of service 2019–2021, in service since 2021
 #      (recommissioned); its site holds a pump again since 2021.
 #   B  in service 2010–2020, out of service since 2020, superseded by C;
 #      its site is empty since 2020.
 #   C  planned 2019–2020, in service since 2020, supersedes B; its site has
 #      been built and nothing is installed at it yet.
+#   D  in service 2012–2023, out of service since 2023, not superseded and
+#      never built (no site).
 # Test-only ABox: not imported by any component, not in any release artefact.
 
 <https://www.inf.ufrgs.br/ontologies/copi/test/floc/t5-lifecycle> a owl:Ontology .
@@ -73,3 +75,12 @@ ex:inst-B-1 a owl:NamedIndividual, copi:COPI_0009010 ;
     copi:COPI_0009031 ex:pump-3 ; copi:COPI_0009032 ex:site-B ;
     copi:COPI_0009043 "2010-01-01T00:00:00"^^xsd:dateTime ;
     copi:COPI_0009044 "2020-09-01T00:00:00"^^xsd:dateTime .
+
+ex:spec-D a owl:NamedIndividual, copi:COPI_0009009 .
+ex:D-in-service a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-D ;
+    copi:COPI_0009045 "2012-05-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009046 "2023-02-01T00:00:00"^^xsd:dateTime .
+ex:D-out-of-service a owl:NamedIndividual, copi:COPI_0009014 ;
+    copi:COPI_0009035 ex:spec-D ;
+    copi:COPI_0009045 "2023-02-01T00:00:00"^^xsd:dateTime .

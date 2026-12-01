@@ -1,0 +1,19 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Unoccupied positions (core query: copi-floc alone, no lifecycle). The
+# specification has an installation site, and no site of it has an installation
+# period still open. Closed-world reading (FILTER NOT EXISTS).
+# This is all copi-floc can say. It does not tell an empty position that is in
+# service from one that is out of service: that takes the status periods of
+# copi-floc-lifecycle (t5-empty.rq, t5-out-of-service.rq).
+# Expected: B (out of service) and C (in service, nothing installed yet).
+SELECT DISTINCT ?position WHERE {
+  ?site copi:COPI_0009034 ?position .
+  FILTER NOT EXISTS {
+    ?anySite copi:COPI_0009034 ?position .
+    ?installation copi:COPI_0009032 ?anySite .
+    FILTER NOT EXISTS { ?installation copi:COPI_0009044 ?removed }
+  }
+}
+ORDER BY ?position
