@@ -523,29 +523,29 @@ copi:COPI_0009025 a owl:ObjectProperty ;
     iof-av:naturalLanguageDefinition "Inverse of 'designates specification by tag': relation from a functional location specification to the equipment tag that designates it."@en,
         "Inversa de 'designa especificação por tag': relação de uma especificação do local de instalação para a tag de equipamento que a designa."@pt-br .
 
-# installed at (at some time)
+# installed at some time at
 copi:COPI_0009027 a owl:ObjectProperty ;
-    rdfs:label "installed at"@en,
-        "instalado em"@pt-br ;
+    rdfs:label "installed at some time at"@en,
+        "instalado em algum momento em"@pt-br ;
     rdfs:subPropertyOf obo:BFO_0000171 ;
     rdfs:domain iof-constr:MaterialArtifact ;
     rdfs:range copi:COPI_0009001 ;
     owl:propertyChainAxiom ( [ owl:inverseOf copi:COPI_0009031 ] copi:COPI_0009032 ) ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:installedAt" ;
-    rdfs:comment "Relation from a material artifact to an installation site at which it is installed at some time. Entailed by the chain inverse(installation of) ∘ has installation site, so it holds for every installation period of the artifact, past or current."@en,
-        "Relação de um artefato material para um sítio de instalação no qual ele está instalado em algum tempo. Inferida pela cadeia inversa de 'instalação de' composta com 'tem sítio de instalação', valendo para todo período de instalação do artefato, passado ou atual."@pt-br ;
-    skos:example "pump EQ-0001 installed at position A (2018–2022) and, after refurbishment, at position B (2024–)"@en ;
+    rdfs:comment "Relation from a material artifact to an installation site at which it is installed at some time, past or present. Entailed by the chain inverse(installation of) ∘ has installation site, so it holds for every installation period of the artifact, past or current."@en,
+        "Relação de um artefato material para um sítio de instalação no qual ele está ou esteve instalado em algum momento. Inferida pela cadeia inversa de 'instalação de' composta com 'tem sítio de instalação', valendo para todo período de instalação do artefato, passado ou atual."@pt-br ;
+    skos:example "pump EQ-0001 installed at some time at the site of position A (2018–2022) and, after refurbishment, at the site of position B (2024–): the relation holds to both sites"@en ;
     iof-av:explanatoryNote "Not functional. v0.8 made it functional (and equivalently asserted installedAt some Thing ⊑ installedAt max 1 FunctionalLocation), which made a rotable spare reinstalled at a second position inconsistent."@en,
         "Não é funcional. A v0.8 a fazia funcional (e, de forma equivalente, asseria installedAt some Thing ⊑ installedAt max 1 FunctionalLocation), o que tornava inconsistente um sobressalente rotativo reinstalado numa segunda posição."@pt-br ;
-    iof-av:usageNote "Reads 'at some time', following the IOF naming convention (componentPartOfAtSomeTime). For the item installed now, query the installation period with no removed date; for the item installed on a given date, query the period whose interval contains it."@en,
-        "Lê-se 'em algum tempo', seguindo a convenção de nomes do IOF (componentPartOfAtSomeTime). Para o item instalado agora, consulte o período de instalação sem data de remoção; para o item instalado numa data dada, consulte o período cujo intervalo a contém."@pt-br ;
-    iof-av:firstOrderLogicAxiom "installedAt(x,y) → MaterialArtifact(x) ∧ InstallationSite(y) ∧ ∃p(InstallationPeriod(p) ∧ installationOf(p,x) ∧ hasInstallationSite(p,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is 'installed at' y then there is an 'installation period' that is the 'installation of' x and 'has installation site' y"@en,
-        "se x está 'instalado em' y então existe um 'período de instalação' que é a 'instalação de' x e 'tem sítio de instalação' y"@pt-br ;
+    iof-av:usageNote "Reads 'pump A installed at some time at site 1', following the IOF naming convention for relations without a time index (componentPartOfAtSomeTime). Derived only: it follows from an installation period through the property chain and is not meant to be asserted by hand, since an assertion would state an installation with no period, no dates and no way to tell when. It is NOT 'where the artifact is now': that is a query over the installation period still open (the one with no removed date), and where it was on a given date is a query over the period whose interval contains the date."@en,
+        "Lê-se 'a bomba A instalada em algum momento no sítio 1', seguindo a convenção de nomes do IOF para relações sem índice temporal (componentPartOfAtSomeTime). Somente derivada: decorre de um período de instalação pela cadeia de propriedades e não deve ser afirmada à mão, porque uma asserção declararia uma instalação sem período, sem datas e sem como dizer quando. NÃO é 'onde o artefato está agora': isso é uma consulta sobre o período de instalação aberto (o que não tem data de remoção), e onde ele estava numa data dada é uma consulta sobre o período cujo intervalo contém a data."@pt-br ;
+    iof-av:firstOrderLogicAxiom "installedAtSomeTimeAt(x,y) → MaterialArtifact(x) ∧ InstallationSite(y) ∧ ∃p(InstallationPeriod(p) ∧ installationOf(p,x) ∧ hasInstallationSite(p,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is 'installed at some time at' y then there is an 'installation period' that is the 'installation of' x and 'has installation site' y"@en,
+        "se x está 'instalado em algum momento em' y então existe um 'período de instalação' que é a 'instalação de' x e 'tem sítio de instalação' y"@pt-br ;
     iof-av:isPrimitive false ;
-    iof-av:naturalLanguageDefinition "Relation from a material artifact to an installation site at which it is installed at some time."@en,
-        "Relação de um artefato material para um sítio de instalação no qual ele está instalado em algum tempo."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from a material artifact to an installation site at which it is installed at some time, past or present."@en,
+        "Relação de um artefato material para um sítio de instalação no qual ele está ou esteve instalado em algum momento."@pt-br .
 
 # specifies site
 copi:COPI_0009028 a owl:ObjectProperty ;

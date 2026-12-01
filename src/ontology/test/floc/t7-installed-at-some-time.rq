@@ -1,0 +1,11 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+
+# copi:COPI_0009027 (installed at some time at) is derived, not asserted: the
+# dataset has no triple with it, and after reasoning it holds from each artifact
+# to every site of its installation periods, past or present. It is not 'where
+# the artifact is now': pump A left site 1 in 2020 and the relation still holds.
+# Expected: pump A at sites 1 and 2, pump B at site 1.
+SELECT ?artifact ?site WHERE {
+  ?artifact copi:COPI_0009027 ?site .
+}
+ORDER BY ?artifact ?site

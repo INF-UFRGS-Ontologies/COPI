@@ -152,6 +152,7 @@ merge t7 $C/copi-floc.ttl $C/copi-floc-lifecycle.ttl $T/t7-tag-at-instant.ttl
 check_consistent t7 "artifact that changes position, site whose specification is superseded"
 check_rows t7 $T/t7-tag-at-instant.rq "tag of each artifact at four instants"
 check_no_rows t7 $T/t7-one-tag-per-instant.rq "no artifact has more than one tag at one instant"
+check_rows t7 $T/t7-installed-at-some-time.rq "installed at some time at is derived from the installation periods"
 
 echo "== 8. Generated IDs"
 if [ -f $FUNCTIONS ]; then
