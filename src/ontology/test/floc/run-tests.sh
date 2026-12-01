@@ -162,6 +162,12 @@ if [ -f $FUNCTIONS ]; then
 else
     skip "copi-floc-functions has not been generated"
 fi
+# The committed component is what `make floc-functions` writes when run without
+# arguments, byte for byte: the list of scripts/floc_function_specs.tsv and the
+# component cannot drift apart.
+if ${MAKE:-make} -s floc-functions-check > "$OUT/functions-check.log" 2>&1
+then pass "make floc-functions without arguments reproduces the committed component byte for byte"
+else ko "committed copi-floc-functions differs from what make floc-functions writes: see $OUT/functions-check.log"; fi
 # The generator on function classes outside copi-core v2: one of copi-vocab
 # (COPI_0000025) and one of copi-enriched (COPI_0000197), next to one of the core.
 if python3 ../../scripts/gen_floc_function_specs.py --id-offset 10000 \

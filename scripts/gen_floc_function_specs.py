@@ -16,8 +16,11 @@ Function classes. A function class is a class that reaches copi:COPI_0001012
 the source files together: copi-core v2, copi-vocab and copi-enriched by
 default (--sources to change). So a term function of copi-vocab or
 copi-enriched qualifies through the parent that copi-core v2 asserts for it.
-Without --only, the classes generated are the function classes declared in the
-first source (copi-core v2); --only takes function classes of any source.
+--list takes the function classes from a versioned file, one per line with its
+label and the reason it is generated (scripts/floc_function_specs.tsv, what
+`make floc-functions` uses); --only takes them from the command line; both
+accept function classes of any source. With neither, the classes generated are
+the function classes declared in the first source (copi-core v2).
 
 IDs. The specification class of the function COPI_<n> is COPI_<n + offset>,
 zero-padded to seven digits, whatever the component the function comes from.
@@ -26,6 +29,8 @@ explicitly (10000 since 2026-12-01, see src/ontology/ID-RANGES.md).
 
 Usage (from the repository root):
 
+    python3 scripts/gen_floc_function_specs.py --id-offset N \
+        --list scripts/floc_function_specs.tsv                              # the committed component
     python3 scripts/gen_floc_function_specs.py --id-offset N                # all of copi-core v2
     python3 scripts/gen_floc_function_specs.py --id-offset N \
         --only COPI_0001033 COPI_0000025                                    # a selection, any source
@@ -221,20 +226,48 @@ def build(classes, selected, offset):
     return out, ids
 
 
+def read_list(path, classes):
+    """IDs of a list file: `ID<TAB>label<TAB>reason` lines, # comments. Stops on a malformed
+    line, a missing reason, a duplicate, or a label that is not the class's English label."""
+    ids = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        fields = [f.strip() for f in line.split("\t")]
+        if len(fields) != 3 or not re.fullmatch(r"COPI_\d{7}", fields[0]) or not fields[1] or not fields[2]:
+            sys.exit(f"{path}:{n}: expected 'COPI_NNNNNNN<TAB>label<TAB>reason'")
+        cid, label, _reason = fields
+        if cid in ids:
+            sys.exit(f"{path}:{n}: {cid} is listed twice")
+        actual = classes.labels.get(cid, {}).get("en")
+        if actual != label:
+            sys.exit(f"{path}:{n}: {cid} is labelled {actual!r} in the sources, not {label!r}")
+        ids.append(cid)
+    if not ids:
+        sys.exit(f"{path}: no function class listed")
+    return ids
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--id-offset", type=int, required=True,
                     help="added to a function class's number to get its specification class's number")
     ap.add_argument("--only", nargs="+", metavar="COPI_NNNNNNN",
                     help="generate only for these function classes, of any source (default: all of the first source)")
+    ap.add_argument("--list", type=Path, metavar="FILE",
+                    help="generate for the function classes of this file (ID, label and reason per line)")
     ap.add_argument("--sources", nargs="+", type=Path, default=SOURCES,
                     help="files the function classes are read from (.ttl or RDF/XML)")
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--check", action="store_true", help="exit 1 if the output file is stale")
     args = ap.parse_args()
 
+    if args.only and args.list:
+        ap.error("--only and --list are exclusive")
     classes = read_sources(args.sources)
-    if args.only:
+    if args.list:
+        selected = sorted(read_list(args.list, classes))
+    elif args.only:
         selected = sorted(args.only)
     else:
         selected = sorted(c for c, src in classes.declared_in.items() if src == args.sources[0] and classes.is_function(c))

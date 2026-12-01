@@ -97,16 +97,25 @@ modules: $(MODULE_PRODUCTS)
 # One '<F> position specification' class per function class of copi-core v2,
 # written by scripts/gen_floc_function_specs.py; never edited by hand. The ID
 # of a generated class is the ID of its function class plus the offset
-# (COPI_0010000–COPI_0019999). Only the function classes the tests use are
-# generated for now; empty FLOC_FUNCTIONS (make floc-functions FLOC_FUNCTIONS=)
-# generates all of them.
+# (COPI_0010000–COPI_0019999). The function classes generated are the ones
+# listed, each with its reason, in scripts/floc_function_specs.tsv: the target
+# run without arguments reproduces the committed component byte for byte, and
+# floc-functions-check (part of test-floc) fails when it does not. To generate
+# for other classes without touching the list, pass them on the command line
+# (make floc-functions FLOC_FUNCTIONS="COPI_0001021 ..."); an empty list file
+# variable (make floc-functions FLOC_FUNCTION_LIST=) generates all of copi-core v2.
 FLOC_FUNCTION_ID_OFFSET = 10000
-FLOC_FUNCTIONS = COPI_0001021 COPI_0001033 COPI_0001035
+FLOC_FUNCTION_LIST = ../../scripts/floc_function_specs.tsv
+FLOC_FUNCTIONS =
+FLOC_FUNCTIONS_CMD = python3 ../../scripts/gen_floc_function_specs.py --id-offset $(FLOC_FUNCTION_ID_OFFSET) \
+	$(if $(strip $(FLOC_FUNCTIONS)),--only $(FLOC_FUNCTIONS),$(if $(strip $(FLOC_FUNCTION_LIST)),--list $(FLOC_FUNCTION_LIST)))
 
-.PHONY: floc-functions
+.PHONY: floc-functions floc-functions-check
 floc-functions:
-	python3 ../../scripts/gen_floc_function_specs.py --id-offset $(FLOC_FUNCTION_ID_OFFSET) \
-		$(if $(strip $(FLOC_FUNCTIONS)),--only $(FLOC_FUNCTIONS))
+	$(FLOC_FUNCTIONS_CMD)
+
+floc-functions-check:
+	$(FLOC_FUNCTIONS_CMD) --check
 
 # ----------------------------------------
 # copi-floc module tests (regression)

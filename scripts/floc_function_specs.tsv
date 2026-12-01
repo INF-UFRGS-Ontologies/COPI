@@ -1,0 +1,35 @@
+# floc_function_specs.tsv — the function classes copi-floc-functions is generated for.
+#
+# Read by scripts/gen_floc_function_specs.py (--list) and by `make floc-functions`, which
+# run without arguments must reproduce src/ontology/components/copi-floc-functions.ttl
+# byte for byte (`make floc-functions-check`, part of `make test-floc`).
+#
+# One function class per line, three tab-separated fields:
+#   ID        the function class (copi-core v2, copi-vocab or copi-enriched)
+#   label     its English rdfs:label, for the reader; the generator checks it against the sources
+#   reason    why a specification class is generated for it
+# To add a function: add its line, run `make floc-functions`, commit both files.
+# Not listed, on purpose: COPI_0000537 (fluid transport function), required by the pump
+# positions of the tep3 dataset; it does not descend from the function root COPI_0001012,
+# so the generator refuses it.
+COPI_0001021	separating function	module tests: competency-query dataset (test/floc/cq/data.ttl)
+COPI_0001033	storing function	module tests: required-function scenario (test/floc/t3-required-function.ttl)
+COPI_0001035	sensing function	module tests: competency-query dataset (test/floc/cq/data.ttl)
+COPI_0000025	material storing function	tep3 dataset: required by reactor positions (catalogue code E010)
+COPI_0000027	process-controlled flow function	tep3 dataset: required by control valve positions (V010)
+COPI_0000067	compression function	tep3 dataset: required by compressor positions (E040)
+COPI_0000070	temperature sensing function	tep3 dataset: required by temperature transmitter and indicator positions (I010, I080)
+COPI_0000161	backflow prevention function	tep3 dataset: required by check valve positions (V030)
+COPI_0000162	binary flow control function	tep3 dataset: required by gate, manual and ball valve positions (V020, V050, V060)
+COPI_0000169	pressure relief function	tep3 dataset: required by safety valve positions (V040)
+COPI_0000174	flow measurement function	tep3 dataset: required by flow transmitter and indicator positions (I040, I100)
+COPI_0000177	pressure sensing function	tep3 dataset: required by pressure transmitter and gauge positions (I020, I070)
+COPI_0000187	level measurement and transmission function	tep3 dataset: required by level transmitter and indicator positions (I030, I090)
+COPI_0000193	electric to mechanical conversion function	tep3 dataset: required by electric motor positions (E060)
+COPI_0000195	separation function	tep3 dataset: required by stripping column positions (E050)
+COPI_0000430	chromatographic analysis function	tep3 dataset: required by gas chromatograph positions (I060)
+COPI_0000448	cooling function	tep3 dataset: required by the cooling-water package position (E080)
+COPI_0000533	fluid distribution function	tep3 dataset: required by header positions (E070, E090)
+COPI_0000546	gravity separation function	tep3 dataset: required by gravity separator positions (E030)
+COPI_0000712	property measurement function	tep3 dataset: required by power transmitter positions (I050)
+COPI_0001055	heat transfer function	tep3 dataset: required by heat exchanger positions (E020); replaces the deprecated COPI_0000068
