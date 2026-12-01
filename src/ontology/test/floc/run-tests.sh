@@ -139,15 +139,30 @@ check_rows t5 $T/t5-empty.rq "empty positions"
 check_rows t5 $T/t5-decommissioned.rq "positions decommissioned for good"
 check_rows t5 $T/t5-recommissioned.rq "recommissioned positions"
 
+echo "== 6. One site, two specifications over time"
+merge t6 $C/copi-floc.ttl $C/copi-floc-lifecycle.ttl $T/t6-superseded-same-site.ttl
+check_consistent t6 "same site specified by a superseded and a superseding specification"
+check_rows t6 $T/t6-site-specifications.rq "the site has both specifications"
+check_rows t6 $T/t6-in-service-at-site.rq "specification in service at the site today"
+
+echo "== 7. Generated IDs"
+if [ -f $FUNCTIONS ]; then
+    if python3 $T/check_generated_ids.py > "$OUT/generated-ids.log" 2>&1
+    then pass "generated IDs (function + 10000) collide with no existing ID"
+    else ko "generated IDs: see $OUT/generated-ids.log"; fi
+else
+    skip "copi-floc-functions has not been generated"
+fi
+
 if [ -f $FUNCTIONS ] && [ -f $T/cq/data.ttl ]; then
-    echo "== 6. Competency queries"
+    echo "== 8. Competency queries"
     merge cq $CORE $C/copi-floc.ttl $C/copi-floc-lifecycle.ttl $FUNCTIONS $T/cq/data.ttl
     check_consistent cq "competency-query dataset"
     for q in $T/cq/cq*.rq; do
         check_rows cq "$q" "$(basename "$q" .rq)"
     done
 else
-    echo "== 6. Competency queries"
+    echo "== 8. Competency queries"
     skip "copi-floc-functions or the competency-query dataset is missing"
 fi
 
