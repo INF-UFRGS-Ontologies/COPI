@@ -49,7 +49,7 @@
 # COPI_0009001–COPI_0009099 reserved for this module, kept clear of
 # the sequential allocator in COPIeditor/scripts/regen_enriched_owl.py
 # (max(copi-iri-map.tsv) + 1). In use here: classes 0009001–0009010, object
-# properties 0009020–0009028 and 0009031–0009034, data properties
+# properties 0009020–0009025, 0009027–0009028 and 0009031–0009034, data properties
 # 0009040–0009044, annotation property 0009050. copi-floc-lifecycle uses
 # 0009011–0009014, 0009035–0009037 and 0009045–0009046.
 # The generated classes of copi-floc-functions are outside this block: the
@@ -64,6 +64,7 @@
 #   fl:MaintenanceNote, fl:noteText, fl:noteTimestamp,
 #   fl:performedAt, fl:performedAtLocation           [maintenance bridge, later]
 #   fl:RequiredRole, fl:requiresFunction, fl:requiresRole      [retired, see 3]
+#   fl:hasTag                              [retired, see 3; now a query]
 #   all named individuals                                      [test ABox]
 #
 # PENDING (agreed 2026-09-11; state on 2026-12-01):
@@ -79,7 +80,9 @@
 #     documents (datasheet, line list, piping class). Model that before
 #     claiming CQ-07/CQ-08.
 #  3. IDs COPI_0009029 (requires function) and COPI_0009030 (requires role) are
-#     retired and must not be reused. KEPT.
+#     retired and must not be reused. KEPT. COPI_0009026 (has tag) joined them
+#     on 2026-12-01: its property chain had no time. The tag of an artifact at
+#     an instant is a query (test/floc/t7-tag-at-instant.rq).
 #==============================================================================
 
 copi:copi-floc a owl:Ontology ;
@@ -332,8 +335,8 @@ copi:COPI_0009008 a owl:Class ;
         "XV-23423 (control valve position)"@en ;
     iof-av:explanatoryNote "Prefix conventions: XV = control valve, PSV = pressure safety valve, PT = pressure transmitter, FT = flow transmitter, LV = level valve. The prefix summarises the functional classification in the specification; it does not replace it. The tag designates the functional location specification, not the installation site (superclass iof:Identifier, not iof:PhysicalLocationIdentifier): a tag issued in a project that is later cancelled entails no site."@en,
         "Convenções de prefixo: XV = válvula de controle, PSV = válvula de segurança de pressão, PT = transmissor de pressão, FT = transmissor de vazão, LV = válvula de nível. O prefixo resume a classificação funcional da especificação; não a substitui. A tag designa a especificação do local de instalação, e não o sítio de instalação (superclasse iof:Identifier, e não iof:PhysicalLocationIdentifier): uma tag emitida num projeto depois cancelado não implica sítio algum."@pt-br ;
-    iof-av:usageNote "When engineers say 'valve XV-23424' they mean 'the item currently installed at the position designated by XV-23424'. That shorthand is captured by the derived relation copi:hasTag, not by making the tag designate the equipment."@en,
-        "Quando engenheiros dizem 'válvula XV-23424' querem dizer 'o item atualmente instalado na posição designada por XV-23424'. Essa abreviação é capturada pela relação derivada copi:hasTag, e não fazendo a tag designar o equipamento."@pt-br ;
+    iof-av:usageNote "When engineers say 'valve XV-23424' they mean 'the item currently installed at the position designated by XV-23424'. That shorthand is answered by a query, not by a relation and not by making the tag designate the equipment: the tag of an artifact at an instant is the tag that designates the specification in service, at that instant, at the site where the artifact was installed at that instant (src/ontology/test/floc/t7-tag-at-instant.rq, which needs copi-floc-lifecycle for the status periods). The derived relation 'has tag' (COPI_0009026) is retired: its property chain had no time, so an artifact that had been at two positions, or at a site whose specification was superseded, received tags that no longer applied."@en,
+        "Quando engenheiros dizem 'válvula XV-23424' querem dizer 'o item atualmente instalado na posição designada por XV-23424'. Essa abreviação é respondida por uma consulta, e não por uma relação nem fazendo a tag designar o equipamento: a tag de um artefato num instante é a tag que designa a especificação em serviço, naquele instante, no sítio onde o artefato estava instalado naquele instante (src/ontology/test/floc/t7-tag-at-instant.rq, que precisa do copi-floc-lifecycle para os períodos de status). A relação derivada 'has tag' (COPI_0009026) está aposentada: a sua cadeia de propriedades não tinha tempo, de modo que um artefato que tivesse passado por duas posições, ou por um sítio cuja especificação foi substituída, recebia tags que não valiam mais."@pt-br ;
     iof-av:firstOrderLogicAxiom "EquipmentTag(x) → Identifier(x) ∧ ∃!y(FunctionalLocationSpecification(y) ∧ designatesSpecification(x,y))" ;
     iof-av:semiFormalNaturalLanguageAxiom "if x is an 'equipment tag' then x is an 'identifier' that 'designates specification' exactly one 'functional location specification'"@en,
         "se x é uma 'tag de equipamento' então x é um 'identificador' que 'designa especificação' de exatamente uma 'especificação do local de instalação'"@pt-br ;
@@ -498,8 +501,8 @@ copi:COPI_0009024 a owl:ObjectProperty, owl:FunctionalProperty ;
     dcterms:source "ODP-FL v0.8: fl:identifiesLocation" ;
     rdfs:comment "Relation from an equipment tag to the single functional location specification it designates, that of the position where an item of the kind encoded by the tag prefix is or can be installed."@en,
         "Relação de uma tag de equipamento para a única especificação do local de instalação que ela designa, a da posição onde um item do tipo codificado pelo prefixo da tag está ou pode ser instalado."@pt-br ;
-    iof-av:explanatoryNote "Key design decision: the tag designates the functional location specification (the position as registered), NOT the physical equipment and NOT the installation site. Tag and equipment are related only through the installation site and its specification, via the copi:hasTag chain."@en,
-        "Decisão de projeto central: a tag designa a especificação do local de instalação (a posição como registrada), NÃO o equipamento físico e NÃO o sítio de instalação. Tag e equipamento se relacionam apenas através do sítio de instalação e da sua especificação, pela cadeia copi:hasTag."@pt-br ;
+    iof-av:explanatoryNote "Key design decision: the tag designates the functional location specification (the position as registered), NOT the physical equipment and NOT the installation site. Tag and equipment are related only through the installation site and its specification, at an instant and by query (see the usage note of copi:COPI_0009008)."@en,
+        "Decisão de projeto central: a tag designa a especificação do local de instalação (a posição como registrada), NÃO o equipamento físico e NÃO o sítio de instalação. Tag e equipamento se relacionam apenas através do sítio de instalação e da sua especificação, num instante e por consulta (ver a nota de uso de copi:COPI_0009008)."@pt-br ;
     iof-av:firstOrderLogicAxiom "designatesSpecification(x,y) → EquipmentTag(x) ∧ FunctionalLocationSpecification(y) ∧ designates(x,y) ∧ ∀z(designatesSpecification(x,z) → z = y)" ;
     iof-av:semiFormalNaturalLanguageAxiom "if x 'designates specification' y then x is an 'equipment tag', y is a 'functional location specification', x 'designates' y, and x designates no specification other than y"@en,
         "se x 'designa especificação' y então x é uma 'tag de equipamento', y é uma 'especificação do local de instalação', x 'designa' y, e x não designa nenhuma especificação além de y"@pt-br ;
@@ -518,26 +521,6 @@ copi:COPI_0009025 a owl:ObjectProperty ;
     iof-av:isPrimitive false ;
     iof-av:naturalLanguageDefinition "Inverse of 'designates specification': relation from a functional location specification to the equipment tag that designates it."@en,
         "Inversa de 'designa especificação': relação de uma especificação do local de instalação para a tag de equipamento que a designa."@pt-br .
-
-# has tag
-copi:COPI_0009026 a owl:ObjectProperty ;
-    rdfs:label "has tag"@en,
-        "tem tag"@pt-br ;
-    rdfs:domain iof-constr:MaterialArtifact ;
-    rdfs:range copi:COPI_0009008 ;
-    owl:propertyChainAxiom ( copi:COPI_0009027 copi:COPI_0009034 copi:COPI_0009025 ) ;
-    rdfs:isDefinedBy copi:copi-floc ;
-    dcterms:source "ODP-FL v0.8: fl:hasTag" ;
-    rdfs:comment "Derived relation from a material artifact to the equipment tag that designates the specification of an installation site at which the artifact is installed at some time. Entailed by the chain installedAt ∘ specifiedBy ∘ locationIdentifiedBy; not meant to be asserted."@en,
-        "Relação derivada de um artefato material para a tag de equipamento que designa a especificação de um sítio de instalação no qual o artefato está instalado em algum tempo. Inferida pela cadeia installedAt ∘ specifiedBy ∘ locationIdentifiedBy; não deve ser assertada."@pt-br ;
-    iof-av:explanatoryNote "Captures the industrial shorthand 'valve XV-23424' = 'the valve currently installed at the position designated by XV-23424'. The tag keeps designating the position; this relation only records that the artifact occupied the position at some time — for the current occupant, filter by the installation period with no removed date. A site whose specification was superseded has more than one, so the chain yields the tag of each; the tag in force is read from the lifecycle module."@en,
-        "Captura a abreviação industrial 'válvula XV-23424' = 'a válvula atualmente instalada na posição designada por XV-23424'. A tag continua designando a posição; esta relação apenas registra que o artefato ocupou a posição em algum tempo — para o ocupante atual, filtre pelo período de instalação sem data de remoção. Um sítio cuja especificação foi substituída tem mais de uma, e a cadeia devolve a tag de cada uma; a tag em vigor é lida do módulo de ciclo de vida."@pt-br ;
-    iof-av:firstOrderLogicDefinition "hasTag(x,y) ↔ ∃z∃s(InstallationSite(z) ∧ FunctionalLocationSpecification(s) ∧ installedAt(x,z) ∧ specifiedBy(z,s) ∧ identifiesLocation(y,s))" ;
-    iof-av:semiFormalNaturalLanguageDefinition "x 'has tag' y if and only if there are an 'installation site' z and a 'functional location specification' s such that x is 'installed at' z, z is 'specified by' s and y 'identifies location' s"@en,
-        "x 'tem tag' y se e somente se existem um 'sítio de instalação' z e uma 'especificação do local de instalação' s tais que x está 'instalado em' z, z é 'especificado por' s e y 'identifica local' s"@pt-br ;
-    iof-av:isPrimitive false ;
-    iof-av:naturalLanguageDefinition "Derived relation from a material artifact to the equipment tag of the position where the artifact is installed."@en,
-        "Relação derivada de um artefato material para a tag de equipamento da posição onde o artefato está instalado."@pt-br .
 
 # installed at (at some time)
 copi:COPI_0009027 a owl:ObjectProperty ;

@@ -12,11 +12,11 @@ subdivide it; the subdivision is recorded here.
 | 0009001–0009099 | functional location module: copi-floc and copi-floc-lifecycle | `components/copi-floc.ttl`, `components/copi-floc-lifecycle.ttl` | by hand, next free number of the kind's sub-range (classes 9001–9019, object properties 9020–9039, data properties 9040–9049, annotation properties 9050–) |
 | 0010000–0019999 | generated classes of copi-floc-functions | `components/copi-floc-functions.ttl` | by `scripts/gen_floc_function_specs.py`: ID of the function class + 10000 (`make floc-functions`) |
 
-Retired, never to be reused: **COPI_0009029** (requires function) and **COPI_0009030** (requires
-role), both retired within the copi-floc draft.
+Retired, never to be reused: **COPI_0009026** (has tag: its property chain had no time; replaced by
+a query), **COPI_0009029** (requires function) and **COPI_0009030** (requires role).
 
-In use inside 9001–9099 on 2026-12-01: 9001–9014, 9020–9028, 9031–9037, 9040–9046, 9050. Free:
-9015–9019, 9038–9039, 9047–9049, 9051–9099.
+In use inside 9001–9099 on 2026-12-01: 9001–9014, 9020–9025, 9027–9028, 9031–9037, 9040–9046,
+9050. Free: 9015–9019, 9038–9039, 9047–9049, 9051–9099.
 
 ## The editor's allocator and these ranges
 
