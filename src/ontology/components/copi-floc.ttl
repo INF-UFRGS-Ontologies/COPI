@@ -45,7 +45,8 @@
 # The status of a position over time is in copi-floc-lifecycle.ttl, which
 # imports this file.
 #
-# IDs: block COPI_0009001–COPI_0009099 reserved for this module, kept clear of
+# IDs (all reserved ranges of COPI are listed in ../ID-RANGES.md): block
+# COPI_0009001–COPI_0009099 reserved for this module, kept clear of
 # the sequential allocator in COPIeditor/scripts/regen_enriched_owl.py
 # (max(copi-iri-map.tsv) + 1). In use here: classes 0009001–0009010, object
 # properties 0009020–0009028 and 0009031–0009034, data properties
