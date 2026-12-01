@@ -1,0 +1,24 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Violation query (must return no row): an artifact with more than one tag at
+# one instant. Same pattern as t7-tag-at-instant.rq.
+SELECT ?instant ?artifact (COUNT(DISTINCT ?tag) AS ?tags) WHERE {
+  VALUES ?instant {
+    "2018-06-01T00:00:00"^^xsd:dateTime "2020-03-01T00:00:00"^^xsd:dateTime
+    "2021-06-01T00:00:00"^^xsd:dateTime "2023-06-01T00:00:00"^^xsd:dateTime
+  }
+  ?installation copi:COPI_0009031 ?artifact ; copi:COPI_0009032 ?site ; copi:COPI_0009043 ?installed .
+  FILTER (?installed <= ?instant)
+  OPTIONAL { ?installation copi:COPI_0009044 ?removed }
+  FILTER (!BOUND(?removed) || ?instant < ?removed)
+  ?site copi:COPI_0009034 ?specification .
+  ?period rdf:type copi:COPI_0009013 ; copi:COPI_0009035 ?specification ; copi:COPI_0009045 ?start .
+  FILTER (?start <= ?instant)
+  OPTIONAL { ?period copi:COPI_0009046 ?end }
+  FILTER (!BOUND(?end) || ?instant < ?end)
+  ?tag rdf:type copi:COPI_0009008 ; copi:COPI_0009024 ?specification .
+}
+GROUP BY ?instant ?artifact
+HAVING (COUNT(DISTINCT ?tag) > 1)

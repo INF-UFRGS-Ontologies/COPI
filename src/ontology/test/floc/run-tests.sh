@@ -145,7 +145,13 @@ check_consistent t6 "same site specified by a superseded and a superseding speci
 check_rows t6 $T/t6-site-specifications.rq "the site has both specifications"
 check_rows t6 $T/t6-in-service-at-site.rq "specification in service at the site today"
 
-echo "== 7. Generated IDs"
+echo "== 7. Tag of an artifact at an instant"
+merge t7 $C/copi-floc.ttl $C/copi-floc-lifecycle.ttl $T/t7-tag-at-instant.ttl
+check_consistent t7 "artifact that changes position, site whose specification is superseded"
+check_rows t7 $T/t7-tag-at-instant.rq "tag of each artifact at four instants"
+check_no_rows t7 $T/t7-one-tag-per-instant.rq "no artifact has more than one tag at one instant"
+
+echo "== 8. Generated IDs"
 if [ -f $FUNCTIONS ]; then
     if python3 $T/check_generated_ids.py > "$OUT/generated-ids.log" 2>&1
     then pass "generated IDs (function + 10000) collide with no existing ID"
@@ -155,14 +161,14 @@ else
 fi
 
 if [ -f $FUNCTIONS ] && [ -f $T/cq/data.ttl ]; then
-    echo "== 8. Competency queries"
+    echo "== 9. Competency queries"
     merge cq $CORE $C/copi-floc.ttl $C/copi-floc-lifecycle.ttl $FUNCTIONS $T/cq/data.ttl
     check_consistent cq "competency-query dataset"
     for q in $T/cq/cq*.rq; do
         check_rows cq "$q" "$(basename "$q" .rq)"
     done
 else
-    echo "== 8. Competency queries"
+    echo "== 9. Competency queries"
     skip "copi-floc-functions or the competency-query dataset is missing"
 fi
 

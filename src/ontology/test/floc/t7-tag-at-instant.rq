@@ -1,0 +1,32 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Tag of an artifact at an instant: the tag that designates the specification in
+# service, at that instant, at the site where the artifact was installed at that
+# instant. Replaces the retired derived relation 'has tag' (COPI_0009026), whose
+# property chain had no time.
+#
+# Three steps, all at ?instant, periods read as [start, end):
+#   1. the installation period of the artifact that contains the instant gives the site;
+#   2. of the specifications of that site, the one with an in-service period
+#      (copi-floc-lifecycle) that contains the instant;
+#   3. the equipment tag that designates that specification.
+# To use it, put the instants wanted in VALUES (and bind ?artifact to ask for one).
+SELECT ?instant ?artifact ?tag WHERE {
+  VALUES ?instant {
+    "2018-06-01T00:00:00"^^xsd:dateTime "2020-03-01T00:00:00"^^xsd:dateTime
+    "2021-06-01T00:00:00"^^xsd:dateTime "2023-06-01T00:00:00"^^xsd:dateTime
+  }
+  ?installation copi:COPI_0009031 ?artifact ; copi:COPI_0009032 ?site ; copi:COPI_0009043 ?installed .
+  FILTER (?installed <= ?instant)
+  OPTIONAL { ?installation copi:COPI_0009044 ?removed }
+  FILTER (!BOUND(?removed) || ?instant < ?removed)
+  ?site copi:COPI_0009034 ?specification .
+  ?period rdf:type copi:COPI_0009013 ; copi:COPI_0009035 ?specification ; copi:COPI_0009045 ?start .
+  FILTER (?start <= ?instant)
+  OPTIONAL { ?period copi:COPI_0009046 ?end }
+  FILTER (!BOUND(?end) || ?instant < ?end)
+  ?tag rdf:type copi:COPI_0009008 ; copi:COPI_0009024 ?specification .
+}
+ORDER BY ?instant ?artifact

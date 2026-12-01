@@ -1,0 +1,69 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Test 7 — the tag of an artifact at an instant. Two things a timeless relation
+# gets wrong happen here:
+#   - site 1 has two specifications over time: P-101 (in service 2015–2022) is
+#     superseded by P-101A (in service since 2022);
+#   - pump A changes position: at site 1 from 2015 to 2020, at site 2 (P-205)
+#     since mid-2020, with three months in the workshop in between.
+# Pump B is at site 1 since 2020 and stays through the supersession.
+# Expected tag per instant:
+#                 2018-06   2020-03   2021-06   2023-06
+#     pump A      P-101     (none)    P-205     P-205
+#     pump B      (none)    P-101     P-101     P-101A
+# Test-only ABox: not imported by any component, not in any release artefact.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t7-tag-at-instant> a owl:Ontology .
+
+ex:spec-P-101 a owl:NamedIndividual, copi:COPI_0009009 ;
+    owl:differentFrom ex:spec-P-101A .
+ex:spec-P-101A a owl:NamedIndividual, copi:COPI_0009009 ;
+    copi:COPI_0009036 ex:spec-P-101 .
+ex:spec-P-205 a owl:NamedIndividual, copi:COPI_0009009 .
+
+ex:tag-P-101 a owl:NamedIndividual, copi:COPI_0009008 ; rdfs:label "P-101" ;
+    copi:COPI_0009024 ex:spec-P-101 .
+ex:tag-P-101A a owl:NamedIndividual, copi:COPI_0009008 ; rdfs:label "P-101A" ;
+    copi:COPI_0009024 ex:spec-P-101A .
+ex:tag-P-205 a owl:NamedIndividual, copi:COPI_0009008 ; rdfs:label "P-205" ;
+    copi:COPI_0009024 ex:spec-P-205 .
+
+ex:P-101-in-service a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-P-101 ;
+    copi:COPI_0009045 "2015-01-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009046 "2022-01-01T00:00:00"^^xsd:dateTime .
+ex:P-101-out-of-service a owl:NamedIndividual, copi:COPI_0009014 ;
+    copi:COPI_0009035 ex:spec-P-101 ;
+    copi:COPI_0009045 "2022-01-01T00:00:00"^^xsd:dateTime .
+ex:P-101A-in-service a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-P-101A ;
+    copi:COPI_0009045 "2022-01-01T00:00:00"^^xsd:dateTime .
+ex:P-205-in-service a owl:NamedIndividual, copi:COPI_0009013 ;
+    copi:COPI_0009035 ex:spec-P-205 ;
+    copi:COPI_0009045 "2016-01-01T00:00:00"^^xsd:dateTime .
+
+ex:skid a owl:NamedIndividual, obo:BFO_0000040 .
+ex:site-1 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-P-101, ex:spec-P-101A ; copi:COPI_0009020 ex:skid .
+ex:site-2 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-P-205 ; copi:COPI_0009020 ex:skid .
+
+ex:pump-A a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:pump-B a owl:NamedIndividual, iof-constr:MaterialArtifact .
+
+ex:inst-A-site-1 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pump-A ; copi:COPI_0009032 ex:site-1 ;
+    copi:COPI_0009043 "2015-01-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009044 "2020-01-01T00:00:00"^^xsd:dateTime .
+ex:inst-A-site-2 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pump-A ; copi:COPI_0009032 ex:site-2 ;
+    copi:COPI_0009043 "2020-06-01T00:00:00"^^xsd:dateTime .
+ex:inst-B-site-1 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pump-B ; copi:COPI_0009032 ex:site-1 ;
+    copi:COPI_0009043 "2020-01-01T00:00:00"^^xsd:dateTime .
