@@ -16,7 +16,7 @@ Sobre os arquivos não trazidos, para quando a publicação for decidida: `index
 ## 2. O que continua aberto
 
 - **Spike não encontrado.** `../../tese/material/2026-11-27-spike-funcao-exigida/` não existe (procurei no disco inteiro). O teste 3 foi montado pela descrição do pedido e não reproduz o README.
-- **Componente gerado parcial**, como pedido: 3 classes (separating, storing, sensing). O gerador cobre as 59 classes de função do copi-core v2 e, desde a terceira rodada, funções do copi-vocab e do copi-enriched.
+- **Componente gerado por lista**: 21 classes (eram 3 até a944c28: separating, storing, sensing; as outras 18 são as funções exigidas pelas posições do dataset tep3). A lista é versionada em `scripts/floc_function_specs.tsv`, uma função por linha com rótulo e motivo; `make floc-functions` sem argumento a lê e reproduz o componente commitado byte a byte, e `make floc-functions-check`, que entrou na suíte, falha quando os dois divergem (938126e). O gerador cobre as 59 classes de função do copi-core v2 e, desde a terceira rodada, funções do copi-vocab e do copi-enriched. Fica de fora da lista, de propósito, `COPI_0000537` (fluid transport function), exigida pelas posições de bomba do tep3: não descende da raiz `COPI_0001012` e o gerador a recusa.
 - `docs/copi-floc.html` não foi regenerado; publicação e README ficam para depois.
 
 ## 3. Termo a termo
@@ -56,7 +56,7 @@ Sobre os arquivos não trazidos, para quando a publicação for decidida: `index
 | 0009036, 0009037 | — (novos, lifecycle) | supersedes, superseded by | entre duas `0009009`; inversas |
 | 0009045, 0009046 | — (novos, lifecycle) | status start date, status end date | funcionais, `xsd:dateTime`, domínio `0009011` |
 
-IDs novos no bloco: 11. Fora do bloco, gerados: COPI_0011021, COPI_0011033, COPI_0011035. Aposentados: 0009026, 0009029, 0009030. Livres no bloco: 0009015–19, 0009038–39, 0009047–49, 0009051–99 (59).
+IDs novos no bloco: 11. Fora do bloco, gerados: 21 classes, de COPI_0010025 a COPI_0011055 (as três primeiras foram COPI_0011021, COPI_0011033 e COPI_0011035; a lista completa está em `scripts/floc_function_specs.tsv`). Aposentados: 0009026, 0009029, 0009030. Livres no bloco: 0009015–19, 0009038–39, 0009047–49, 0009051–99 (59).
 
 ## 4. Verificações
 
@@ -66,7 +66,7 @@ Comando, a partir de `src/ontology` (no ODK: `make test-floc`):
 ROBOT="java -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=9 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=9 -jar ../../../ODP-FunctionalLocations/robot.jar --catalog catalog-v001.xml" sh test/floc/run-tests.sh
 ```
 
-ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execução de 2026-12-01 é offline, sobre os arquivos commitados. Resultado da última execução, depois da correção da cardinalidade e sobre os arquivos commitados: 41 verificações, 41 PASS.
+ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execução de 2026-12-01 é offline, sobre os arquivos commitados. Resultado da última execução, sobre os arquivos commitados em 938126e: 42 verificações, 42 PASS (eram 41 até a944c28; a 42ª é a da lista versionada, linha 10 da tabela).
 
 | # | Verificação | Resultado |
 |---|---|---|
@@ -79,6 +79,7 @@ ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execu
 | 6 | Um sítio, duas especificações (novo) | PASS: duas especificações declaradas diferentes, a segunda substituindo a primeira, o mesmo sítio ligado às duas, períodos de status coerentes: consistente; o sítio tem as duas; "em serviço neste sítio hoje" devolve só a segunda. Com a restrição antiga ("exatamente uma") o mesmo arquivo é inconsistente (conferido contra a versão anterior do `copi-floc.ttl`) |
 | 7 | Tag de um artefato num instante (novo) | PASS: um artefato que muda de posição e um sítio cuja especificação é substituída: consistente; `t7-tag-at-instant.rq` devolve, em quatro instantes, bomba A: P-101, nenhuma, P-205, P-205; bomba B: nenhuma, P-101, P-101, P-101A; nenhuma combinação de artefato e instante tem mais de uma tag; `installed at some time at` sai derivada dos períodos: bomba A nos sítios 1 e 2, bomba B no sítio 1, sem nenhuma asserção |
 | 8 | IDs gerados | PASS: `test/floc/check_generated_ids.py` confere que cada classe gerada é função + 10000, está em 10000–19999, não aparece em outro componente nem no `copi-iri-map.tsv`, e que nenhum outro arquivo usa a faixa. Autoteste: trocando um ID gerado por `COPI_0001040` o script sai com erro e aponta `copi-enriched.owl` e `copi-core-v2.ttl`. Gerador em outros componentes: especificações para `COPI_0000025` (copi-vocab), `COPI_0000197` (copi-enriched) e `COPI_0001033` geradas fora da árvore, com a mesma regra de ID e sem colisão; no perfil DL e consistentes com core v2, vocab e enriched carregados; `COPI_0000016` (não é função) é recusada |
+| 10 | Lista versionada das funções (novo, 938126e) | PASS: `make floc-functions-check` roda o gerador sobre `scripts/floc_function_specs.tsv` e compara com `components/copi-floc-functions.ttl`: idênticos byte a byte. Conferido também que, tirando uma linha da lista, o alvo sai com erro (rodado direto no alvo, fora da suíte). O gerador recusa linha malformada, motivo vazio, ID repetido e rótulo diferente do das fontes |
 
 A combinação com o copi-core-v2 segue a receita do `README-v2.md` (core v2 e copi-vocab sem `owl:imports`, mirrors juntados à mão), sem o `ro-extracted.owl`, que não existe nesta máquina; o perfil DL passou mesmo assim.
 
@@ -147,7 +148,7 @@ Leitura do `../COPIeditor` (nada alterado lá; branch `odr-024-026` em d3c97b9, 
 2. Escrever a seção do README para os três níveis.
 3. Fixar a fonte do `adaptedFrom` de `COPI_0009001` (TODO no arquivo: ISO 14224:2016, termo 3.91 e nota 3).
 4. `COPI_0009033` (expects item type) é candidata ao mesmo padrão da função exigida: restrição universal sobre `iof:requirementSatisfiedBy`, com a classe de equipamento no lugar da função. Hoje aponta para uma classe usada como indivíduo, sem força lógica.
-5. Decorrentes das revisões: gerar as classes de `copi-floc-functions` que faltam (hoje 3; o gerador está pronto para o core v2, o vocab e o enriched); regenerar `docs/copi-floc.html`; decidir se o alocador do editor passa a conhecer 9001–9099 e 10000–19999.
+5. Decorrentes das revisões: regenerar `docs/copi-floc.html`; decidir se o alocador do editor passa a conhecer 9001–9099 e 10000–19999.
 
 ## 9. Autor e committer dos commits
 
