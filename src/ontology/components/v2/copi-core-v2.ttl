@@ -2926,6 +2926,17 @@ copi:COPI_0001096 a owl:Class ;
     dcterms:source "Hirtz, J., Stone, R.B., McAdams, D.A., Szykman, S. & Wood, K.L. (2002). A functional basis for engineering design: reconciling and evolving previous efforts. Research in Engineering Design 13(2), 65–82 — Table 5 (function classes and terms) and Appendix B (definitions)" ;
     rdfs:isDefinedBy copi:copi-core .
 
+copi:COPI_0001097 a owl:AnnotationProperty ;
+    rdfs:label "definition defect"@en , "defeito de definição"@pt-br ;
+    iof-av:naturalLanguageDefinition "mark that the definitions used for the class leave a gap the method records instead of filling: 'no_differentia' (the definition gives no differentia against the genus), 'differentia_by_reference' (the only differentia is the host the label already names) or 'unsupported_qualifier' (the label carries a qualifier no definition of the term states), followed, for the last two, by what the mark refers to"@en ;
+    iof-av:naturalLanguageDefinition "marca de que as definições usadas para a classe deixam uma lacuna que o método registra em vez de preencher: 'no_differentia' (a definição não dá differentia contra o gênero), 'differentia_by_reference' (a única differentia é o hospedeiro que o rótulo já nomeia) ou 'unsupported_qualifier' (o rótulo traz um qualificador que nenhuma definição do termo afirma), seguida, nas duas últimas, daquilo a que a marca se refere"@pt-br ;
+    skos:example "On the globe valve closure member: 'differentia_by_reference (host: globe valve)'. On the valve body wafer end: 'unsupported_qualifier (qualifier: wafer)'."@en ;
+    skos:example "No obturador de válvula globo: 'differentia_by_reference (host: globe valve)'. No corpo de válvula com extremidade wafer: 'unsupported_qualifier (qualifier: wafer)'."@pt-br ;
+    iof-av:explanatoryNote "Replaces the prefixed skos:editorialNote the export used until 2026-12-01. The mark is independent of the kinds of differentia of step 3 (ODR-027 §15), and a class may carry more than one. A class with 'no_differentia' or 'differentia_by_reference' stays primitive. 'unsupported_qualifier' is lifted only by a definition whose subject is the term or a synonym of it; the definition of a neighbouring term is related evidence and does not remove the mark (ODR-027 §19). The mark describes the definitions of the sources, not the artifact."@en ;
+    iof-av:explanatoryNote "Substitui o skos:editorialNote com prefixo que o export usava até 2026-12-01. A marca é independente dos tipos de differentia do passo 3 (ODR-027 §15) e uma classe pode ter mais de uma. Uma classe com 'no_differentia' ou 'differentia_by_reference' fica primitiva. 'unsupported_qualifier' só é levantada por uma definição cujo sujeito é o termo ou um sinônimo dele; a definição de um termo vizinho é evidência relacionada e não retira a marca (ODR-027 §19). A marca descreve as definições das fontes, não o artefato."@pt-br ;
+    dcterms:source "ODR-027 §15, §19" ;
+    rdfs:isDefinedBy copi:copi-core .
+
 copi:COPI_0000039 copi:COPI_0001072 "Flow/Material/Gas" .
 copi:COPI_0000038 copi:COPI_0001072 "Flow/Material/Liquid" .
 copi:COPI_0000040 copi:COPI_0001072 "Flow/Material/Solid" .
