@@ -1,0 +1,56 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/cq/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Dataset of the competency queries of copi-floc: the synthetic scenario of
+# ODP-FL v0.8 (FPSO Atlântida, position PT-23424, separator V-23401) restated in
+# the three levels. Test-only ABox: not imported by any component.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/cq/data> a owl:Ontology .
+
+# level 1: specifications, their hierarchy, code and tag
+ex:spec-FPSO a owl:NamedIndividual, copi:COPI_0009002 .
+ex:spec-GasDehydration a owl:NamedIndividual, copi:COPI_0009003 ;
+    copi:COPI_0009021 ex:spec-FPSO .
+ex:spec-InletSeparator a owl:NamedIndividual, copi:COPI_0009004 ;
+    copi:COPI_0009021 ex:spec-GasDehydration .
+ex:spec-V23401 a owl:NamedIndividual, copi:COPI_0009005, copi:COPI_0011021 ;
+    copi:COPI_0009021 ex:spec-InletSeparator .
+ex:spec-PT23424 a owl:NamedIndividual, copi:COPI_0009006, copi:COPI_0011035 ;
+    copi:COPI_0009021 ex:spec-V23401 .
+
+ex:code-PT23424 a owl:NamedIndividual, copi:COPI_0009007 ;
+    rdfs:label "30234.FSFS.FWSF.10.01.01" ;
+    copi:COPI_0009023 ex:spec-PT23424 .
+ex:tag-PT23424 a owl:NamedIndividual, copi:COPI_0009008 ;
+    rdfs:label "PT-23424" ;
+    copi:COPI_0009024 ex:spec-PT23424 .
+
+# level 2: installation sites
+ex:deck-C a owl:NamedIndividual, obo:BFO_0000040 .
+ex:site-PT23424 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-PT23424 ; copi:COPI_0009020 ex:deck-C ;
+    copi:COPI_0009040 "10.0"^^xsd:double ; copi:COPI_0009041 "5.0"^^xsd:double ; copi:COPI_0009042 "12.6"^^xsd:double .
+ex:site-V23401 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-V23401 ; copi:COPI_0009020 ex:deck-C ;
+    copi:COPI_0009040 "12.0"^^xsd:double ; copi:COPI_0009041 "5.0"^^xsd:double ; copi:COPI_0009042 "12.6"^^xsd:double .
+
+# level 3: installation periods
+ex:sensor-v2 a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:sensor-v3 a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:separator-1 a owl:NamedIndividual, iof-constr:MaterialArtifact .
+
+ex:inst-sensor-v2 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:sensor-v2 ; copi:COPI_0009032 ex:site-PT23424 ;
+    copi:COPI_0009043 "2020-02-01T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009044 "2023-05-15T00:00:00"^^xsd:dateTime .
+ex:inst-sensor-v3 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:sensor-v3 ; copi:COPI_0009032 ex:site-PT23424 ;
+    copi:COPI_0009043 "2023-05-15T00:00:00"^^xsd:dateTime .
+ex:inst-separator-1 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:separator-1 ; copi:COPI_0009032 ex:site-V23401 ;
+    copi:COPI_0009043 "2018-03-01T00:00:00"^^xsd:dateTime .

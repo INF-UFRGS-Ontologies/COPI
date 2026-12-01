@@ -1,0 +1,18 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/cq/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# CQ5 (v0.8 CQ5): which items are currently installed within 10 m of the site
+# of position PT-23424? Coordinates are on the installation site. Squared
+# distance, to avoid SQRT.
+# Expected: separator-1, at the site of V-23401 (2 m away).
+SELECT ?item ?otherSite WHERE {
+  ex:site-PT23424 copi:COPI_0009040 ?refX ; copi:COPI_0009041 ?refY ; copi:COPI_0009042 ?refZ .
+  ?otherSite copi:COPI_0009040 ?x ; copi:COPI_0009041 ?y ; copi:COPI_0009042 ?z .
+  FILTER (?otherSite != ex:site-PT23424)
+  ?installation copi:COPI_0009032 ?otherSite ; copi:COPI_0009031 ?item .
+  FILTER NOT EXISTS { ?installation copi:COPI_0009044 ?removed }
+  FILTER (((?x-?refX)*(?x-?refX) + (?y-?refY)*(?y-?refY) + (?z-?refZ)*(?z-?refZ)) <= 100.0)
+}
+ORDER BY ?item

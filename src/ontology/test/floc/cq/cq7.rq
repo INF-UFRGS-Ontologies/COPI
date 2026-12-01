@@ -1,0 +1,20 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/cq/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# CQ7 (v0.8 CQ7): for one position, its code, its tag, its site and the item
+# currently installed. The integration key is the specification. The fifth
+# concern of v0.8, the maintenance records, is left for the maintenance bridge.
+# Expected: one row for PT-23424.
+SELECT ?code ?tag ?site ?currentItem WHERE {
+  BIND (ex:spec-PT23424 AS ?position)
+  OPTIONAL { ?code rdf:type copi:COPI_0009007 ; copi:COPI_0009023 ?position }
+  OPTIONAL { ?tag rdf:type copi:COPI_0009008 ; copi:COPI_0009024 ?position }
+  OPTIONAL { ?site copi:COPI_0009034 ?position }
+  OPTIONAL {
+    ?site2 copi:COPI_0009034 ?position .
+    ?installation copi:COPI_0009032 ?site2 ; copi:COPI_0009031 ?currentItem .
+    FILTER NOT EXISTS { ?installation copi:COPI_0009044 ?removed }
+  }
+}

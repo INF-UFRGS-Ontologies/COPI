@@ -1,0 +1,17 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/cq/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# CQ6 (v0.8 CQ6): for each item installed at a position that requires a
+# separating function, which are the site and the specification? v0.8 selected
+# the items by an equipment class of its own; equipment classes are in copi-core.
+# Expected: separator-1, the site of V-23401 and its specification.
+SELECT ?item ?site ?position WHERE {
+  ?position rdf:type ?specificationClass .
+  ?specificationClass copi:COPI_0009050 ?function .
+  ?function rdfs:subClassOf* copi:COPI_0001021 .
+  ?site copi:COPI_0009034 ?position .
+  ?installation copi:COPI_0009032 ?site ; copi:COPI_0009031 ?item .
+}
+ORDER BY ?item

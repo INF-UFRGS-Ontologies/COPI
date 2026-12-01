@@ -1,0 +1,12 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/cq/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# CQ3 (v0.8 CQ3): which positions are below the plant, at any depth of the
+# functional breakdown? The hierarchy is on the specifications.
+# Expected: the system, the subsystem, the unit and the maintainable item.
+SELECT ?position WHERE {
+  ?position copi:COPI_0009021+ ex:spec-FPSO .
+}
+ORDER BY ?position

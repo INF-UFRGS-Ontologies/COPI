@@ -1,0 +1,15 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/cq/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# CQ4 (v0.8 CQ4): which positions require a separating function? v0.8 asked it
+# of fl:requiresFunction, now retired; the answer is read from the class of the
+# specification, through the annotation 'required function kind'.
+# Expected: the position of V-23401.
+SELECT ?position WHERE {
+  ?position rdf:type ?specificationClass .
+  ?specificationClass copi:COPI_0009050 ?function .
+  ?function rdfs:subClassOf* copi:COPI_0001021 .
+}
+ORDER BY ?position
