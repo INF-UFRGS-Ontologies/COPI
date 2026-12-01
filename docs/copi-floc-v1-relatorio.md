@@ -1,49 +1,34 @@
-# copi-floc 1.0.0-rc.1 — relatório (2026-11-27)
+# copi-floc 1.0.0-rc.1 — relatório (2026-11-27, fechado em 2026-12-01)
 
-Branch `feat/copi-floc-v1`, criado de `copi-core-v2`, 11 commits locais. Sem merge, rebase, push, release ou tag. `copi-core.ttl`, `copi-enriched.owl`, `copi-vocab.ttl` e `components/v2/` não foram tocados (`git diff copi-core-v2` vazio nesses caminhos).
+Branch `feat/copi-floc-v1`, criado de `copi-core-v2`, só com commits locais. Sem merge, rebase, push, release ou tag. `copi-core.ttl`, `copi-enriched.owl`, `copi-vocab.ttl` e `components/v2/` não foram tocados (`git diff copi-core-v2` vazio nesses caminhos).
 
-**Estado: não fechado.** Quatro pontos esperam decisão do autor (seção 1) e o que depende deles está fora dos commits (seção 2).
+## 1. Decisões do autor em 2026-12-01
 
-## 1. Parado à espera do autor
+| Ponto | Decisão | Feito |
+|---|---|---|
+| Rótulos das classes de nível | "…-level specification" | gravados, com definições, exemplos e axiomas semiformais e em FOL |
+| Bloco de IDs das classes geradas | ID da função + 10000 (COPI_0010000–COPI_0019999) | componente gerado e commitado; `make floc-functions` |
+| deploy.yml, index.php, .htaccess, README | nada por enquanto | nada trazido |
+| Testes offline | baixar o AnnotationVocabulary e mapear no catálogo | `mirror/iof-annotation-vocabulary.rdf` (IOF 202603, sem imports) e entrada no catálogo |
 
-1. **Rótulos das cinco classes de nível** (não gravados; só os axiomas mudaram).
+Sobre os arquivos não trazidos, para quando a publicação for decidida: `index.php` e `.htaccess` são idênticos em `copi-core-v2` e `feat/copi-floc-module`; no `deploy.yml` só três acréscimos de `copi-floc.owl copi-floc.ttl` (no `git add`, nos assets do release e na cópia para `copi-stage/`) são do módulo, e o resto do diff reverteria correções do v2; a seção do `README.md` descreve o modelo antigo e precisa ser reescrita. Também ficaram de fora `PIPELINE.md`, `.gitignore` e `docs/copi-floc.html` (gerado; `gen_floc_docs.py` foi trazido e não rodado), que não estavam em nenhuma das listas do pedido.
 
-   | IRI | Hoje | Proposta | Proposta pt-br |
-   |---|---|---|---|
-   | COPI_0009002 | plant site | plant position specification | especificação de posição de planta |
-   | COPI_0009003 | system site | system position specification | especificação de posição de sistema |
-   | COPI_0009004 | subsystem site | subsystem position specification | especificação de posição de subsistema |
-   | COPI_0009005 | equipment unit site | equipment unit position specification | especificação de posição de unidade de equipamento |
-   | COPI_0009006 | maintainable item site | maintainable item position specification | especificação de posição de item manutenível |
+## 2. O que continua aberto
 
-   As definições e os axiomas semiformais e em FOL dessas cinco classes ainda citam os rótulos antigos e "functional location": mudam junto com os rótulos.
-
-2. **Bloco de IDs das classes geradas.** O copi-core-v2 declara 59 classes de função; o bloco 9001–9099 tem 59 livres e ficaria esgotado. Proposta: ID da classe gerada = ID da função + 10000 (função COPI_0001033 → COPI_0011033), faixa COPI_0010000–COPI_0019999, sem tabela de alocação. Alternativa: bloco sequencial COPI_0009100–COPI_0009299 com um TSV de alocação. Nenhum ID ≥ 10000 está em uso nos componentes. O gerador exige `--id-offset` e não tem padrão.
-
-3. **deploy.yml, index.php, .htaccess, README.** Nada foi trazido.
-   - `index.php` e `.htaccess`: idênticos em `copi-core-v2` e `feat/copi-floc-module`. Nada a fazer.
-   - `deploy.yml`: o do `copi-core-v2` está à frente (scp/sftp no lugar da action node20, `.htaccess` fora do upload). Do branch do floc, só três acréscimos são do módulo: `copi-floc.owl copi-floc.ttl` no `git add`, nos assets do release e na cópia para `copi-stage/`. O resto do diff reverteria correções do v2.
-   - `README.md`: o branch do floc acrescenta a seção "Functional location module" (≈40 linhas), que descreve o modelo antigo (sítio com hierarquia, identificadores que designam o sítio, PENDING 1 em aberto). Trazer exige reescrever.
-   - Fora das duas listas do pedido, também não trazidos: `PIPELINE.md` (+18), `.gitignore` (+5) e `docs/copi-floc.html` (gerado; `gen_floc_docs.py` foi trazido e não rodado).
-
-4. **Offline.** As verificações NÃO rodam totalmente offline: `mirror/iof-core.owl` importa `https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/`, que o catálogo não mapeia e que não existe em cópia local. Com proxy morto o ROBOT falha em "Could not load imported ontology". Os resultados da seção 4 foram obtidos com a rede disponível para esse único import. Ao constatar isso parei de rodar o raciocinador. Não alterei catálogo nem mirror.
-
-5. **Spike não encontrado.** `../../tese/material/2026-11-27-spike-funcao-exigida/` não existe (procurei no disco inteiro). O teste 3 foi montado pela descrição do pedido, não reproduz o README.
-
-## 2. Não commitado (depende do item 2)
-
-`components/copi-floc-functions.ttl` (gerado com offset 10000 para storing, sensing e separating), `test/floc/t3-*`, `test/floc/t4-*`, `test/floc/cq/`. Faltam ainda: entrada do componente gerado no catálogo e alvo do Makefile para o gerador.
+- **Spike não encontrado.** `../../tese/material/2026-11-27-spike-funcao-exigida/` não existe (procurei no disco inteiro). O teste 3 foi montado pela descrição do pedido e não reproduz o README.
+- **Componente gerado parcial**, como pedido: 3 das 59 classes de função (separating, storing, sensing).
+- `docs/copi-floc.html` não foi regenerado; publicação e README ficam para depois.
 
 ## 3. Termo a termo
 
 | IRI (COPI_) | Rótulo antigo | Rótulo novo | O que mudou no axioma |
 |---|---|---|---|
 | 0009001 | functional location | installation site | + exatamente 1 `0009034` para `0009009`; definição sem a hierarquia; `adaptedFrom` sem a citação, com TODO |
-| 0009002 | plant site | (pendente) | subclasse de `0009009` em vez de `0009001` |
-| 0009003 | system site | (pendente) | subclasse de `0009009`; `0009021 some 0009002` mantida |
-| 0009004 | subsystem site | (pendente) | subclasse de `0009009`; `0009021 some 0009003` mantida |
-| 0009005 | equipment unit site | (pendente) | subclasse de `0009009`; `0009021 some 0009004` mantida |
-| 0009006 | maintainable item site | (pendente) | subclasse de `0009009`; `0009021 some 0009005` mantida; disjunção das cinco mantida |
+| 0009002 | plant site | plant-level specification | subclasse de `0009009` em vez de `0009001` |
+| 0009003 | system site | system-level specification | subclasse de `0009009`; `0009021 some 0009002` mantida |
+| 0009004 | subsystem site | subsystem-level specification | subclasse de `0009009`; `0009021 some 0009003` mantida |
+| 0009005 | equipment unit site | equipment-unit-level specification | subclasse de `0009009`; `0009021 some 0009004` mantida |
+| 0009006 | maintainable item site | maintainable-item-level specification | subclasse de `0009009`; `0009021 some 0009005` mantida; disjunção das cinco mantida |
 | 0009007 | functional location code | igual | superclasse `iof:Identifier` (era `PhysicalLocationIdentifier`); exatamente 1 `0009023` para `0009009` |
 | 0009008 | equipment tag | igual | superclasse `iof:Identifier`; exatamente 1 `0009024` para `0009009` |
 | 0009009 | functional location specification | igual; + altLabel "functional location" | sem mudança lógica; axiomas semiformal e FOL acrescentados; notas sobre a função exigida |
@@ -71,30 +56,38 @@ Branch `feat/copi-floc-v1`, criado de `copi-core-v2`, 11 commits locais. Sem mer
 | 0009036, 0009037 | — (novos, lifecycle) | supersedes, superseded by | entre duas `0009009`; inversas |
 | 0009045, 0009046 | — (novos, lifecycle) | status start date, status end date | funcionais, `xsd:dateTime`, domínio `0009011` |
 
-IDs novos: 11. Aposentados: 0009029, 0009030. Livres no bloco: 0009015–19, 0009038–39, 0009047–49, 0009051–99 (59).
+IDs novos no bloco: 11. Fora do bloco, gerados: COPI_0011021, COPI_0011033, COPI_0011035. Aposentados: 0009029, 0009030. Livres no bloco: 0009015–19, 0009038–39, 0009047–49, 0009051–99 (59).
 
 ## 4. Verificações
 
-Comando: `cd src/ontology && ROBOT="java -jar ../../../ODP-FunctionalLocations/robot.jar --catalog catalog-v001.xml" sh test/floc/run-tests.sh` (ROBOT 1.9.10, HermiT; no ODK, `make test-floc`). Uma execução, com rede (item 4 acima), com os arquivos não commitados presentes.
+Comando, a partir de `src/ontology` (no ODK: `make test-floc`):
+
+```
+ROBOT="java -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=9 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=9 -jar ../../../ODP-FunctionalLocations/robot.jar --catalog catalog-v001.xml" sh test/floc/run-tests.sh
+```
+
+ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execução de 2026-12-01 é offline, sobre os arquivos commitados. Resultado: 27 verificações, 27 PASS.
 
 | # | Verificação | Resultado |
 |---|---|---|
 | 1 | Perfil OWL 2 DL e HermiT: copi-floc; + lifecycle; + copi-core-v2; + funções geradas | 8/8 PASS: no perfil, consistente, zero classes insatisfazíveis |
-| 2 | Fase de projeto | PASS: consistente; a posição tem código, tag, pai e período planned; zero indivíduos `bfo:Site` e zero `iof:PhysicalLocationIdentifier` |
+| 2 | Fase de projeto | PASS: consistente; a posição tem código, tag, pai e período planned; zero indivíduos `bfo:Site` e zero `iof:PhysicalLocationIdentifier` depois do raciocínio |
 | 3 | Função exigida | PASS: o artefato é inferido portador de storing function; o artefato declarado sem a função torna a ontologia inconsistente |
 | 4 | Armadilha | PASS: sítio ligado por `0009034` e declarado não portador de função continua consistente e não é classificado como portador |
 | 5 | Ciclo de vida | PASS: consistente; vazia = {B, C}; descomissionada em definitivo = {B, substituída por C}; recomissionada = {A, 2021} |
-| 6 | Consultas de competência e SSSOM | SSSOM: 46 linhas, os 44 termos do v0.8 cobertos (commitado). CQs: escritas (cq1, cq3–cq7; CQ2 fica para as pontes) e conferidas só com rdflib, sem raciocinador; NÃO rodadas pelo ROBOT |
+| 6 | Consultas de competência e SSSOM | PASS: conjunto de dados consistente; cq1, cq3, cq4, cq5, cq6 e cq7 devolvem as linhas esperadas (CQ2 fica para as pontes de observação e de manutenção). SSSOM: 46 linhas, os 44 termos do v0.8 cobertos |
 
-Mutações feitas para confirmar que os testes falham quando devem: a consulta do teste 2 sobre o grafo do teste 5 devolve os 3 sítios; trocando `0009034` por `iof:satisfiesRequirement` no teste 4 a ontologia fica inconsistente e, sem a declaração negativa, o sítio é classificado como portador.
+A combinação com o copi-core-v2 segue a receita do `README-v2.md` (core v2 e copi-vocab sem `owl:imports`, mirrors juntados à mão), sem o `ro-extracted.owl`, que não existe nesta máquina; o perfil DL passou mesmo assim.
 
-Depois da última execução houve só o commit do cabeçalho (anotações e comentários), conferido por parse com rdflib, sem novo raciocínio.
+Mutações feitas em 2026-11-27 para confirmar que os testes falham quando devem (com rede, antes do mirror): a consulta do teste 2 sobre o grafo do teste 5 devolve os 3 sítios; trocando `0009034` por `iof:satisfiesRequirement` no teste 4 a ontologia fica inconsistente e, sem a declaração negativa, o sítio é classificado como portador de função.
+
+Limite conhecido: o ROBOT materializa só os tipos diretos dos indivíduos. As consultas dos testes 3 e 4 conferem o tipo direto nas classes-sonda e passam; a do teste 2 já usa `rdf:type/rdfs:subClassOf*`.
 
 ## 5. Para revisão do autor
 
 1. **Parte removida.** `0009021` deixou de ser subpropriedade de `BFO_0000176`. A justificativa no explanatoryNote é redação minha.
 2. **`0009034` (specified by) e `iof:prescribedBy`.** Verificado no IOF Core 202603: domínio `bfo:entity`, imagem `InformationContentEntity`, inversa `prescribes ⊑ isAbout`: serve. A definição do IOF fala em a entidade de informação servir de "modelo" para um continuante, o que é discutível para um sítio. Declarei `0009034` inversa de `0009028`, que não estava no pedido.
-3. Rótulos das classes de nível e bloco de IDs das geradas (seção 1).
+3. **Rótulos de nível e bloco de IDs**: decididos (seção 1). As definições novas das cinco classes são redação minha sobre as do rascunho; os rótulos antigos não ficaram como rótulo alternativo, porque diziam "site".
 4. **Consequências não pedidas da decisão E:** a cadeia de `has tag` passou pela especificação; `0009032` foi renomeada porque teria o mesmo rótulo da classe `0009001`; `identifies location` / `location identified by` mantêm "location" embora designem a especificação.
 5. **`0009033` (expects item type)** continua com domínio no sítio; no modelo de três níveis talvez pertença à especificação.
 6. **"Próximo ID livre"**: segui as subfaixas do rascunho (classes 01–19, propriedades de objeto 20–39, de dados 40–49) e abri 0009050 para anotação. O lifecycle usa o mesmo bloco.
