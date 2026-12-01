@@ -149,6 +149,7 @@ Leitura do `../COPIeditor` (nada alterado lá; branch `odr-024-026` em d3c97b9, 
 3. Fixar a fonte do `adaptedFrom` de `COPI_0009001` (TODO no arquivo: ISO 14224:2016, termo 3.91 e nota 3).
 4. `COPI_0009033` (expects item type) é candidata ao mesmo padrão da função exigida: restrição universal sobre `iof:requirementSatisfiedBy`, com a classe de equipamento no lugar da função. Hoje aponta para uma classe usada como indivíduo, sem força lógica.
 5. Decorrentes das revisões: regenerar `docs/copi-floc.html`; decidir se o alocador do editor passa a conhecer 9001–9099 e 10000–19999.
+6. Trocar os códigos de exemplo herdados do ODP (o código de local de instalação `30234.FSFS`, que está em `components/copi-floc.ttl`, `test/floc/cq/cq1.rq` e `test/floc/cq/data.ttl`, e os demais códigos e tags de exemplo do mesmo conjunto, com os resultados esperados que dependerem deles) por códigos no estilo do dataset tep3 (`1000.U100.A.01.001`, tag `R-101`), para os exemplos do módulo e o dataset de validação não divergirem. São exemplos sintéticos, já publicados no ODP e no branch `feat/copi-floc-module`; a troca é de consistência, não de sigilo.
 
 ## 9. Autor e committer dos commits
 
