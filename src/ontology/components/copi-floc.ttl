@@ -31,7 +31,9 @@
 #     copi-floc-functions (annotation COPI_0009050, required function kind).
 #  2. installation site (copi:COPI_0009001), a bfo:Site. It exists from
 #     construction onwards and has no hierarchy of its own. Each site is
-#     specified by (COPI_0009034) exactly one specification; a specification
+#     specified by (COPI_0009034) at least one specification, and by more than
+#     one over its life when a position is superseded at the same place (only
+#     one in force at a time is read from copi-floc-lifecycle); a specification
 #     may have no site, or more than one over time.
 #  3. installation period (copi:COPI_0009010), a process that ties exactly one
 #     material artifact to exactly one installation site.
@@ -106,7 +108,7 @@ the equipment tag (WHAT kind of item is expected) designate, it carries the
 functional hierarchy, and it states the function the position requires. The
 installation site is a persistent bfo:Site that exists from construction
 onwards, whose boundaries are fixed by delimiting material entities and not by
-the equipment that occupies it; each site is specified by exactly one
+the equipment that occupies it; each site is specified by at least one
 specification. The installation period is a process that ties one material
 artifact to one installation site, so that items come and go while the position
 stays. The module imports only BFO 2020 and IOF Core 202603 and can be imported
@@ -121,7 +123,7 @@ equipamento (QUE tipo de item é esperado) designam, carrega a hierarquia
 funcional e declara a função que a posição exige. O sítio de instalação é um
 bfo:Site persistente que existe desde a construção, cujos limites são fixados
 por entidades materiais delimitadoras e não pelo equipamento que o ocupa; cada
-sítio é especificado por exatamente uma especificação. O período de instalação
+sítio é especificado por pelo menos uma especificação. O período de instalação
 é um processo que liga um artefato material a um sítio de instalação, de modo
 que os itens vêm e vão enquanto a posição permanece. O módulo importa apenas
 BFO 2020 e IOF Core 202603 e pode ser importado isoladamente; tipos de
@@ -152,8 +154,7 @@ copi:COPI_0009001 a owl:Class ;
             owl:someValuesFrom obo:BFO_0000040 ],
         [ a owl:Restriction ;
             owl:onProperty copi:COPI_0009034 ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass copi:COPI_0009009 ] ;
+            owl:someValuesFrom copi:COPI_0009009 ] ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:FunctionalLocation" ;
     rdfs:comment "A site that is the persistent physical place in an industrial facility at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
@@ -171,12 +172,12 @@ copi:COPI_0009001 a owl:Class ;
         "Um sítio de instalação existe desde a construção e persiste quando vazio: quando o equipamento é removido, os bocais, flanges e chumbadores permanecem, e os limites do sítio continuam ancorados."@pt-br,
         "'Functional location' is kept as an alternative label in the sense of the physical place: the site in the plant where the item sits. In the sense of the register entry that a functional location code and an equipment tag designate, the term names copi:COPI_0009009 (functional location specification). The position's place in the functional breakdown is stated on the specification, not on the site: the installation site has no hierarchy of its own."@en,
         "'Local de instalação' é mantido como rótulo alternativo no sentido do lugar físico: o sítio da planta onde o item fica. No sentido do registro do cadastro que um código do local de instalação e uma tag de equipamento designam, o termo nomeia copi:COPI_0009009 (especificação do local de instalação). O lugar da posição na estrutura funcional é declarado na especificação, não no sítio: o sítio de instalação não tem hierarquia própria."@pt-br ;
-    iof-av:firstOrderLogicAxiom "InstallationSite(x) → Site(x) ∧ ∃y(MaterialEntity(y) ∧ hasBoundaryDeterminedBy(x,y)) ∧ ∃!s(FunctionalLocationSpecification(s) ∧ specifiedBy(x,s))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'installation site' then x is a 'site' that 'has boundary determined by' some 'material entity' and is 'specified by' exactly one 'functional location specification'"@en,
-        "se x é um 'sítio de instalação' então x é um 'sítio' que 'tem limite determinado por' alguma 'entidade material' e é 'especificado por' exatamente uma 'especificação do local de instalação'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "InstallationSite(x) → Site(x) ∧ ∃y(MaterialEntity(y) ∧ hasBoundaryDeterminedBy(x,y)) ∧ ∃s(FunctionalLocationSpecification(s) ∧ specifiedBy(x,s))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'installation site' then x is a 'site' that 'has boundary determined by' some 'material entity' and is 'specified by' some 'functional location specification'"@en,
+        "se x é um 'sítio de instalação' então x é um 'sítio' que 'tem limite determinado por' alguma 'entidade material' e é 'especificado por' alguma 'especificação do local de instalação'"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:primitiveRationale "Persistence through equipment replacement is an identity condition that OWL 2 DL cannot state as a sufficient condition; the OWL form carries the genus, the boundary restriction and the single specification only."@en,
-        "A persistência através da substituição de equipamento é uma condição de identidade que o OWL 2 DL não expressa como condição suficiente; a forma OWL carrega apenas o gênero, a restrição de limite e a especificação única."@pt-br ;
+    iof-av:primitiveRationale "Persistence through equipment replacement is an identity condition that OWL 2 DL cannot state as a sufficient condition; the OWL form carries the genus, the boundary restriction and the existence of a specification only."@en,
+        "A persistência através da substituição de equipamento é uma condição de identidade que o OWL 2 DL não expressa como condição suficiente; a forma OWL carrega apenas o gênero, a restrição de limite e a existência de uma especificação."@pt-br ;
     iof-av:naturalLanguageDefinition "A site that is the persistent physical place in an industrial facility at which a maintainable item is or can be installed, and whose boundaries are determined in relation to delimiting material entities rather than by the item that may occupy it."@en,
         "Um sítio que é o lugar físico persistente de uma instalação industrial no qual um item manutenível está ou pode ser instalado, e cujos limites são determinados em relação a entidades materiais delimitadoras e não pelo item que possa ocupá-lo."@pt-br .
 
@@ -528,8 +529,8 @@ copi:COPI_0009026 a owl:ObjectProperty ;
     dcterms:source "ODP-FL v0.8: fl:hasTag" ;
     rdfs:comment "Derived relation from a material artifact to the equipment tag that designates the specification of an installation site at which the artifact is installed at some time. Entailed by the chain installedAt ∘ specifiedBy ∘ locationIdentifiedBy; not meant to be asserted."@en,
         "Relação derivada de um artefato material para a tag de equipamento que designa a especificação de um sítio de instalação no qual o artefato está instalado em algum tempo. Inferida pela cadeia installedAt ∘ specifiedBy ∘ locationIdentifiedBy; não deve ser assertada."@pt-br ;
-    iof-av:explanatoryNote "Captures the industrial shorthand 'valve XV-23424' = 'the valve currently installed at the position designated by XV-23424'. The tag keeps designating the position; this relation only records that the artifact occupied the position at some time — for the current occupant, filter by the installation period with no removed date."@en,
-        "Captura a abreviação industrial 'válvula XV-23424' = 'a válvula atualmente instalada na posição designada por XV-23424'. A tag continua designando a posição; esta relação apenas registra que o artefato ocupou a posição em algum tempo — para o ocupante atual, filtre pelo período de instalação sem data de remoção."@pt-br ;
+    iof-av:explanatoryNote "Captures the industrial shorthand 'valve XV-23424' = 'the valve currently installed at the position designated by XV-23424'. The tag keeps designating the position; this relation only records that the artifact occupied the position at some time — for the current occupant, filter by the installation period with no removed date. A site whose specification was superseded has more than one, so the chain yields the tag of each; the tag in force is read from the lifecycle module."@en,
+        "Captura a abreviação industrial 'válvula XV-23424' = 'a válvula atualmente instalada na posição designada por XV-23424'. A tag continua designando a posição; esta relação apenas registra que o artefato ocupou a posição em algum tempo — para o ocupante atual, filtre pelo período de instalação sem data de remoção. Um sítio cuja especificação foi substituída tem mais de uma, e a cadeia devolve a tag de cada uma; a tag em vigor é lida do módulo de ciclo de vida."@pt-br ;
     iof-av:firstOrderLogicDefinition "hasTag(x,y) ↔ ∃z∃s(InstallationSite(z) ∧ FunctionalLocationSpecification(s) ∧ installedAt(x,z) ∧ specifiedBy(z,s) ∧ identifiesLocation(y,s))" ;
     iof-av:semiFormalNaturalLanguageDefinition "x 'has tag' y if and only if there are an 'installation site' z and a 'functional location specification' s such that x is 'installed at' z, z is 'specified by' s and y 'identifies location' s"@en,
         "x 'tem tag' y se e somente se existem um 'sítio de instalação' z e uma 'especificação do local de instalação' s tais que x está 'instalado em' z, z é 'especificado por' s e y 'identifica local' s"@pt-br ;
@@ -648,20 +649,20 @@ copi:COPI_0009034 a owl:ObjectProperty ;
     rdfs:domain copi:COPI_0009001 ;
     rdfs:range copi:COPI_0009009 ;
     rdfs:isDefinedBy copi:copi-floc ;
-    rdfs:comment "Relation from an installation site to the functional location specification of the position the site was built for."@en,
-        "Relação de um sítio de instalação para a especificação do local de instalação da posição para a qual o sítio foi construído."@pt-br ;
+    rdfs:comment "Relation from an installation site to a functional location specification of a position that the site is, or has been, the place of."@en,
+        "Relação de um sítio de instalação para uma especificação do local de instalação de uma posição da qual o sítio é, ou foi, o lugar."@pt-br ;
     skos:example "the site of PT-23424 on Deck C is specified by the functional location specification that the tag PT-23424 designates"@en,
         "o sítio do PT-23424 no Convés C é especificado pela especificação do local de instalação que a tag PT-23424 designa"@pt-br ;
-    iof-av:explanatoryNote "The site is NOT linked to its specification by iof:satisfiesRequirement. What satisfies the specification is the installed item, never the site: a typed specification says that everything that satisfies it bears a function of the required kind, so a site that satisfied it would be inferred to bear a function. Specialises iof:prescribedBy (IOF Core 202603: domain bfo:entity, range iof:InformationContentEntity), whose inverse iof:prescribes is a sub-property of iof:isAbout; the inverse of this property is copi:COPI_0009028 (specifies location)."@en,
-        "O sítio NÃO é ligado à sua especificação por iof:satisfiesRequirement. Quem satisfaz a especificação é o item instalado, nunca o sítio: uma especificação tipada diz que tudo o que a satisfaz porta uma função do tipo exigido, de modo que um sítio que a satisfizesse seria inferido portador de uma função. Especializa iof:prescribedBy (IOF Core 202603: domínio bfo:entity, imagem iof:InformationContentEntity), cuja inversa iof:prescribes é subpropriedade de iof:isAbout; a inversa desta propriedade é copi:COPI_0009028 (especifica local)."@pt-br ;
-    iof-av:usageNote "Every installation site has exactly one specification (cardinality restriction on copi:COPI_0009001). The converse is not required: see copi:COPI_0009028."@en,
-        "Todo sítio de instalação tem exatamente uma especificação (restrição de cardinalidade em copi:COPI_0009001). A recíproca não é exigida: ver copi:COPI_0009028."@pt-br ;
+    iof-av:explanatoryNote "The site is NOT linked to its specification by iof:satisfiesRequirement. What satisfies the specification is the installed item, never the site: a typed specification says that everything that satisfies it bears a function of the required kind, so a site that satisfied it would be inferred to bear a function. Specialises iof:prescribedBy (IOF Core 202603: domain bfo:entity, range iof:InformationContentEntity), whose inverse iof:prescribes is a sub-property of iof:isAbout; the inverse of this property is copi:COPI_0009028 (specifies location). The restriction on the site is 'at least one', not 'exactly one': OWL cardinality has no time, and a site whose specification is superseded by another has two over its life. 'Only one in force at a time' is a reading of the lifecycle module (copi-floc-lifecycle: status periods and supersedes), obtained by query, not an axiom of this module."@en,
+        "O sítio NÃO é ligado à sua especificação por iof:satisfiesRequirement. Quem satisfaz a especificação é o item instalado, nunca o sítio: uma especificação tipada diz que tudo o que a satisfaz porta uma função do tipo exigido, de modo que um sítio que a satisfizesse seria inferido portador de uma função. Especializa iof:prescribedBy (IOF Core 202603: domínio bfo:entity, imagem iof:InformationContentEntity), cuja inversa iof:prescribes é subpropriedade de iof:isAbout; a inversa desta propriedade é copi:COPI_0009028 (especifica local). A restrição no sítio é 'pelo menos uma', e não 'exatamente uma': a cardinalidade em OWL não tem tempo, e um sítio cuja especificação é substituída por outra tem duas ao longo da vida. 'Uma só em vigor de cada vez' é leitura do módulo de ciclo de vida (copi-floc-lifecycle: períodos de status e supersedes), obtida por consulta, e não um axioma deste módulo."@pt-br ;
+    iof-av:usageNote "Every installation site has at least one specification (existential restriction on copi:COPI_0009001). The converse is not required: see copi:COPI_0009028."@en,
+        "Todo sítio de instalação tem pelo menos uma especificação (restrição existencial em copi:COPI_0009001). A recíproca não é exigida: ver copi:COPI_0009028."@pt-br ;
     iof-av:firstOrderLogicAxiom "specifiedBy(x,y) → InstallationSite(x) ∧ FunctionalLocationSpecification(y) ∧ prescribedBy(x,y)" ;
     iof-av:semiFormalNaturalLanguageAxiom "if x is 'specified by' y then x is an 'installation site', y is a 'functional location specification', and x is 'prescribed by' y"@en,
         "se x é 'especificado por' y então x é um 'sítio de instalação', y é uma 'especificação do local de instalação', e x é 'prescrito por' y"@pt-br ;
     iof-av:isPrimitive true ;
-    iof-av:naturalLanguageDefinition "Relation from an installation site to the functional location specification of the position the site was built for."@en,
-        "Relação de um sítio de instalação para a especificação do local de instalação da posição para a qual o sítio foi construído."@pt-br .
+    iof-av:naturalLanguageDefinition "Relation from an installation site to a functional location specification of a position that the site is, or has been, the place of."@en,
+        "Relação de um sítio de instalação para uma especificação do local de instalação de uma posição da qual o sítio é, ou foi, o lugar."@pt-br .
 
 #==============================================================================
 # DATA PROPERTIES
