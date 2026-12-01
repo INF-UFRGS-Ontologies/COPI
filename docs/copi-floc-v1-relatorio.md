@@ -1,4 +1,4 @@
-# copi-floc 1.0.0-rc.1 — relatório (2026-11-27, fechado em 2026-12-01; revisão do autor aplicada no mesmo dia)
+# copi-floc 1.0.0-rc.1 — relatório (2026-11-27, fechado em 2026-12-01; duas rodadas de revisão do autor aplicadas no mesmo dia)
 
 Branch `feat/copi-floc-v1`, criado de `copi-core-v2`, só com commits locais. Sem merge, rebase, push, release ou tag. `copi-core.ttl`, `copi-enriched.owl`, `copi-vocab.ttl` e `components/v2/` não foram tocados (`git diff copi-core-v2` vazio nesses caminhos).
 
@@ -37,11 +37,11 @@ Sobre os arquivos não trazidos, para quando a publicação for decidida: `index
 | 0009021 | part of system site | functional subdivision of | domínio e imagem `0009009`; removido `subPropertyOf BFO_0000176`; continua transitiva |
 | 0009022 | has system site part | has functional subdivision | inversa de `0009021`, sem mudança |
 | 0009023 | identifies | igual | imagem `0009009` |
-| 0009024 | identifies location | igual | imagem `0009009` |
-| 0009025 | location identified by | igual | sem axioma próprio; pela inversa, parte da especificação |
-| 0009026 | has tag | igual | cadeia `0009027 ∘ 0009034 ∘ 0009025` (era `0009027 ∘ 0009025`) |
+| 0009024 | identifies location | designates specification | imagem `0009009` |
+| 0009025 | location identified by | specification designated by | sem axioma próprio; pela inversa, parte da especificação |
+| 0009026 | has tag | — (aposentado em 2026-12-01) | termo removido; a cadeia de propriedades não tinha tempo; virou consulta |
 | 0009027 | installed at | igual | sem mudança |
-| 0009028 | specifies location | igual | + `inverseOf 0009034` |
+| 0009028 | specifies location | specifies site | `subPropertyOf iof:prescribes` (era `isAbout`); + `inverseOf 0009034` |
 | 0009029, 0009030 | (aposentados) | — | continuam aposentados, não reutilizados |
 | 0009031 | installation of | igual | sem mudança |
 | 0009032 | installation site | has installation site | sem mudança |
@@ -56,7 +56,7 @@ Sobre os arquivos não trazidos, para quando a publicação for decidida: `index
 | 0009036, 0009037 | — (novos, lifecycle) | supersedes, superseded by | entre duas `0009009`; inversas |
 | 0009045, 0009046 | — (novos, lifecycle) | status start date, status end date | funcionais, `xsd:dateTime`, domínio `0009011` |
 
-IDs novos no bloco: 11. Fora do bloco, gerados: COPI_0011021, COPI_0011033, COPI_0011035. Aposentados: 0009029, 0009030. Livres no bloco: 0009015–19, 0009038–39, 0009047–49, 0009051–99 (59).
+IDs novos no bloco: 11. Fora do bloco, gerados: COPI_0011021, COPI_0011033, COPI_0011035. Aposentados: 0009026, 0009029, 0009030. Livres no bloco: 0009015–19, 0009038–39, 0009047–49, 0009051–99 (59).
 
 ## 4. Verificações
 
@@ -66,7 +66,7 @@ Comando, a partir de `src/ontology` (no ODK: `make test-floc`):
 ROBOT="java -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=9 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=9 -jar ../../../ODP-FunctionalLocations/robot.jar --catalog catalog-v001.xml" sh test/floc/run-tests.sh
 ```
 
-ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execução de 2026-12-01 é offline, sobre os arquivos commitados. Resultado da última execução, depois da correção da cardinalidade e sobre os arquivos commitados: 31 verificações, 31 PASS.
+ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execução de 2026-12-01 é offline, sobre os arquivos commitados. Resultado da última execução, depois da correção da cardinalidade e sobre os arquivos commitados: 34 verificações, 34 PASS.
 
 | # | Verificação | Resultado |
 |---|---|---|
@@ -75,9 +75,10 @@ ROBOT 1.9.10, HermiT. Os proxies mortos impedem qualquer acesso à rede: a execu
 | 3 | Função exigida | PASS: o artefato é inferido portador de storing function; o artefato declarado sem a função torna a ontologia inconsistente |
 | 4 | Armadilha | PASS: sítio ligado por `0009034` e declarado não portador de função continua consistente e não é classificado como portador |
 | 5 | Ciclo de vida | PASS: consistente; vazia = {B, C}; descomissionada em definitivo = {B, substituída por C}; recomissionada = {A, 2021} |
-| 8 | Consultas de competência e SSSOM | PASS: conjunto de dados consistente; cq1, cq3, cq4, cq5, cq6 e cq7 devolvem as linhas esperadas (CQ2 fica para as pontes de observação e de manutenção). SSSOM: 46 linhas, os 44 termos do v0.8 cobertos |
+| 9 | Consultas de competência e SSSOM | PASS: conjunto de dados consistente; cq1, cq3, cq4, cq5, cq6 e cq7 devolvem as linhas esperadas (CQ2 fica para as pontes de observação e de manutenção). SSSOM: 46 linhas, os 44 termos do v0.8 cobertos |
 | 6 | Um sítio, duas especificações (novo) | PASS: duas especificações declaradas diferentes, a segunda substituindo a primeira, o mesmo sítio ligado às duas, períodos de status coerentes: consistente; o sítio tem as duas; "em serviço neste sítio hoje" devolve só a segunda. Com a restrição antiga ("exatamente uma") o mesmo arquivo é inconsistente (conferido contra a versão anterior do `copi-floc.ttl`) |
-| 7 | IDs gerados (novo) | PASS: `test/floc/check_generated_ids.py` confere que cada classe gerada é função + 10000, está em 10000–19999, não aparece em outro componente nem no `copi-iri-map.tsv`, e que nenhum outro arquivo usa a faixa. Autoteste: trocando um ID gerado por `COPI_0001040` o script sai com erro e aponta `copi-enriched.owl` e `copi-core-v2.ttl` |
+| 7 | Tag de um artefato num instante (novo) | PASS: um artefato que muda de posição e um sítio cuja especificação é substituída: consistente; `t7-tag-at-instant.rq` devolve, em quatro instantes, bomba A: P-101, nenhuma, P-205, P-205; bomba B: nenhuma, P-101, P-101, P-101A; nenhuma combinação de artefato e instante tem mais de uma tag |
+| 8 | IDs gerados | PASS: `test/floc/check_generated_ids.py` confere que cada classe gerada é função + 10000, está em 10000–19999, não aparece em outro componente nem no `copi-iri-map.tsv`, e que nenhum outro arquivo usa a faixa. Autoteste: trocando um ID gerado por `COPI_0001040` o script sai com erro e aponta `copi-enriched.owl` e `copi-core-v2.ttl` |
 
 A combinação com o copi-core-v2 segue a receita do `README-v2.md` (core v2 e copi-vocab sem `owl:imports`, mirrors juntados à mão), sem o `ro-extracted.owl`, que não existe nesta máquina; o perfil DL passou mesmo assim.
 
@@ -90,16 +91,16 @@ Limite conhecido: o ROBOT materializa só os tipos diretos dos indivíduos. As c
 1. **Parte removida.** `0009021` deixou de ser subpropriedade de `BFO_0000176`. A justificativa no explanatoryNote é redação minha.
 2. **`0009034` (specified by) e `iof:prescribedBy`.** Verificado no IOF Core 202603: domínio `bfo:entity`, imagem `InformationContentEntity`, inversa `prescribes ⊑ isAbout`: serve. A definição do IOF fala em a entidade de informação servir de "modelo" para um continuante, o que é discutível para um sítio. Declarei `0009034` inversa de `0009028`, que não estava no pedido.
 3. **Rótulos de nível e bloco de IDs**: decididos (seção 1). As definições novas das cinco classes são redação minha sobre as do rascunho; os rótulos antigos não ficaram como rótulo alternativo, porque diziam "site".
-4. **Consequências não pedidas da decisão E:** a cadeia de `has tag` passou pela especificação; `0009032` foi renomeada porque teria o mesmo rótulo da classe `0009001`; `identifies location` / `location identified by` mantêm "location" embora designem a especificação.
+4. **Consequências da decisão E:** `0009032` foi renomeada porque teria o mesmo rótulo da classe `0009001`. A cadeia de `has tag` e os rótulos com "location" foram resolvidos pelo autor em 2026-12-01 (seção 10). O inverso `0009025` foi renomeado por mim para "specification designated by", para acompanhar `0009024`: não estava no pedido.
 5. **`0009033` (expects item type)** continua com domínio no sítio; no modelo de três níveis talvez pertença à especificação.
 6. **"Próximo ID livre"**: segui as subfaixas do rascunho (classes 01–19, propriedades de objeto 20–39, de dados 40–49) e abri 0009050 para anotação. O lifecycle usa o mesmo bloco.
 7. **Datas do status**: `0009043`/`0009044` não foram reutilizadas (o domínio delas faria de um período de status um período de instalação); criei `0009045`/`0009046` no mesmo padrão.
-8. **Sítio e especificação**: corrigido em 2026-12-01 a pedido do autor. O sítio tem pelo menos uma especificação; "uma só em vigor de cada vez" é leitura do ciclo de vida, por consulta (teste 6). Consequência a conferir: `has tag` devolve, para um artefato instalado num sítio com duas especificações, a tag de cada uma; está dito na nota da propriedade.
+8. **Sítio e especificação**: corrigido em 2026-12-01 a pedido do autor. O sítio tem pelo menos uma especificação; "uma só em vigor de cada vez" é leitura do ciclo de vida, por consulta (teste 6).
 9. **Leituras das consultas** "vazia" (tem sítio e nenhum período de instalação aberto) e "descomissionada em definitivo" (período out of service aberto e posição substituída) são minhas.
 10. **Componente gerado** não importa o copi-core: `copi:copi-core` resolve, pelo catálogo, para o arquivo congelado. Ele só declara as classes de função. Cobertura: as 59 classes declaradas no core v2; funções de termo do vocab e do enriched ficam de fora.
 11. O lifecycle entrou só no catálogo, não em `copi-edit.owl`, `copi-odk.yaml` nem `OTHER_SRC`.
 12. `owl:versionIRI` do copi-floc ficou em 2026-09-10.
-13. **Autor dos commits**: resolvido, ver seção 9. O committer dos 19 commits reescritos continua "Nicolau Santos", porque a autorização foi só para o autor; nos commits do COPIeditor autor e committer são ambos n0santos.
+13. **Autor e committer dos commits**: resolvido, ver seção 9.
 
 ## 6. Conferências pedidas em 2026-12-01
 
@@ -107,25 +108,26 @@ Limite conhecido: o ROBOT materializa só os tipos diretos dos indivíduos. As c
 
 **b. `0009028` e `0009034` lado a lado.**
 
-| | COPI_0009028 specifies location | COPI_0009034 specified by |
+| | COPI_0009028 specifies site (era "specifies location") | COPI_0009034 specified by |
 |---|---|---|
 | Domínio | `0009009` especificação (nível 1) | `0009001` sítio (nível 2) |
 | Imagem | `0009001` sítio (nível 2) | `0009009` especificação (nível 1) |
-| Pai | `iof:isAbout` | `iof:prescribedBy` |
+| Pai | `iof:prescribes` (era `iof:isAbout` até 2026-12-01) | `iof:prescribedBy` |
 | Inversa | `0009034` | (declarada em `0009028`) |
 | Funcional | não | não |
 | Restrição de classe | nenhuma: uma especificação pode não ter sítio | `0009001 ⊑ 0009034 some 0009009` |
 
-Coerentes com os três níveis: a mesma ligação lida nos dois sentidos, sempre entre nível 1 e nível 2. Dois pontos para o autor: pela inversa, `0009028` passa a implicar `iof:prescribes` (que é subpropriedade de `isAbout`, então não há conflito com o pai asserido); e o rótulo "specifies location" usa "location" para o sítio, enquanto `0009024` "identifies location" usa a mesma palavra para a especificação.
+Coerentes com os três níveis: a mesma ligação lida nos dois sentidos, sempre entre nível 1 e nível 2. Os dois pontos que levantei aqui (pai asserido e "location" no rótulo) foram resolvidos na seção 10.
 
 **c. Teste de colisão de IDs gerados.** Não existia além de uma checagem do gerador contra as classes de função. Acrescentado (verificação 7).
 
-**d. AnnotationVocabulary no mirror.**
-- Está num commit só dele e da entrada do catálogo (a0c5a85), mas a mensagem desse commit não traz a URL nem o SHA-256. Como a autorização para reescrever cobria só o autor, não mexi na mensagem: a proveniência entrou num commit novo (5439dfe) e num comentário ao lado da entrada do catálogo.
+**d. AnnotationVocabulary.**
+- Entrou num commit só dele e da entrada do catálogo (hoje b4dfd7f), cuja mensagem não traz a URL nem o SHA-256; a proveniência está no commit a31baba, num comentário ao lado da entrada do catálogo e aqui. A mensagem de a31baba cita o hash antigo do primeiro (a0c5a85), que deixou de existir com a reescrita do committer: as mensagens não foram alteradas.
 - URL versionada: `https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/` (Accept: application/rdf+xml), baixado em 2026-12-01, 41274 bytes.
 - SHA-256: `26342082a23e629ea27777543b2e400fcd4feee8d6be22dedc72969917b01c00`.
-- **A adição some com o ODK.** `make clean` faz `rm -rf mirror/*` (Makefile, alvo `clean`, linhas 685–690), e `refresh-imports` chama `clean`. `bfo.owl` e `iof-core.owl` voltam pelos alvos `mirror-bfo` e `mirror-iof-core`, gerados dos produtos de `import_group` em `copi-odk.yaml`; o arquivo novo não é produto e não volta. `mirror/` também está no `.gitignore` (os três arquivos entraram com `git add -f`).
-- **O que mudaria na configuração** (não editei, e não testei no contêiner): acrescentar em `copi-odk.yaml`, em `import_group.products`, um produto com `mirror_from` na URL acima e regenerar com `sh run.sh make update_repo`. O ODK grava o mirror como `mirror/<id>.owl`, então a entrada do catálogo teria de apontar para esse nome. A conferir no ODK: um produto de import também gera um módulo `imports/<id>_import.owl` e um `Import` no `copi-edit.owl`, o que aqui não se quer; e se `update_repo` preserva o grupo `upstream-mirrors` do catálogo, que não é o grupo gerenciado. A alternativa sem tocar no ODK é uma regra em `copi.Makefile`, que é mantido à mão.
+- **Pastas apagadas pelo ODK.** `make clean` (Makefile, linhas 685–690) esvazia `mirror/`, `tmp/` e `target/` e remove os produtos de release; `refresh-imports` chama `clean`. `imports/` é reescrita arquivo a arquivo, não esvaziada.
+- **Solução adotada (2026-12-01, a pedido do autor):** o arquivo foi movido para `src/ontology/vendor/iof-annotation-vocabulary.rdf` (nome proposto por mim; a pasta não é citada no Makefile nem está no `.gitignore`) e o catálogo aponta para lá. O ODK não foi alterado.
+- **Conferido num clone do repositório:** depois de `make clean`, `mirror/` fica vazia e `vendor/iof-annotation-vocabulary.rdf` continua lá, com o mesmo SHA-256. Nesse estado a suíte não roda (33 FAIL), porque `mirror/bfo.owl` e `mirror/iof-core.owl` também foram apagados: esses dois são do ODK, que os regenera pelos alvos `mirror-bfo` e `mirror-iof-core`, com rede. Repostos os dois (no clone, por `git checkout -- mirror`), a suíte passa offline: 34 de 34. Ou seja, o arquivo que acrescentei não some mais; a suíte offline continua dependendo de os dois mirrors do ODK estarem presentes, como já dependia.
 
 ## 7. Faixas de ID e o alocador do editor
 
@@ -144,11 +146,27 @@ Leitura do `../COPIeditor` (nada alterado lá; branch `odr-024-026` em d3c97b9, 
 1. Incluir `copi-floc`, `copi-floc-lifecycle` e `copi-floc-functions` no deploy, sobre o `deploy.yml` da v2. Hoje só o `copi-floc` tem alvos de publicação em `copi.Makefile` (`MODULE_PRODUCTS`); o lifecycle e o componente gerado não têm, nem estão em `copi-edit.owl`, `copi-odk.yaml` ou `OTHER_SRC`.
 2. Escrever a seção do README para os três níveis.
 3. Fixar a fonte do `adaptedFrom` de `COPI_0009001` (TODO no arquivo: ISO 14224:2016, termo 3.91 e nota 3).
-4. Decorrentes desta rodada: gerar as 59 classes de `copi-floc-functions` (hoje 3); resolver o mirror do AnnotationVocabulary na configuração do ODK; regenerar `docs/copi-floc.html`; atualizar o `owl:versionIRI`; decidir se o alocador do editor passa a conhecer 9001–9099 e 10000–19999.
+4. Decorrentes das revisões: gerar as 59 classes de `copi-floc-functions` (hoje 3); regenerar `docs/copi-floc.html`; atualizar o `owl:versionIRI`; decidir se o alocador do editor passa a conhecer 9001–9099 e 10000–19999; decidir o rótulo de `COPI_0009023` (seção 10).
 
-## 9. Autor dos commits
+## 9. Autor e committer dos commits
 
-Com a autorização do autor, os 19 commits locais tiveram só o nome do autor reescrito de "Nicolau Santos" para "n0santos" (`git filter-branch --env-filter` sobre `copi-core-v2..feat/copi-floc-v1`), e o `user.name` deste repositório passou a `n0santos`. Conferido: árvore de cada commit, datas de autor e de committer e mensagens idênticas antes e depois; árvore final `d779011ca8a7428ae567cb0d75d25c68283999d1` nos dois casos; `git diff` entre a ponta antiga (1241b8d) e a nova (30e08f4) vazio. A ponta antiga continua em `refs/original/refs/heads/feat/copi-floc-v1`. Os hashes citados neste relatório antes desta seção são os novos.
+Com a autorização do autor, em duas passagens de `git filter-branch --env-filter` sobre `copi-core-v2..feat/copi-floc-v1`: primeiro só o nome do autor dos 19 commits iniciais, de "Nicolau Santos" para "n0santos"; depois o nome do committer nos mesmos 19, que ainda era "Nicolau Santos". O `user.name` deste repositório é `n0santos`. Em cada passagem conferi, commit a commit, árvore, datas de autor e de committer e mensagens: idênticas antes e depois. Árvore da ponta na segunda passagem: `80e60e8ad73aa98509b9a20a9732a858844479a2` antes e depois, `git diff` vazio entre 6d98467 (antiga) e 3d192f1 (nova). `refs/original/refs/heads/feat/copi-floc-v1` foi apagada. Todos os commits do branch têm hoje autor e committer n0santos.
+
+## 10. Segunda rodada de 2026-12-01
+
+**`has tag` (COPI_0009026): aposentado.** A cadeia de propriedades foi removida, como pedido. Entre manter a propriedade sem a cadeia e aposentar o ID, escolhi aposentar: sem a cadeia ela seria uma asserção artefato–tag sem tempo, com o mesmo defeito (o artefato que mudou de posição acumularia tags), e a sua definição em FOL era um "se e somente se" que deixaria de valer. O ID não é reutilizado; está na lista de aposentados do cabeçalho e do `ID-RANGES.md`, e no SSSOM `fl:hasTag` aponta para `sssom:NoTermFound` com o motivo. `COPI_0009025` (inversa de `0009024`) ficou, embora só fosse usada na cadeia.
+
+A consulta "tag de um artefato num instante" está em `src/ontology/test/floc/t7-tag-at-instant.rq` e é citada na usageNote de equipment tag: o período de instalação que contém o instante dá o sítio; das especificações do sítio, a que tem período em serviço contendo o instante; a tag que a designa. Os períodos são lidos como [início, fim). Precisa do copi-floc-lifecycle.
+
+**Rótulos, antes e depois.**
+
+| IRI | Antes | Depois | pt-br | Axioma |
+|---|---|---|---|---|
+| COPI_0009028 | specifies location | specifies site | especifica sítio | `subPropertyOf iof:prescribes` no lugar de `iof:isAbout`. Verificado: `prescribes` tem domínio `InformationContentEntity` e imagem `bfo:entity`, servem |
+| COPI_0009024 | identifies location | designates specification | designa especificação | sem mudança |
+| COPI_0009025 | location identified by | specification designated by | especificação designada por | sem mudança (inversa de `0009024`; renomeada por mim) |
+
+**`COPI_0009023` ("identifies"): à espera do autor.** Ficou desalinhada: código e tag designam a mesma especificação por duas subpropriedades de `iof:designates`, uma chamada "identifies" e a outra "designates specification", e o rótulo novo de `0009024` serviria igualmente para a `0009023`. Proposta: "identifies specification" / "identifica especificação" (mesma forma, verbo histórico do código preservado). Alternativa: "designates specification by code" / "designa especificação por código". Nada foi gravado.
 
 ## 10. Verificado × inferido
 
