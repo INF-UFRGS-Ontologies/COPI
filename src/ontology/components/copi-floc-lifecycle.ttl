@@ -24,13 +24,14 @@
 #==============================================================================
 
 copi:copi-floc-lifecycle a owl:Ontology ;
+    owl:versionIRI <https://www.inf.ufrgs.br/ontologies/copi/releases/2026-12-01/copi-floc-lifecycle> ;
     owl:imports <https://www.inf.ufrgs.br/ontologies/copi/copi-floc> ;
     owl:versionInfo "1.0.0-rc.1" ;
     dcterms:title "COPI Functional Location — position lifecycle"@en,
         "COPI Local de Instalação — ciclo de vida da posição"@pt-br ;
     dcterms:creator "Nicolau Oyhenard dos Santos" ;
     dcterms:created "2026-11-27"^^xsd:date ;
-    dcterms:modified "2026-11-27"^^xsd:date ;
+    dcterms:modified "2026-12-01"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
     rdfs:comment "Lifecycle module of copi-floc. It gives a position, taken as its functional location specification, a status that holds during a period (planned, in service, out of service) and a relation from a position to the one it supersedes. It imports copi-floc and, through it, BFO 2020 and IOF Core 202603 only."@en,

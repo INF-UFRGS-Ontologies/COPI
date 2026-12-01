@@ -86,7 +86,7 @@
 #==============================================================================
 
 copi:copi-floc a owl:Ontology ;
-    owl:versionIRI <https://www.inf.ufrgs.br/ontologies/copi/releases/2026-09-10/copi-floc> ;
+    owl:versionIRI <https://www.inf.ufrgs.br/ontologies/copi/releases/2026-12-01/copi-floc> ;
     owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo.owl>,
         <https://spec.industrialontologies.org/ontology/core/Core/> ;
     owl:versionInfo "1.0.0-rc.1" ;
