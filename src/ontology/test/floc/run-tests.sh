@@ -134,9 +134,11 @@ fi
 
 echo "== 5. Lifecycle"
 merge t5 $C/copi-floc.ttl $C/copi-floc-lifecycle.ttl $T/t5-lifecycle.ttl
-check_consistent t5 "three positions with status periods and a supersession"
-check_rows t5 $T/t5-empty.rq "empty positions"
-check_rows t5 $T/t5-decommissioned.rq "positions decommissioned for good"
+check_consistent t5 "four positions with status periods and a supersession"
+check_rows t5 $T/t5-unoccupied.rq "unoccupied positions (core query, no lifecycle)"
+check_rows t5 $T/t5-empty.rq "empty positions (in service, site with no open installation)"
+check_rows t5 $T/t5-out-of-service.rq "positions out of service today, with optional successor"
+check_rows t5 $T/t5-superseded.rq "superseded positions"
 check_rows t5 $T/t5-recommissioned.rq "recommissioned positions"
 
 echo "== 6. One site, two specifications over time"
@@ -159,6 +161,19 @@ if [ -f $FUNCTIONS ]; then
 else
     skip "copi-floc-functions has not been generated"
 fi
+# The generator on function classes outside copi-core v2: one of copi-vocab
+# (COPI_0000025) and one of copi-enriched (COPI_0000197), next to one of the core.
+if python3 ../../scripts/gen_floc_function_specs.py --id-offset 10000 \
+        --only COPI_0000025 COPI_0000197 COPI_0001033 --out "$OUT/functions-other-components.ttl" > "$OUT/generator.log" 2>&1 \
+    && python3 $T/check_generated_ids.py "$OUT/functions-other-components.ttl" >> "$OUT/generator.log" 2>&1
+then pass "generator on copi-vocab and copi-enriched functions: same ID rule, no collision"
+else ko "generator on copi-vocab and copi-enriched functions: see $OUT/generator.log"; fi
+merge gen-other $CORE $C/copi-enriched.owl $C/copi-floc.ttl "$OUT/functions-other-components.ttl"
+check_profile gen-other "specifications generated for copi-vocab and copi-enriched functions"
+check_consistent gen-other "specifications generated for copi-vocab and copi-enriched functions"
+if python3 ../../scripts/gen_floc_function_specs.py --id-offset 10000 --only COPI_0000016 --out "$OUT/not-a-function.ttl" > "$OUT/generator-neg.log" 2>&1
+then ko "generator accepted a class that is not a function (COPI_0000016)"
+else pass "generator refuses a class that is not a function"; fi
 
 if [ -f $FUNCTIONS ] && [ -f $T/cq/data.ttl ]; then
     echo "== 9. Competency queries"
