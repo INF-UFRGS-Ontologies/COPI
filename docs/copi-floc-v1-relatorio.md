@@ -36,9 +36,9 @@ Sobre os arquivos não trazidos, para quando a publicação for decidida: `index
 | 0009020 | has boundary determined by | igual | sem mudança |
 | 0009021 | part of system site | functional subdivision of | domínio e imagem `0009009`; removido `subPropertyOf BFO_0000176`; continua transitiva |
 | 0009022 | has system site part | has functional subdivision | inversa de `0009021`, sem mudança |
-| 0009023 | identifies | igual | imagem `0009009` |
-| 0009024 | identifies location | designates specification | imagem `0009009` |
-| 0009025 | location identified by | specification designated by | sem axioma próprio; pela inversa, parte da especificação |
+| 0009023 | identifies | designates specification by code | imagem `0009009` |
+| 0009024 | identifies location | designates specification by tag | imagem `0009009` |
+| 0009025 | location identified by | specification designated by tag | sem axioma próprio; pela inversa, parte da especificação |
 | 0009026 | has tag | — (aposentado em 2026-12-01) | termo removido; a cadeia de propriedades não tinha tempo; virou consulta |
 | 0009027 | installed at | igual | sem mudança |
 | 0009028 | specifies location | specifies site | `subPropertyOf iof:prescribes` (era `isAbout`); + `inverseOf 0009034` |
@@ -91,7 +91,7 @@ Limite conhecido: o ROBOT materializa só os tipos diretos dos indivíduos. As c
 1. **Parte removida.** `0009021` deixou de ser subpropriedade de `BFO_0000176`. A justificativa no explanatoryNote é redação minha.
 2. **`0009034` (specified by) e `iof:prescribedBy`.** Verificado no IOF Core 202603: domínio `bfo:entity`, imagem `InformationContentEntity`, inversa `prescribes ⊑ isAbout`: serve. A definição do IOF fala em a entidade de informação servir de "modelo" para um continuante, o que é discutível para um sítio. Declarei `0009034` inversa de `0009028`, que não estava no pedido.
 3. **Rótulos de nível e bloco de IDs**: decididos (seção 1). As definições novas das cinco classes são redação minha sobre as do rascunho; os rótulos antigos não ficaram como rótulo alternativo, porque diziam "site".
-4. **Consequências da decisão E:** `0009032` foi renomeada porque teria o mesmo rótulo da classe `0009001`. A cadeia de `has tag` e os rótulos com "location" foram resolvidos pelo autor em 2026-12-01 (seção 10). O inverso `0009025` foi renomeado por mim para "specification designated by", para acompanhar `0009024`: não estava no pedido.
+4. **Consequências da decisão E:** `0009032` foi renomeada porque teria o mesmo rótulo da classe `0009001`. A cadeia de `has tag` e os rótulos com "location" foram resolvidos pelo autor em 2026-12-01 (seção 10). O inverso `0009025` foi renomeado por mim para "specification designated by tag", para acompanhar `0009024`: não estava no pedido.
 5. **`0009033` (expects item type)** continua com domínio no sítio; no modelo de três níveis talvez pertença à especificação.
 6. **"Próximo ID livre"**: segui as subfaixas do rascunho (classes 01–19, propriedades de objeto 20–39, de dados 40–49) e abri 0009050 para anotação. O lifecycle usa o mesmo bloco.
 7. **Datas do status**: `0009043`/`0009044` não foram reutilizadas (o domínio delas faria de um período de status um período de instalação); criei `0009045`/`0009046` no mesmo padrão.
@@ -146,7 +146,7 @@ Leitura do `../COPIeditor` (nada alterado lá; branch `odr-024-026` em d3c97b9, 
 1. Incluir `copi-floc`, `copi-floc-lifecycle` e `copi-floc-functions` no deploy, sobre o `deploy.yml` da v2. Hoje só o `copi-floc` tem alvos de publicação em `copi.Makefile` (`MODULE_PRODUCTS`); o lifecycle e o componente gerado não têm, nem estão em `copi-edit.owl`, `copi-odk.yaml` ou `OTHER_SRC`.
 2. Escrever a seção do README para os três níveis.
 3. Fixar a fonte do `adaptedFrom` de `COPI_0009001` (TODO no arquivo: ISO 14224:2016, termo 3.91 e nota 3).
-4. Decorrentes das revisões: gerar as 59 classes de `copi-floc-functions` (hoje 3); regenerar `docs/copi-floc.html`; atualizar o `owl:versionIRI`; decidir se o alocador do editor passa a conhecer 9001–9099 e 10000–19999; decidir o rótulo de `COPI_0009023` (seção 10).
+4. Decorrentes das revisões: gerar as 59 classes de `copi-floc-functions` (hoje 3); regenerar `docs/copi-floc.html`; atualizar o `owl:versionIRI`; decidir se o alocador do editor passa a conhecer 9001–9099 e 10000–19999.
 
 ## 9. Autor e committer dos commits
 
@@ -163,10 +163,11 @@ A consulta "tag de um artefato num instante" está em `src/ontology/test/floc/t7
 | IRI | Antes | Depois | pt-br | Axioma |
 |---|---|---|---|---|
 | COPI_0009028 | specifies location | specifies site | especifica sítio | `subPropertyOf iof:prescribes` no lugar de `iof:isAbout`. Verificado: `prescribes` tem domínio `InformationContentEntity` e imagem `bfo:entity`, servem |
-| COPI_0009024 | identifies location | designates specification | designa especificação | sem mudança |
-| COPI_0009025 | location identified by | specification designated by | especificação designada por | sem mudança (inversa de `0009024`; renomeada por mim) |
+| COPI_0009023 | identifies | designates specification by code | designa especificação por código | sem mudança |
+| COPI_0009024 | identifies location | designates specification by tag | designa especificação por tag | sem mudança |
+| COPI_0009025 | location identified by | specification designated by tag | especificação designada por tag | sem mudança (inversa de `0009024`; renomeada por mim, não estava no pedido) |
 
-**`COPI_0009023` ("identifies"): à espera do autor.** Ficou desalinhada: código e tag designam a mesma especificação por duas subpropriedades de `iof:designates`, uma chamada "identifies" e a outra "designates specification", e o rótulo novo de `0009024` serviria igualmente para a `0009023`. Proposta: "identifies specification" / "identifica especificação" (mesma forma, verbo histórico do código preservado). Alternativa: "designates specification by code" / "designa especificação por código". Nada foi gravado.
+**`COPI_0009023` e `COPI_0009024`.** Levei ao autor que "identifies" ficara desalinhada de "designates specification". Decisão dele: mesmo verbo nas duas, com complemento simétrico ("by code", "by tag"), porque são a mesma relação sob `iof:designates` e só diferem no tipo de identificador do domínio. Gravado, com os axiomas semiformais e em FOL, as notas e o SSSOM; a suíte passou de novo (34 de 34, offline).
 
 ## 10. Verificado × inferido
 
