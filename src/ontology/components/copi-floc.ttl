@@ -334,9 +334,9 @@ copi:COPI_0009008 a owl:Class ;
         "Convenções de prefixo: XV = válvula de controle, PSV = válvula de segurança de pressão, PT = transmissor de pressão, FT = transmissor de vazão, LV = válvula de nível. O prefixo resume a classificação funcional da especificação; não a substitui. A tag designa a especificação do local de instalação, e não o sítio de instalação (superclasse iof:Identifier, e não iof:PhysicalLocationIdentifier): uma tag emitida num projeto depois cancelado não implica sítio algum."@pt-br ;
     iof-av:usageNote "When engineers say 'valve XV-23424' they mean 'the item currently installed at the position designated by XV-23424'. That shorthand is captured by the derived relation copi:hasTag, not by making the tag designate the equipment."@en,
         "Quando engenheiros dizem 'válvula XV-23424' querem dizer 'o item atualmente instalado na posição designada por XV-23424'. Essa abreviação é capturada pela relação derivada copi:hasTag, e não fazendo a tag designar o equipamento."@pt-br ;
-    iof-av:firstOrderLogicAxiom "EquipmentTag(x) → Identifier(x) ∧ ∃!y(FunctionalLocationSpecification(y) ∧ identifiesLocation(x,y))" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'equipment tag' then x is an 'identifier' that 'identifies location' exactly one 'functional location specification'"@en,
-        "se x é uma 'tag de equipamento' então x é um 'identificador' que 'identifica local' de exatamente uma 'especificação do local de instalação'"@pt-br ;
+    iof-av:firstOrderLogicAxiom "EquipmentTag(x) → Identifier(x) ∧ ∃!y(FunctionalLocationSpecification(y) ∧ designatesSpecification(x,y))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'equipment tag' then x is an 'identifier' that 'designates specification' exactly one 'functional location specification'"@en,
+        "se x é uma 'tag de equipamento' então x é um 'identificador' que 'designa especificação' de exatamente uma 'especificação do local de instalação'"@pt-br ;
     iof-av:isPrimitive true ;
     iof-av:naturalLanguageDefinition "An identifier that designates exactly one functional location specification through an industrial naming convention whose prefix encodes the kind of item expected at the position. The tag designates the position as registered, not the equipment installed there."@en,
         "Um identificador que designa exatamente uma especificação do local de instalação por meio de uma convenção industrial de nomenclatura cujo prefixo codifica o tipo de item esperado na posição. A tag designa a posição como registrada, não o equipamento ali instalado."@pt-br .
@@ -486,10 +486,10 @@ copi:COPI_0009023 a owl:ObjectProperty, owl:FunctionalProperty ;
     iof-av:naturalLanguageDefinition "Relation from a functional location code to the single functional location specification it designates within the facility's hierarchy."@en,
         "Relação de um código do local de instalação para a única especificação do local de instalação que ele designa dentro da hierarquia da instalação."@pt-br .
 
-# identifies location
+# designates specification
 copi:COPI_0009024 a owl:ObjectProperty, owl:FunctionalProperty ;
-    rdfs:label "identifies location"@en,
-        "identifica local"@pt-br ;
+    rdfs:label "designates specification"@en,
+        "designa especificação"@pt-br ;
     rdfs:subPropertyOf iof-constr:designates ;
     owl:inverseOf copi:COPI_0009025 ;
     rdfs:domain copi:COPI_0009008 ;
@@ -498,26 +498,26 @@ copi:COPI_0009024 a owl:ObjectProperty, owl:FunctionalProperty ;
     dcterms:source "ODP-FL v0.8: fl:identifiesLocation" ;
     rdfs:comment "Relation from an equipment tag to the single functional location specification it designates, that of the position where an item of the kind encoded by the tag prefix is or can be installed."@en,
         "Relação de uma tag de equipamento para a única especificação do local de instalação que ela designa, a da posição onde um item do tipo codificado pelo prefixo da tag está ou pode ser instalado."@pt-br ;
-    iof-av:explanatoryNote "Key design decision: the tag designates the functional location specification (the position as registered), NOT the physical equipment and NOT the installation site. Tag and equipment are related only through the installation site and its specification, via the copi:hasTag chain. The label keeps 'location' in the register sense of 'functional location'."@en,
-        "Decisão de projeto central: a tag designa a especificação do local de instalação (a posição como registrada), NÃO o equipamento físico e NÃO o sítio de instalação. Tag e equipamento se relacionam apenas através do sítio de instalação e da sua especificação, pela cadeia copi:hasTag. O rótulo mantém 'local' no sentido cadastral de 'local de instalação'."@pt-br ;
-    iof-av:firstOrderLogicAxiom "identifiesLocation(x,y) → EquipmentTag(x) ∧ FunctionalLocationSpecification(y) ∧ designates(x,y) ∧ ∀z(identifiesLocation(x,z) → z = y)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x 'identifies location' y then x is an 'equipment tag', y is a 'functional location specification', x 'designates' y, and x identifies no location other than y"@en,
-        "se x 'identifica local' y então x é uma 'tag de equipamento', y é uma 'especificação do local de instalação', x 'designa' y, e x não identifica nenhum local além de y"@pt-br ;
+    iof-av:explanatoryNote "Key design decision: the tag designates the functional location specification (the position as registered), NOT the physical equipment and NOT the installation site. Tag and equipment are related only through the installation site and its specification, via the copi:hasTag chain."@en,
+        "Decisão de projeto central: a tag designa a especificação do local de instalação (a posição como registrada), NÃO o equipamento físico e NÃO o sítio de instalação. Tag e equipamento se relacionam apenas através do sítio de instalação e da sua especificação, pela cadeia copi:hasTag."@pt-br ;
+    iof-av:firstOrderLogicAxiom "designatesSpecification(x,y) → EquipmentTag(x) ∧ FunctionalLocationSpecification(y) ∧ designates(x,y) ∧ ∀z(designatesSpecification(x,z) → z = y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'designates specification' y then x is an 'equipment tag', y is a 'functional location specification', x 'designates' y, and x designates no specification other than y"@en,
+        "se x 'designa especificação' y então x é uma 'tag de equipamento', y é uma 'especificação do local de instalação', x 'designa' y, e x não designa nenhuma especificação além de y"@pt-br ;
     iof-av:isPrimitive true ;
     iof-av:naturalLanguageDefinition "Relation from an equipment tag to the single functional location specification it designates, that of the position where an item of the kind encoded by the tag prefix is or can be installed."@en,
         "Relação de uma tag de equipamento para a única especificação do local de instalação que ela designa, a da posição onde um item do tipo codificado pelo prefixo da tag está ou pode ser instalado."@pt-br .
 
-# location identified by
+# specification designated by
 copi:COPI_0009025 a owl:ObjectProperty ;
-    rdfs:label "location identified by"@en,
-        "local identificado por"@pt-br ;
+    rdfs:label "specification designated by"@en,
+        "especificação designada por"@pt-br ;
     rdfs:isDefinedBy copi:copi-floc ;
     dcterms:source "ODP-FL v0.8: fl:locationIdentifiedBy" ;
-    rdfs:comment "Inverse of 'identifies location': relation from a functional location specification to the equipment tag that designates it."@en,
-        "Inversa de 'identifica local': relação de uma especificação do local de instalação para a tag de equipamento que a designa."@pt-br ;
+    rdfs:comment "Inverse of 'designates specification': relation from a functional location specification to the equipment tag that designates it."@en,
+        "Inversa de 'designa especificação': relação de uma especificação do local de instalação para a tag de equipamento que a designa."@pt-br ;
     iof-av:isPrimitive false ;
-    iof-av:naturalLanguageDefinition "Inverse of 'identifies location': relation from a functional location specification to the equipment tag that designates it."@en,
-        "Inversa de 'identifica local': relação de uma especificação do local de instalação para a tag de equipamento que a designa."@pt-br .
+    iof-av:naturalLanguageDefinition "Inverse of 'designates specification': relation from a functional location specification to the equipment tag that designates it."@en,
+        "Inversa de 'designa especificação': relação de uma especificação do local de instalação para a tag de equipamento que a designa."@pt-br .
 
 # has tag
 copi:COPI_0009026 a owl:ObjectProperty ;
@@ -563,11 +563,11 @@ copi:COPI_0009027 a owl:ObjectProperty ;
     iof-av:naturalLanguageDefinition "Relation from a material artifact to an installation site at which it is installed at some time."@en,
         "Relação de um artefato material para um sítio de instalação no qual ele está instalado em algum tempo."@pt-br .
 
-# specifies location
+# specifies site
 copi:COPI_0009028 a owl:ObjectProperty ;
-    rdfs:label "specifies location"@en,
-        "especifica local"@pt-br ;
-    rdfs:subPropertyOf iof-constr:isAbout ;
+    rdfs:label "specifies site"@en,
+        "especifica sítio"@pt-br ;
+    rdfs:subPropertyOf iof-constr:prescribes ;
     owl:inverseOf copi:COPI_0009034 ;
     rdfs:domain copi:COPI_0009009 ;
     rdfs:range copi:COPI_0009001 ;
@@ -575,11 +575,11 @@ copi:COPI_0009028 a owl:ObjectProperty ;
     dcterms:source "ODP-FL v0.8: fl:specifiesLocation" ;
     rdfs:comment "Relation from a functional location specification to an installation site built for the position it specifies."@en,
         "Relação de uma especificação do local de instalação para um sítio de instalação construído para a posição que ela especifica."@pt-br ;
-    iof-av:firstOrderLogicAxiom "specifiesLocation(x,y) → FunctionalLocationSpecification(x) ∧ InstallationSite(y) ∧ isAbout(x,y) ∧ specifiedBy(y,x)" ;
-    iof-av:semiFormalNaturalLanguageAxiom "if x 'specifies location' y then x is a 'functional location specification', y is an 'installation site', x 'is about' y, and y is 'specified by' x"@en,
-        "se x 'especifica local' y então x é uma 'especificação do local de instalação', y é um 'sítio de instalação', x 'é sobre' y, e y é 'especificado por' x"@pt-br ;
-    iof-av:explanatoryNote "Inverse of copi:COPI_0009034 (specified by). Not functional: a specification may have no site (a position that exists only in design) or more than one over time (a position rebuilt elsewhere)."@en,
-        "Inversa de copi:COPI_0009034 (especificado por). Não é funcional: uma especificação pode não ter sítio (posição que só existe no projeto) ou ter mais de um ao longo do tempo (posição reconstruída em outro lugar)."@pt-br ;
+    iof-av:firstOrderLogicAxiom "specifiesSite(x,y) → FunctionalLocationSpecification(x) ∧ InstallationSite(y) ∧ prescribes(x,y) ∧ specifiedBy(y,x)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'specifies site' y then x is a 'functional location specification', y is an 'installation site', x 'prescribes' y, and y is 'specified by' x"@en,
+        "se x 'especifica sítio' y então x é uma 'especificação do local de instalação', y é um 'sítio de instalação', x 'prescreve' y, e y é 'especificado por' x"@pt-br ;
+    iof-av:explanatoryNote "Inverse of copi:COPI_0009034 (specified by), and a direct sub-property of iof:prescribes (IOF Core 202603: domain iof:InformationContentEntity, range bfo:entity), the inverse of the iof:prescribedBy that COPI_0009034 specialises; iof:prescribes is itself a sub-property of iof:isAbout. Not functional: a specification may have no site (a position that exists only in design) or more than one over time (a position rebuilt elsewhere)."@en,
+        "Inversa de copi:COPI_0009034 (especificado por), e subpropriedade direta de iof:prescribes (IOF Core 202603: domínio iof:InformationContentEntity, imagem bfo:entity), a inversa do iof:prescribedBy que a COPI_0009034 especializa; iof:prescribes é por sua vez subpropriedade de iof:isAbout. Não é funcional: uma especificação pode não ter sítio (posição que só existe no projeto) ou ter mais de um ao longo do tempo (posição reconstruída em outro lugar)."@pt-br ;
     iof-av:isPrimitive true ;
     iof-av:naturalLanguageDefinition "Relation from a functional location specification to an installation site built for the position it specifies."@en,
         "Relação de uma especificação do local de instalação para um sítio de instalação construído para a posição que ela especifica."@pt-br .
@@ -654,8 +654,8 @@ copi:COPI_0009034 a owl:ObjectProperty ;
         "Relação de um sítio de instalação para uma especificação do local de instalação de uma posição da qual o sítio é, ou foi, o lugar."@pt-br ;
     skos:example "the site of PT-23424 on Deck C is specified by the functional location specification that the tag PT-23424 designates"@en,
         "o sítio do PT-23424 no Convés C é especificado pela especificação do local de instalação que a tag PT-23424 designa"@pt-br ;
-    iof-av:explanatoryNote "The site is NOT linked to its specification by iof:satisfiesRequirement. What satisfies the specification is the installed item, never the site: a typed specification says that everything that satisfies it bears a function of the required kind, so a site that satisfied it would be inferred to bear a function. Specialises iof:prescribedBy (IOF Core 202603: domain bfo:entity, range iof:InformationContentEntity), whose inverse iof:prescribes is a sub-property of iof:isAbout; the inverse of this property is copi:COPI_0009028 (specifies location). The restriction on the site is 'at least one', not 'exactly one': OWL cardinality has no time, and a site whose specification is superseded by another has two over its life. 'Only one in force at a time' is a reading of the lifecycle module (copi-floc-lifecycle: status periods and supersedes), obtained by query, not an axiom of this module."@en,
-        "O sítio NÃO é ligado à sua especificação por iof:satisfiesRequirement. Quem satisfaz a especificação é o item instalado, nunca o sítio: uma especificação tipada diz que tudo o que a satisfaz porta uma função do tipo exigido, de modo que um sítio que a satisfizesse seria inferido portador de uma função. Especializa iof:prescribedBy (IOF Core 202603: domínio bfo:entity, imagem iof:InformationContentEntity), cuja inversa iof:prescribes é subpropriedade de iof:isAbout; a inversa desta propriedade é copi:COPI_0009028 (especifica local). A restrição no sítio é 'pelo menos uma', e não 'exatamente uma': a cardinalidade em OWL não tem tempo, e um sítio cuja especificação é substituída por outra tem duas ao longo da vida. 'Uma só em vigor de cada vez' é leitura do módulo de ciclo de vida (copi-floc-lifecycle: períodos de status e supersedes), obtida por consulta, e não um axioma deste módulo."@pt-br ;
+    iof-av:explanatoryNote "The site is NOT linked to its specification by iof:satisfiesRequirement. What satisfies the specification is the installed item, never the site: a typed specification says that everything that satisfies it bears a function of the required kind, so a site that satisfied it would be inferred to bear a function. Specialises iof:prescribedBy (IOF Core 202603: domain bfo:entity, range iof:InformationContentEntity), whose inverse iof:prescribes is a sub-property of iof:isAbout; the inverse of this property is copi:COPI_0009028 (specifies site). The restriction on the site is 'at least one', not 'exactly one': OWL cardinality has no time, and a site whose specification is superseded by another has two over its life. 'Only one in force at a time' is a reading of the lifecycle module (copi-floc-lifecycle: status periods and supersedes), obtained by query, not an axiom of this module."@en,
+        "O sítio NÃO é ligado à sua especificação por iof:satisfiesRequirement. Quem satisfaz a especificação é o item instalado, nunca o sítio: uma especificação tipada diz que tudo o que a satisfaz porta uma função do tipo exigido, de modo que um sítio que a satisfizesse seria inferido portador de uma função. Especializa iof:prescribedBy (IOF Core 202603: domínio bfo:entity, imagem iof:InformationContentEntity), cuja inversa iof:prescribes é subpropriedade de iof:isAbout; a inversa desta propriedade é copi:COPI_0009028 (especifica sítio). A restrição no sítio é 'pelo menos uma', e não 'exatamente uma': a cardinalidade em OWL não tem tempo, e um sítio cuja especificação é substituída por outra tem duas ao longo da vida. 'Uma só em vigor de cada vez' é leitura do módulo de ciclo de vida (copi-floc-lifecycle: períodos de status e supersedes), obtida por consulta, e não um axioma deste módulo."@pt-br ;
     iof-av:usageNote "Every installation site has at least one specification (existential restriction on copi:COPI_0009001). The converse is not required: see copi:COPI_0009028."@en,
         "Todo sítio de instalação tem pelo menos uma especificação (restrição existencial em copi:COPI_0009001). A recíproca não é exigida: ver copi:COPI_0009028."@pt-br ;
     iof-av:firstOrderLogicAxiom "specifiedBy(x,y) → InstallationSite(x) ∧ FunctionalLocationSpecification(y) ∧ prescribedBy(x,y)" ;
