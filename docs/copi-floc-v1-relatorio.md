@@ -169,7 +169,7 @@ A consulta "tag de um artefato num instante" está em `src/ontology/test/floc/t7
 
 **`COPI_0009023` e `COPI_0009024`.** Levei ao autor que "identifies" ficara desalinhada de "designates specification". Decisão dele: mesmo verbo nas duas, com complemento simétrico ("by code", "by tag"), porque são a mesma relação sob `iof:designates` e só diferem no tipo de identificador do domínio. Gravado, com os axiomas semiformais e em FOL, as notas e o SSSOM; a suíte passou de novo (34 de 34, offline).
 
-## 10. Verificado × inferido
+## 11. Verificado × inferido
 
 **Verificado** (rodado ou lido): os resultados da seção 4; domínios e imagens de `prescribedBy`, `designates` (funcional), `requirementSatisfiedBy`, `has participant`; `iof:MaterialState ⊑ bfo:process`; `PhysicalLocationIdentifier ≡ Identifier ⊓ designates some Site`; a frase atribuída à ISO 14224 aparece neste repositório só em `feat/copi-floc-module` (`copi-floc.ttl`, `docs/copi-floc.html`) e em `src/ontology/tmp/reasoned-copi.owl`, e no repositório vizinho em `ODP-FunctionalLocations/functional-location.ttl:516`, `odp-fl-public-v0.7.ttl:537`, `docs/ontology.ttl` e `docs/ontology.owl`.
 
