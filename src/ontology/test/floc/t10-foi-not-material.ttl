@@ -1,0 +1,14 @@
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+# Test 10, control of the check that every feature of interest is material,
+# over the alignment with SOSA: an observation is given the flow process as its
+# feature of interest. The alignment does not forbid it, so the ontology stays
+# consistent, and t10-foi-material.rq must name the process.
+# Loaded with t10-observation.ttl. Test-only ABox.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t10-foi-not-material> a owl:Ontology .
+
+ex:observation-2 a owl:NamedIndividual, sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:flow-1 .

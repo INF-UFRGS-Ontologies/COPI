@@ -1,0 +1,24 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+# Violation query (must return no row), closed world: every flow process whose
+# flow rate characteristic some series is about has, in the data, a fluid body
+# as participant. Axiom B6 of the bridge states it, but under the open world it
+# is satisfied by a fluid body nobody stated; this query catches the flow that
+# was left without one. (A flow rate with no process at all is caught by
+# t10-no-bearer.rq.)
+SELECT DISTINCT ?series ?characteristic ?process ?problem WHERE {
+  ?s copi:COPI_0009121 ?c .
+  ?c rdf:type/rdfs:subClassOf* copi:COPI_0009104 ; iof-constr:processCharacteristicOf ?p .
+  FILTER NOT EXISTS { ?p obo:BFO_0000057 ?body . ?body rdf:type copi:COPI_0009101 }
+  BIND ("observed flow rate of a process with no fluid body as participant" AS ?problem)
+  BIND (STRAFTER(STR(?s), "floc/") AS ?series)
+  BIND (STRAFTER(STR(?c), "floc/") AS ?characteristic)
+  BIND (STRAFTER(STR(?p), "floc/") AS ?process)
+}
+ORDER BY ?series ?characteristic ?process

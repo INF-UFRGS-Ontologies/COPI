@@ -10,7 +10,7 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 # Violation query (must return no row), over the alignment with SOSA. A row is
 # returned when
 #   - an installation site is classified as a sosa:FeatureOfInterest, or
-#   - the flow process is classified as a sosa:FeatureOfInterest, or
+#   - a process is classified as a sosa:FeatureOfInterest, or
 #   - the control fails: a bearer of an observed quality (the fluid body, the
 #     sampled portion, the vessel) or the fluid body that participates in the
 #     observed flow is NOT classified as a feature of interest,

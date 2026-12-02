@@ -1,0 +1,18 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Test 10, control of the check on the participant of the flow: a second flow
+# process in line L-104 whose flow rate is observed, with no fluid body stated
+# as participant. The ontology stays consistent (open world: axiom B6 is
+# satisfied by a fluid body nobody stated), and t10-flow-no-body.rq must name it.
+# Loaded with t10-observation.ttl. Test-only ABox.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t10-flow-no-body> a owl:Ontology .
+
+ex:flow-2 a owl:NamedIndividual, obo:BFO_0000015 ; obo:BFO_0000066 ex:site-L-104 .
+ex:flow-rate-2 a owl:NamedIndividual, copi:COPI_0009104 ;
+    iof-constr:processCharacteristicOf ex:flow-2 .
+ex:series-F copi:COPI_0009121 ex:flow-rate-2 .

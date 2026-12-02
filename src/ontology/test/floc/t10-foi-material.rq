@@ -9,9 +9,8 @@ PREFIX sosa: <http://www.w3.org/ns/sosa/>
 # Violation query (must return no row), over the alignment with SOSA: every
 # feature of interest is a material entity. A row is returned when
 #   - something classified as a sosa:FeatureOfInterest has no type that is
-#     bfo:material entity (BFO_0000040) or a subclass of it other than
-#     sosa:FeatureOfInterest itself (which axiom A7 puts under material
-#     entity: the feature must be material by what it is, not by A7), or
+#     bfo:material entity (BFO_0000040) or a subclass of it (the alignment
+#     states no such axiom: this query is the check), or
 #   - the control fails: nothing at all is classified as a feature of interest
 #     (the first branch would then prove nothing).
 SELECT ?x ?problem WHERE {
@@ -19,7 +18,6 @@ SELECT ?x ?problem WHERE {
     ?x rdf:type sosa:FeatureOfInterest .
     FILTER NOT EXISTS {
       ?x rdf:type ?t .
-      FILTER (?t != sosa:FeatureOfInterest)
       ?t rdfs:subClassOf* obo:BFO_0000040 .
     }
     BIND ("feature of interest that is not a material entity" AS ?problem)

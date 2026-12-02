@@ -216,7 +216,12 @@ check_rows t10 $T/t10-instrument-at-instant.rq "the instrument that measured com
 check_rows t10 $T/t10-one-series-across-swap.rq "instrument replaced, one series only"
 check_rows t10 $T/t10-body-at-instant.rq "site drained and filled again: two fluid bodies, the same series"
 check_rows t10 $T/t10-design-phase.rq "a series and its label exist for a position with no site"
-merge t10-orphan $OBS $T/t10-observation.ttl $T/t10-bearerless.ttl
+check_no_rows t10 $T/t10-flow-no-body.rq "no observed flow rate of a process without a fluid body as participant"
+merge t10-flow-control $OBS $T/t10-observation.ttl $T/t10-flow-no-body.ttl
+check_consistent t10-flow-control "control: observed flow with no fluid body stated as participant (open world)"
+cp $T/t10-flow-no-body.rq "$OUT/t10-flow-no-body-control.rq"
+cp $T/t10-flow-no-body.expected.csv "$OUT/t10-flow-no-body-control.expected.csv"
+check_rows t10-flow-control "$OUT/t10-flow-no-body-control.rq" "control: the participant check names the flow left without a fluid body"
 check_consistent t10-orphan "control: characteristics left without a bearer (open world)"
 cp $T/t10-no-bearer.rq "$OUT/t10-bearerless.rq"
 cp $T/t10-bearerless.expected.csv "$OUT/t10-bearerless.expected.csv"
@@ -231,8 +236,12 @@ check_rows t10-sosa $T/t10-sosa-view.rq "SOSA reading at an instant: observed pr
 check_no_rows t10-sosa $T/t10-sosa-site-not-feature.rq "no installation site is a feature of interest; the bearers are"
 merge t10-neg-foi $ALIGN $T/t10-observation.ttl $T/t10-neg-site-feature.ttl
 check_inconsistent t10-neg-foi "observation with the installation site as feature of interest"
-merge t10-neg-foi-process $ALIGN $T/t10-observation.ttl $T/t10-neg-process-feature.ttl
-check_inconsistent t10-neg-foi-process "observation with the flow process as feature of interest"
+check_no_rows t10-sosa $T/t10-foi-material.rq "every feature of interest is a material entity"
+merge t10-foi-control $ALIGN $T/t10-observation.ttl $T/t10-foi-not-material.ttl
+check_consistent t10-foi-control "control: observation with the flow process as feature of interest (not forbidden)"
+cp $T/t10-foi-material.rq "$OUT/t10-foi-not-material.rq"
+cp $T/t10-foi-not-material.expected.csv "$OUT/t10-foi-not-material.expected.csv"
+check_rows t10-foi-control "$OUT/t10-foi-not-material.rq" "control: the material check names the process given as feature of interest"
 
 echo "== 11. Maintenance bridge"
 merge maint $MAINT
@@ -254,9 +263,6 @@ else
 fi
 check_profile bridges-all "all modules, both bridges, the alignment, copi-core v2 and copi-vocab, with the examples"
 check_consistent bridges-all "all modules, both bridges, the alignment, copi-core v2 and copi-vocab, with the examples"
-# Run here and not in section 10: that a portion of fluid is a material entity
-# is stated by copi-vocab, which the bridge declares but does not import.
-check_no_rows bridges-all $T/t10-foi-material.rq "every feature of interest is a material entity (with copi-vocab)"
 if python3 $T/check_bridge_ids.py > "$OUT/bridge-ids.log" 2>&1
 then pass "bridge IDs (COPI_0009101–COPI_0009199) are in the sub-range of their kind and used nowhere else"
 else ko "bridge IDs: see $OUT/bridge-ids.log"; fi
