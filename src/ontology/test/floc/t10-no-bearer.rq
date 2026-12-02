@@ -1,0 +1,67 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# No characteristic without a bearer. Violation query (must return no row):
+# every characteristic some series is about must have, in the data, a bearer of
+# the kind its magnitude calls for. Closed-world reading: the axioms of the
+# bridge make a bearer of the wrong kind inconsistent, but under the open world
+# they are satisfied by a bearer nobody stated; this query is what catches the
+# characteristic that was left without one.
+#   level                      fluid body contained in an installation site
+#   pressure, temperature      fluid body contained in a site, or material artifact
+#   composition                portion of fluid that is part of such a fluid body
+#   flow rate characteristic   process that occurs in an installation site
+#   any other quality          fluid body, portion of fluid or material artifact
+# and no bearer is an installation site.
+SELECT DISTINCT ?series ?characteristic ?problem WHERE {
+  ?s copi:COPI_0009121 ?c .
+  {
+    ?s copi:COPI_0009121 ?c .   # repeated here: a FILTER sees only the variables bound in its own group
+    FILTER NOT EXISTS { ?c rdf:type/rdfs:subClassOf* iof-constr:ProcessCharacteristic }
+    FILTER NOT EXISTS { ?c obo:BFO_0000197 ?anyBearer }
+    BIND ("quality with no bearer" AS ?problem)
+  } UNION {
+    ?c rdf:type/rdfs:subClassOf* copi:COPI_0009104 .
+    FILTER NOT EXISTS {
+      ?c iof-constr:processCharacteristicOf ?process .
+      ?process obo:BFO_0000066 ?site . ?site rdf:type copi:COPI_0009001 .
+    }
+    BIND ("flow rate with no flow process that occurs in an installation site" AS ?problem)
+  } UNION {
+    ?c rdf:type/rdfs:subClassOf* copi:COPI_0000055 ; obo:BFO_0000197 ?b .
+    FILTER NOT EXISTS { ?b rdf:type copi:COPI_0009101 ; copi:COPI_0009120 ?site }
+    BIND ("level whose bearer is not a fluid body contained in a site" AS ?problem)
+  } UNION {
+    VALUES ?magnitude { copi:COPI_0000053 copi:COPI_0000052 }
+    ?c rdf:type/rdfs:subClassOf* ?magnitude ; obo:BFO_0000197 ?b .
+    FILTER NOT EXISTS { ?b rdf:type copi:COPI_0009101 ; copi:COPI_0009120 ?site }
+    FILTER NOT EXISTS { ?b rdf:type/rdfs:subClassOf* iof-constr:MaterialArtifact }
+    BIND ("pressure or temperature whose bearer is neither a fluid body contained in a site nor a material artifact" AS ?problem)
+  } UNION {
+    ?c rdf:type/rdfs:subClassOf* copi:COPI_0000056 ; obo:BFO_0000197 ?b .
+    FILTER NOT EXISTS {
+      ?b rdf:type/rdfs:subClassOf* copi:COPI_0000037 ; obo:BFO_0000176 ?body .
+      ?body rdf:type copi:COPI_0009101 ; copi:COPI_0009120 ?site .
+    }
+    BIND ("composition whose bearer is not a portion of fluid that is part of a fluid body" AS ?problem)
+  } UNION {
+    ?c obo:BFO_0000197 ?b .
+    FILTER NOT EXISTS { ?b rdf:type copi:COPI_0009101 }
+    FILTER NOT EXISTS { ?b rdf:type/rdfs:subClassOf* copi:COPI_0000037 }
+    FILTER NOT EXISTS { ?b rdf:type/rdfs:subClassOf* iof-constr:MaterialArtifact }
+    BIND ("quality whose bearer is not a fluid body, a portion of fluid or a material artifact" AS ?problem)
+  } UNION {
+    { ?c obo:BFO_0000197 ?b } UNION { ?c iof-constr:processCharacteristicOf ?b }
+    ?b rdf:type copi:COPI_0009001 .
+    BIND ("the bearer is an installation site" AS ?problem)
+  }
+  BIND (STRAFTER(STR(?s), "floc/") AS ?series)
+  BIND (STRAFTER(STR(?c), "floc/") AS ?characteristic)
+}
+ORDER BY ?series ?characteristic ?problem

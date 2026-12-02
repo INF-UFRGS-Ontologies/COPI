@@ -1,0 +1,7 @@
+label,instant,instrument
+TEP3.V101.LT101.PV,2026-02-01T00:00:00,level-transmitter
+TEP3.V101.LT101.PV,2026-05-01T00:00:00,level-transmitter
+TEP3.V101.LT101.PV,2026-07-01T00:00:00,level-transmitter
+TEP3.V101.PT101.PV,2026-02-01T00:00:00,transmitter-A
+TEP3.V101.PT101.PV,2026-05-01T00:00:00,transmitter-B
+TEP3.V101.PT101.PV,2026-07-01T00:00:00,transmitter-B

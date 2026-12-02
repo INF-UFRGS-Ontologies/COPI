@@ -1,0 +1,41 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# The observation bridge read in SOSA, for a series at an instant: observed
+# property (the characteristic), feature of interest (the bearer of the
+# characteristic that existed at the instant) and sensor (the artifact
+# installed, at the instant, at the site of the measuring position). None of
+# the three is asserted with a SOSA property; the feature of interest is never
+# an installation site.
+# A bearer with no dates (a portion of fluid, an artifact, a process) is taken
+# to exist at the instant; a fluid body is filtered by its start and end dates.
+SELECT ?instant ?label ?observedProperty ?featureOfInterest ?sensor WHERE {
+  VALUES ?instant { "2026-02-01T00:00:00"^^xsd:dateTime "2026-07-01T00:00:00"^^xsd:dateTime }
+  ?tagLabel rdf:type copi:COPI_0009103 ; rdfs:label ?label ; iof-constr:designates ?series .
+  ?series copi:COPI_0009122 ?specification ; copi:COPI_0009121 ?c .
+  { ?c obo:BFO_0000197 ?b } UNION { ?c iof-constr:processCharacteristicOf ?b }
+  # the fluid body that dates the bearer: the bearer itself, or the body a portion is part of
+  OPTIONAL {
+    { ?b rdf:type copi:COPI_0009101 . BIND (?b AS ?body) }
+    UNION { ?b obo:BFO_0000176 ?body . ?body rdf:type copi:COPI_0009101 }
+    ?body copi:COPI_0009140 ?start .
+    OPTIONAL { ?body copi:COPI_0009141 ?end }
+  }
+  FILTER (!BOUND(?start) || ?start <= ?instant)
+  FILTER (!BOUND(?end) || ?instant < ?end)
+  ?site copi:COPI_0009034 ?specification .
+  ?installation copi:COPI_0009032 ?site ; copi:COPI_0009031 ?artifact ; copi:COPI_0009043 ?installed .
+  FILTER (?installed <= ?instant)
+  OPTIONAL { ?installation copi:COPI_0009044 ?removed }
+  FILTER (!BOUND(?removed) || ?instant < ?removed)
+  BIND (STRAFTER(STR(?c), "floc/") AS ?observedProperty)
+  BIND (STRAFTER(STR(?b), "floc/") AS ?featureOfInterest)
+  BIND (STRAFTER(STR(?artifact), "floc/") AS ?sensor)
+}
+ORDER BY ?instant ?label

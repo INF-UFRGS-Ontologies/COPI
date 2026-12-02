@@ -1,0 +1,15 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Test 10, control of the bearer check: two characteristics left without a
+# bearer. The ontology stays consistent (open world: the axioms of the bridge
+# are satisfied by a bearer nobody stated), and t10-no-bearer.rq must name both.
+# Loaded with t10-observation.ttl. Test-only ABox.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t10-bearerless> a owl:Ontology .
+
+ex:pressure-orphan a owl:NamedIndividual, copi:COPI_0000053 .
+ex:flow-rate-orphan a owl:NamedIndividual, copi:COPI_0009104 .
+ex:series-P copi:COPI_0009121 ex:pressure-orphan .
+ex:series-F copi:COPI_0009121 ex:flow-rate-orphan .

@@ -1,0 +1,9 @@
+label,position,characteristic,bearer,kind,site
+TEP3.L104.FT104.PV,FT-104,flow-rate-1,flow-1,flow process,site-L-104
+TEP3.V101.AT101.PV,AT-101,composition-1,portion-1,portion of fluid,site-V-101
+TEP3.V101.AT101.PV,AT-101,composition-2,portion-2,portion of fluid,site-V-101
+TEP3.V101.LT101.PV,LT-101,level-1,body-1,fluid body,site-V-101
+TEP3.V101.LT101.PV,LT-101,level-2,body-2,fluid body,site-V-101
+TEP3.V101.PT101.PV,PT-101,pressure-1,body-1,fluid body,site-V-101
+TEP3.V101.PT101.PV,PT-101,pressure-2,body-2,fluid body,site-V-101
+TEP3.V101.TT101.PV,TT-101,skin-temperature,vessel-1,installed artifact,site-V-101

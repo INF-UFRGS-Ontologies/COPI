@@ -1,0 +1,39 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# The chain of the observation bridge, end to end: historian tag label, series,
+# measuring position, characteristic, bearer of the characteristic, kind of the
+# bearer, and the installation site the bearer is in. The site is reached
+# through the bearer and is never the bearer.
+SELECT ?label ?position ?characteristic ?bearer ?kind ?site WHERE {
+  ?tagLabel rdf:type copi:COPI_0009103 ; rdfs:label ?label ; iof-constr:designates ?series .
+  ?series copi:COPI_0009122 ?specification ; copi:COPI_0009121 ?c .
+  { ?c obo:BFO_0000197 ?b } UNION { ?c iof-constr:processCharacteristicOf ?b }
+  {
+    ?b rdf:type copi:COPI_0009101 ; copi:COPI_0009120 ?s .
+    BIND ("fluid body" AS ?kind)
+  } UNION {
+    ?b rdf:type copi:COPI_0000037 ; obo:BFO_0000176 ?body .
+    ?body rdf:type copi:COPI_0009101 ; copi:COPI_0009120 ?s .
+    BIND ("portion of fluid" AS ?kind)
+  } UNION {
+    ?b rdf:type obo:BFO_0000015 ; obo:BFO_0000066 ?s .
+    ?s rdf:type copi:COPI_0009001 .
+    BIND ("flow process" AS ?kind)
+  } UNION {
+    ?b rdf:type iof-constr:MaterialArtifact .
+    ?installation copi:COPI_0009031 ?b ; copi:COPI_0009032 ?s .
+    BIND ("installed artifact" AS ?kind)
+  }
+  BIND (STRAFTER(STR(?specification), "floc/spec-") AS ?position)
+  BIND (STRAFTER(STR(?c), "floc/") AS ?characteristic)
+  BIND (STRAFTER(STR(?b), "floc/") AS ?bearer)
+  BIND (STRAFTER(STR(?s), "floc/") AS ?site)
+}
+ORDER BY ?label ?characteristic

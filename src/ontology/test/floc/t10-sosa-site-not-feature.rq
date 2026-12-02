@@ -1,0 +1,30 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Violation query (must return no row), over the alignment with SOSA. A row is
+# returned when
+#   - an installation site is classified as a sosa:FeatureOfInterest, or
+#   - the control fails: a bearer of an observed quality (the fluid body, the
+#     sampled portion, the vessel) is NOT classified as a feature of interest,
+#     or an observed characteristic is NOT classified as an observable property
+#     (the first branch would then prove nothing).
+SELECT ?x ?problem WHERE {
+  {
+    ?x rdf:type copi:COPI_0009001 , sosa:FeatureOfInterest .
+    BIND ("site classified as a feature of interest" AS ?problem)
+  } UNION {
+    VALUES ?x { ex:body-1 ex:body-2 ex:portion-1 ex:vessel-1 }
+    FILTER NOT EXISTS { ?x rdf:type sosa:FeatureOfInterest }
+    BIND ("control failed: bearer not classified as a feature of interest" AS ?problem)
+  } UNION {
+    VALUES ?x { ex:pressure-1 ex:composition-1 ex:flow-rate-1 }
+    FILTER NOT EXISTS { ?x rdf:type sosa:ObservableProperty }
+    BIND ("control failed: characteristic not classified as an observable property" AS ?problem)
+  }
+}

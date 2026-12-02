@@ -1,0 +1,5 @@
+label,instant,characteristic,fluidBody
+TEP3.V101.LT101.PV,2026-02-01T00:00:00,level-1,body-1
+TEP3.V101.LT101.PV,2026-07-01T00:00:00,level-2,body-2
+TEP3.V101.PT101.PV,2026-02-01T00:00:00,pressure-1,body-1
+TEP3.V101.PT101.PV,2026-07-01T00:00:00,pressure-2,body-2

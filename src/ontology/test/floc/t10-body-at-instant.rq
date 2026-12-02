@@ -1,0 +1,31 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Site drained and filled again: the fluid body a series is about at an
+# instant. The series is about the characteristics of every fluid body the site
+# has contained; the one observed at an instant is the one whose bearer existed
+# then (fluid body start and end dates, read as [start, end)). At 2026-06-05
+# the site of V-101 is empty: there is no fluid body, and no row.
+SELECT ?label ?instant ?characteristic ?fluidBody WHERE {
+  VALUES ?instant {
+    "2026-02-01T00:00:00"^^xsd:dateTime "2026-06-05T00:00:00"^^xsd:dateTime
+    "2026-07-01T00:00:00"^^xsd:dateTime
+  }
+  VALUES ?series { ex:series-P ex:series-L }
+  ?tagLabel rdf:type copi:COPI_0009103 ; rdfs:label ?label ; iof-constr:designates ?series .
+  ?series copi:COPI_0009121 ?c .
+  ?c obo:BFO_0000197 ?body .
+  ?body rdf:type copi:COPI_0009101 ; copi:COPI_0009140 ?start .
+  FILTER (?start <= ?instant)
+  OPTIONAL { ?body copi:COPI_0009141 ?end }
+  FILTER (!BOUND(?end) || ?instant < ?end)
+  BIND (STRAFTER(STR(?c), "floc/") AS ?characteristic)
+  BIND (STRAFTER(STR(?body), "floc/") AS ?fluidBody)
+}
+ORDER BY ?label ?instant

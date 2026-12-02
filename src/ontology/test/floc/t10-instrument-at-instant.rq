@@ -1,0 +1,31 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Which instrument measured: not asserted, read from the installation periods.
+# The instrument of a series at an instant is the artifact whose installation
+# period, at the site specified by the specification of the series, contains
+# the instant (periods read as [start, end)). One series, the instruments that
+# followed one another at its position.
+# To use it, put the instants wanted in VALUES (and bind ?series to ask for one).
+SELECT ?label ?instant ?instrument WHERE {
+  VALUES ?instant {
+    "2026-02-01T00:00:00"^^xsd:dateTime "2026-05-01T00:00:00"^^xsd:dateTime
+    "2026-07-01T00:00:00"^^xsd:dateTime
+  }
+  VALUES ?series { ex:series-P ex:series-L }
+  ?tagLabel rdf:type copi:COPI_0009103 ; rdfs:label ?label ; iof-constr:designates ?series .
+  ?series copi:COPI_0009122 ?specification .
+  ?site copi:COPI_0009034 ?specification .
+  ?installation copi:COPI_0009032 ?site ; copi:COPI_0009031 ?artifact ; copi:COPI_0009043 ?installed .
+  FILTER (?installed <= ?instant)
+  OPTIONAL { ?installation copi:COPI_0009044 ?removed }
+  FILTER (!BOUND(?removed) || ?instant < ?removed)
+  BIND (STRAFTER(STR(?artifact), "floc/") AS ?instrument)
+}
+ORDER BY ?label ?instant

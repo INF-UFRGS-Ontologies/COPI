@@ -1,0 +1,20 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Replacement of the instrument, one series only: per measuring position, the
+# number of series prescribed by its specification and the number of artifacts
+# that have been installed at its site.
+SELECT ?position (COUNT(DISTINCT ?series) AS ?seriesCount) (COUNT(DISTINCT ?artifact) AS ?instruments) WHERE {
+  ?series copi:COPI_0009122 ?specification .
+  ?site copi:COPI_0009034 ?specification .
+  ?installation copi:COPI_0009032 ?site ; copi:COPI_0009031 ?artifact .
+  BIND (STRAFTER(STR(?specification), "floc/spec-") AS ?position)
+}
+GROUP BY ?position
+ORDER BY ?position

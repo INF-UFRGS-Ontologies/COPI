@@ -1,0 +1,3 @@
+series,characteristic,problem
+series-F,flow-rate-orphan,flow rate with no flow process that occurs in an installation site
+series-P,pressure-orphan,quality with no bearer

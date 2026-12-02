@@ -1,0 +1,161 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Test 10 — the observation bridge. One vessel and one line, six measuring
+# positions, six series.
+#
+#   position  measures                          bearer of the characteristic
+#   PT-101    pressure in vessel V-101          fluid body of the site of V-101
+#   LT-101    level in vessel V-101             fluid body of the site of V-101
+#   AT-101    composition in vessel V-101       portion of fluid, part of the body
+#   TT-101    skin temperature of the vessel    the vessel (installed artifact)
+#   FT-104    flow rate in line L-104           flow process that occurs in the
+#                                               site of L-104
+#   PT-201    pressure, design phase            (no site, no characteristic yet)
+#
+# Things that happen:
+#   - the site of V-101 is drained on 2026-06-01 and filled again on 2026-06-15:
+#     two fluid bodies, one after the other, and the same series before and after;
+#   - the transmitter of PT-101 is replaced on 2026-04-01: transmitter A before,
+#     transmitter B after, one series only;
+#   - PT-201 exists in design only: its series and its historian tag label are
+#     already there, with no site.
+# Test-only ABox: not imported by any component, not in any release artefact.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t10-observation> a owl:Ontology .
+
+# --- positions (level 1) ------------------------------------------------------
+ex:spec-V-101 a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-L-104 a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-PT-101 a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-LT-101 a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-AT-101 a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-TT-101 a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-FT-104 a owl:NamedIndividual, copi:COPI_0009009 .
+ex:spec-PT-201 a owl:NamedIndividual, copi:COPI_0009009 .
+
+ex:tag-PT-101 a owl:NamedIndividual, copi:COPI_0009008 ; rdfs:label "PT-101" ;
+    copi:COPI_0009024 ex:spec-PT-101 .
+ex:tag-PT-201 a owl:NamedIndividual, copi:COPI_0009008 ; rdfs:label "PT-201" ;
+    copi:COPI_0009024 ex:spec-PT-201 .
+
+# --- sites (level 2) ----------------------------------------------------------
+ex:skid a owl:NamedIndividual, obo:BFO_0000040 .
+ex:site-V-101 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-V-101 ; copi:COPI_0009020 ex:skid .
+ex:site-L-104 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-L-104 ; copi:COPI_0009020 ex:skid .
+ex:site-PT-101 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-PT-101 ; copi:COPI_0009020 ex:skid .
+ex:site-LT-101 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-LT-101 ; copi:COPI_0009020 ex:skid .
+ex:site-AT-101 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-AT-101 ; copi:COPI_0009020 ex:skid .
+ex:site-TT-101 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-TT-101 ; copi:COPI_0009020 ex:skid .
+ex:site-FT-104 a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-FT-104 ; copi:COPI_0009020 ex:skid .
+
+# --- artifacts and installation periods (level 3) -----------------------------
+ex:vessel-1 a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:pipe-1 a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:transmitter-A a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:transmitter-B a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:level-transmitter a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:analyser a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:thermocouple a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:flow-transmitter a owl:NamedIndividual, iof-constr:MaterialArtifact .
+
+ex:inst-vessel-1 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:vessel-1 ; copi:COPI_0009032 ex:site-V-101 ;
+    copi:COPI_0009043 "2026-01-05T00:00:00"^^xsd:dateTime .
+ex:inst-pipe-1 a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pipe-1 ; copi:COPI_0009032 ex:site-L-104 ;
+    copi:COPI_0009043 "2026-01-05T00:00:00"^^xsd:dateTime .
+ex:inst-transmitter-A a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:transmitter-A ; copi:COPI_0009032 ex:site-PT-101 ;
+    copi:COPI_0009043 "2026-01-05T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009044 "2026-04-01T00:00:00"^^xsd:dateTime .
+ex:inst-transmitter-B a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:transmitter-B ; copi:COPI_0009032 ex:site-PT-101 ;
+    copi:COPI_0009043 "2026-04-01T00:00:00"^^xsd:dateTime .
+ex:inst-level-transmitter a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:level-transmitter ; copi:COPI_0009032 ex:site-LT-101 ;
+    copi:COPI_0009043 "2026-01-05T00:00:00"^^xsd:dateTime .
+ex:inst-analyser a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:analyser ; copi:COPI_0009032 ex:site-AT-101 ;
+    copi:COPI_0009043 "2026-01-05T00:00:00"^^xsd:dateTime .
+ex:inst-thermocouple a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:thermocouple ; copi:COPI_0009032 ex:site-TT-101 ;
+    copi:COPI_0009043 "2026-01-05T00:00:00"^^xsd:dateTime .
+ex:inst-flow-transmitter a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:flow-transmitter ; copi:COPI_0009032 ex:site-FT-104 ;
+    copi:COPI_0009043 "2026-01-05T00:00:00"^^xsd:dateTime .
+
+# --- fluid bodies: the site of V-101 drained and filled again -----------------
+ex:body-1 a owl:NamedIndividual, copi:COPI_0009101 ;
+    copi:COPI_0009120 ex:site-V-101 ;
+    copi:COPI_0009140 "2026-01-10T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009141 "2026-06-01T00:00:00"^^xsd:dateTime ;
+    owl:differentFrom ex:body-2 .
+ex:body-2 a owl:NamedIndividual, copi:COPI_0009101 ;
+    copi:COPI_0009120 ex:site-V-101 ;
+    copi:COPI_0009140 "2026-06-15T00:00:00"^^xsd:dateTime .
+ex:body-line a owl:NamedIndividual, copi:COPI_0009101 ;
+    copi:COPI_0009120 ex:site-L-104 ;
+    copi:COPI_0009140 "2026-01-10T00:00:00"^^xsd:dateTime .
+
+# portions of fluid sampled by the analyser, parts of the bodies
+ex:portion-1 a owl:NamedIndividual, copi:COPI_0000037 ; obo:BFO_0000176 ex:body-1 .
+ex:portion-2 a owl:NamedIndividual, copi:COPI_0000037 ; obo:BFO_0000176 ex:body-2 .
+
+# the flow process in the line
+ex:flow-1 a owl:NamedIndividual, obo:BFO_0000015 ; obo:BFO_0000066 ex:site-L-104 .
+
+# --- characteristics, each with its bearer -------------------------------------
+ex:pressure-1 a owl:NamedIndividual, copi:COPI_0000053 ; obo:BFO_0000197 ex:body-1 .
+ex:pressure-2 a owl:NamedIndividual, copi:COPI_0000053 ; obo:BFO_0000197 ex:body-2 .
+ex:level-1 a owl:NamedIndividual, copi:COPI_0000055 ; obo:BFO_0000197 ex:body-1 .
+ex:level-2 a owl:NamedIndividual, copi:COPI_0000055 ; obo:BFO_0000197 ex:body-2 .
+ex:composition-1 a owl:NamedIndividual, copi:COPI_0000056 ; obo:BFO_0000197 ex:portion-1 .
+ex:composition-2 a owl:NamedIndividual, copi:COPI_0000056 ; obo:BFO_0000197 ex:portion-2 .
+ex:skin-temperature a owl:NamedIndividual, copi:COPI_0000052 ; obo:BFO_0000197 ex:vessel-1 .
+ex:flow-rate-1 a owl:NamedIndividual, copi:COPI_0009104 ;
+    iof-constr:processCharacteristicOf ex:flow-1 .
+
+# --- series and historian tag labels -------------------------------------------
+ex:series-P a owl:NamedIndividual, copi:COPI_0009102 ;
+    copi:COPI_0009122 ex:spec-PT-101 ;
+    copi:COPI_0009121 ex:pressure-1, ex:pressure-2 .
+ex:series-L a owl:NamedIndividual, copi:COPI_0009102 ;
+    copi:COPI_0009122 ex:spec-LT-101 ;
+    copi:COPI_0009121 ex:level-1, ex:level-2 .
+ex:series-C a owl:NamedIndividual, copi:COPI_0009102 ;
+    copi:COPI_0009122 ex:spec-AT-101 ;
+    copi:COPI_0009121 ex:composition-1, ex:composition-2 .
+ex:series-T a owl:NamedIndividual, copi:COPI_0009102 ;
+    copi:COPI_0009122 ex:spec-TT-101 ;
+    copi:COPI_0009121 ex:skin-temperature .
+ex:series-F a owl:NamedIndividual, copi:COPI_0009102 ;
+    copi:COPI_0009122 ex:spec-FT-104 ;
+    copi:COPI_0009121 ex:flow-rate-1 .
+ex:series-P-201 a owl:NamedIndividual, copi:COPI_0009102 ;
+    copi:COPI_0009122 ex:spec-PT-201 .
+
+ex:label-P a owl:NamedIndividual, copi:COPI_0009103 ; rdfs:label "TEP3.V101.PT101.PV" ;
+    iof-constr:designates ex:series-P .
+ex:label-L a owl:NamedIndividual, copi:COPI_0009103 ; rdfs:label "TEP3.V101.LT101.PV" ;
+    iof-constr:designates ex:series-L .
+ex:label-C a owl:NamedIndividual, copi:COPI_0009103 ; rdfs:label "TEP3.V101.AT101.PV" ;
+    iof-constr:designates ex:series-C .
+ex:label-T a owl:NamedIndividual, copi:COPI_0009103 ; rdfs:label "TEP3.V101.TT101.PV" ;
+    iof-constr:designates ex:series-T .
+ex:label-F a owl:NamedIndividual, copi:COPI_0009103 ; rdfs:label "TEP3.L104.FT104.PV" ;
+    iof-constr:designates ex:series-F .
+ex:label-P-201 a owl:NamedIndividual, copi:COPI_0009103 ; rdfs:label "TEP3.V201.PT201.PV" ;
+    iof-constr:designates ex:series-P-201 .

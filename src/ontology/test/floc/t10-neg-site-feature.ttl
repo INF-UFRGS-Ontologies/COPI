@@ -1,0 +1,12 @@
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+# Test 10, negative, over the alignment with SOSA: an observation is given the
+# installation site as its feature of interest. Must be inconsistent.
+# Loaded with t10-observation.ttl. Test-only ABox.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t10-neg-site-feature> a owl:Ontology .
+
+ex:observation-1 a owl:NamedIndividual, sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:site-V-101 .

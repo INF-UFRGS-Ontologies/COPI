@@ -1,0 +1,13 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Test 10, negative: the mistake the bridge exists to prevent. The pressure the
+# series is about is stated as a quality of the installation site. Must be
+# inconsistent. Loaded with t10-observation.ttl. Test-only ABox.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t10-neg-site-bearer> a owl:Ontology .
+
+ex:pressure-of-site a owl:NamedIndividual, copi:COPI_0000053 ; obo:BFO_0000197 ex:site-V-101 .
+ex:series-P copi:COPI_0009121 ex:pressure-of-site .
