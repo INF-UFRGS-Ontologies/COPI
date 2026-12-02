@@ -1,0 +1,171 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iof-av: <https://spec.industrialontologies.org/ontology/annotation/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix iof-ind: <https://spec.industrialontologies.org/ontology/individual/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#==============================================================================
+# COPI-FLOC-MAINTENANCE — optional bridge to the IOF Maintenance ontology
+#
+# Separate module: imports copi-floc and IOF Maintenance 202603
+# (vendor/iof-maintenance.rdf, resolved through catalog-v001.xml) and redefines
+# nothing of either. Reused as they are, in the namespace iof-constr:
+#   MaintenanceProcess, MaintenanceActivity, MaintenanceWorkOrderRecord,
+#   MaintainableMaterialItem, RequiredFunction
+# and, from IOF Core and BFO: describes, isInputOf, 'occurs in' (BFO_0000066),
+# 'has participant' (BFO_0000057).
+#
+# The pattern:
+#   maintenance work order record --concerns position--> functional location
+#                                              specification (level 1)
+#   maintenance work order record --iof:describes--> maintenance activity
+#   maintenance activity --bfo:occurs in--> installation site (level 2)
+#   maintenance activity --bfo:has participant--> the artifact installed
+# The last link is not asserted. IOF Maintenance already says that every
+# maintenance process has some maintainable material item as participant;
+# which item it was is a query on the installation periods (level 3) of the
+# site, at the time of the activity (test/floc/t11-item-maintained.rq). The
+# order stays on the position when the item is replaced.
+#
+# IOF Maintenance 202603 has no term for the maintenance note: the class is
+# declared here (COPI_0009151).
+#
+# IDs: block COPI_0009101–COPI_0009199 of the copi-floc bridges, maintenance
+# half (classes 0009151–0009159, object properties 0009170–0009179, data
+# properties 0009190–0009194). See ../ID-RANGES.md.
+#==============================================================================
+
+copi:copi-floc-maintenance a owl:Ontology ;
+    owl:versionIRI <https://www.inf.ufrgs.br/ontologies/copi/releases/2026-12-02/copi-floc-maintenance> ;
+    owl:imports <https://www.inf.ufrgs.br/ontologies/copi/copi-floc>,
+        <https://spec.industrialontologies.org/ontology/202603/maintenance/Maintenance/> ;
+    owl:versionInfo "0.1.0-draft" ;
+    dcterms:title "COPI Functional Location — maintenance bridge"@en,
+        "COPI Local de Instalação — ponte de manutenção"@pt-br ;
+    dcterms:creator "Nicolau Oyhenard dos Santos" ;
+    dcterms:created "2026-12-02"^^xsd:date ;
+    dcterms:modified "2026-12-02"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
+    rdfs:comment "Optional maintenance bridge of copi-floc. It ties the maintenance records of the IOF Maintenance ontology to the three levels of copi-floc: the work order and the maintenance note concern the functional location specification, the maintenance activity occurs in the installation site, and the item that received the maintenance is read from the installation periods. It imports copi-floc and IOF Maintenance 202603."@en,
+        "Ponte opcional de manutenção do copi-floc. Liga os registros de manutenção da ontologia IOF Maintenance aos três níveis do copi-floc: a ordem de manutenção e a nota de manutenção referem-se à especificação do local de instalação, a atividade de manutenção ocorre no sítio de instalação, e o item que recebeu a manutenção é lido dos períodos de instalação. Importa o copi-floc e a IOF Maintenance 202603."@pt-br ;
+    iof-av:maturity iof-ind:Provisional .
+
+#==============================================================================
+# CLASSES
+#==============================================================================
+
+# maintenance note
+copi:COPI_0009151 a owl:Class ;
+    rdfs:label "maintenance note"@en,
+        "nota de manutenção"@pt-br ;
+    skos:altLabel "maintenance notification"@en,
+        "notificação de manutenção"@pt-br ;
+    rdfs:subClassOf iof-constr:InformationContentEntity,
+        [ a owl:Restriction ;
+            owl:onProperty copi:COPI_0009170 ;
+            owl:someValuesFrom copi:COPI_0009009 ] ;
+    rdfs:isDefinedBy copi:copi-floc-maintenance ;
+    dcterms:source "ODP-FL v0.8: fl:MaintenanceNote" ;
+    rdfs:comment "An information content entity in which someone records a condition found, a request for maintenance or the work done at a position."@en,
+        "Uma entidade de conteúdo informacional em que alguém registra uma condição encontrada, um pedido de manutenção ou o trabalho feito numa posição."@pt-br ;
+    skos:example "the note 'seal leaking, 5 drops per minute' recorded against position P-101A during the operator round of 2026-02-15"@en,
+        "a nota 'selo vazando, 5 gotas por minuto' registrada contra a posição P-101A na ronda do operador de 2026-02-15"@pt-br ;
+    iof-av:explanatoryNote "IOF Maintenance 202603 has no term for it: its only record class is the 'maintenance work order record', which describes a maintenance process. A note may precede any process (it reports a condition and nothing is done) and so is not a subclass of that class. Like the work order, it concerns the position, taken as its functional location specification, and so stays with the position when the item is replaced."@en,
+        "A IOF Maintenance 202603 não tem termo para ela: a sua única classe de registro é o 'maintenance work order record', que descreve um processo de manutenção. Uma nota pode anteceder qualquer processo (relata uma condição e nada é feito) e por isso não é subclasse daquela classe. Como a ordem, refere-se à posição, tomada como a sua especificação do local de instalação, e por isso fica com a posição quando o item é trocado."@pt-br ;
+    iof-av:firstOrderLogicAxiom "MaintenanceNote(x) → InformationContentEntity(x) ∧ ∃s(FunctionalLocationSpecification(s) ∧ concernsPosition(x,s))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'maintenance note' then x is an 'information content entity' that 'concerns position' some 'functional location specification'"@en,
+        "se x é uma 'nota de manutenção' então x é uma 'entidade de conteúdo informacional' que 'refere-se à posição' alguma 'especificação do local de instalação'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:primitiveRationale "What makes a record a maintenance note is the practice of the plant's maintenance system; OWL 2 DL carries the genus and the position only."@en,
+        "O que faz de um registro uma nota de manutenção é a prática do sistema de manutenção da planta; o OWL 2 DL carrega apenas o gênero e a posição."@pt-br ;
+    iof-av:naturalLanguageDefinition "An information content entity in which someone records a condition found, a request for maintenance or the work done at a position."@en,
+        "Uma entidade de conteúdo informacional em que alguém registra uma condição encontrada, um pedido de manutenção ou o trabalho feito numa posição."@pt-br .
+
+#==============================================================================
+# OBJECT PROPERTIES
+#==============================================================================
+
+# concerns position
+copi:COPI_0009170 a owl:ObjectProperty ;
+    rdfs:label "concerns position"@en,
+        "refere-se à posição"@pt-br ;
+    rdfs:subPropertyOf iof-constr:isAbout ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( iof-constr:MaintenanceWorkOrderRecord copi:COPI_0009151 ) ] ;
+    rdfs:range copi:COPI_0009009 ;
+    rdfs:isDefinedBy copi:copi-floc-maintenance ;
+    dcterms:source "ODP-FL v0.8: fl:performedAt (from the maintenance note to the functional location taken as a site)" ;
+    rdfs:comment "Relation from a maintenance work order record or a maintenance note to a functional location specification whose position the record is about."@en,
+        "Relação de um registro de ordem de manutenção ou de uma nota de manutenção para uma especificação do local de instalação a cuja posição o registro se refere."@pt-br ;
+    skos:example "work order 4500123 concerns position P-101A"@en,
+        "a ordem de manutenção 4500123 refere-se à posição P-101A"@pt-br ;
+    iof-av:explanatoryNote "Specialises iof:isAbout. The record is about the specification (level 1), not about the installation site and not about the item: an order opened while one pump was installed still concerns the same position after the pump is replaced. The activity the order describes (iof:describes) occurs in the installation site (bfo:occurs in, BFO_0000066), and the item that received it is the artifact whose installation period at that site overlaps the activity: a query, not an assertion."@en,
+        "Especializa iof:isAbout. O registro é sobre a especificação (nível 1), não sobre o sítio de instalação nem sobre o item: uma ordem aberta enquanto uma bomba estava instalada continua referindo-se à mesma posição depois de a bomba ser trocada. A atividade que a ordem descreve (iof:describes) ocorre no sítio de instalação (bfo:occurs in, BFO_0000066), e o item que a recebeu é o artefato cujo período de instalação naquele sítio se sobrepõe à atividade: uma consulta, não uma asserção."@pt-br ;
+    iof-av:firstOrderLogicAxiom "concernsPosition(x,y) → (MaintenanceWorkOrderRecord(x) ∨ MaintenanceNote(x)) ∧ FunctionalLocationSpecification(y) ∧ isAbout(x,y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x 'concerns position' y then x is a 'maintenance work order record' or a 'maintenance note', y is a 'functional location specification', and x 'is about' y"@en,
+        "se x 'refere-se à posição' y então x é um 'registro de ordem de manutenção' ou uma 'nota de manutenção', y é uma 'especificação do local de instalação', e x 'é sobre' y"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "Relation from a maintenance work order record or a maintenance note to a functional location specification whose position the record is about."@en,
+        "Relação de um registro de ordem de manutenção ou de uma nota de manutenção para uma especificação do local de instalação a cuja posição o registro se refere."@pt-br .
+
+#==============================================================================
+# DATA PROPERTIES
+#==============================================================================
+
+# maintenance start date
+copi:COPI_0009190 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "maintenance start date"@en,
+        "data de início da manutenção"@pt-br ;
+    rdfs:domain iof-constr:MaintenanceProcess ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy copi:copi-floc-maintenance ;
+    rdfs:comment "The time at which the maintenance process began."@en,
+        "O instante em que o processo de manutenção começou."@pt-br ;
+    iof-av:usageNote "IOF Maintenance 202603 and IOF Core 202603 declare no data property. The dates are what the query for the item that received the maintenance compares with the installation periods."@en,
+        "A IOF Maintenance 202603 e o IOF Core 202603 não declaram propriedade de dados. As datas são o que a consulta do item que recebeu a manutenção compara com os períodos de instalação."@pt-br ;
+    iof-av:naturalLanguageDefinition "The time at which the maintenance process began."@en,
+        "O instante em que o processo de manutenção começou."@pt-br .
+
+# maintenance end date
+copi:COPI_0009191 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "maintenance end date"@en,
+        "data de fim da manutenção"@pt-br ;
+    rdfs:domain iof-constr:MaintenanceProcess ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy copi:copi-floc-maintenance ;
+    rdfs:comment "The time at which the maintenance process ended. No value means the process is still going on."@en,
+        "O instante em que o processo de manutenção terminou. A ausência de valor indica que o processo continua."@pt-br ;
+    iof-av:usageNote "'No value means the process is still going on' is a closed-world reading; under OWL's open world it holds only in the application layer (e.g. SPARQL FILTER NOT EXISTS)."@en,
+        "'A ausência de valor indica que o processo continua' é leitura de mundo fechado; no mundo aberto do OWL ela vale apenas na camada de aplicação (p. ex. SPARQL FILTER NOT EXISTS)."@pt-br ;
+    iof-av:naturalLanguageDefinition "The time at which the maintenance process ended. No value means the process is still going on."@en,
+        "O instante em que o processo de manutenção terminou. A ausência de valor indica que o processo continua."@pt-br .
+
+# record creation date
+copi:COPI_0009192 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "record creation date"@en,
+        "data de criação do registro"@pt-br ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( iof-constr:MaintenanceWorkOrderRecord copi:COPI_0009151 ) ] ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy copi:copi-floc-maintenance ;
+    dcterms:source "ODP-FL v0.8: fl:noteTimestamp" ;
+    rdfs:comment "The time at which the maintenance work order record was opened or the maintenance note was written."@en,
+        "O instante em que o registro de ordem de manutenção foi aberto ou a nota de manutenção foi escrita."@pt-br ;
+    iof-av:naturalLanguageDefinition "The time at which the maintenance work order record was opened or the maintenance note was written."@en,
+        "O instante em que o registro de ordem de manutenção foi aberto ou a nota de manutenção foi escrita."@pt-br .
+
+#==============================================================================
+# ALIGNMENT NOTE: IOF 'required function' and the required function of copi-floc
+# (annotations only; no axiom is added)
+#==============================================================================
+
+copi:COPI_0009050 rdfs:seeAlso iof-constr:RequiredFunction ;
+    skos:scopeNote "Alignment with IOF Maintenance 202603 (stated in copi-floc-maintenance, annotation only). The IOF 'required function' (iof-constr:RequiredFunction) is a function of the maintainable material item: a function the item bears, considered necessary to fulfil a process requirement. copi-floc has no class of required functions. There, a typed functional location specification requires that whatever satisfies it bears some function of a given kind (iof:requirementSatisfiedBy only (bearer of some F)), and 'required function kind' records F on the specification class. The two meet in the item: the item that satisfies the specification bears the function the position requires, and that function of the item is what IOF Maintenance calls a required function."@en,
+        "Alinhamento com a IOF Maintenance 202603 (declarado no copi-floc-maintenance, apenas anotação). O 'required function' da IOF (iof-constr:RequiredFunction) é função do item manutenível: uma função que o item porta, considerada necessária para cumprir um requisito de processo. O copi-floc não tem classe de funções exigidas. Nele, uma especificação do local de instalação tipada exige que tudo o que a satisfaz porte alguma função de um dado tipo (iof:requirementSatisfiedBy only (bearer of some F)), e 'required function kind' registra F na classe de especificação. Os dois se encontram no item: o item que satisfaz a especificação porta a função que a posição exige, e essa função do item é o que a IOF Maintenance chama de required function."@pt-br .
