@@ -1,0 +1,352 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iof-av: <https://spec.industrialontologies.org/ontology/annotation/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix iof-ind: <https://spec.industrialontologies.org/ontology/individual/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#==============================================================================
+# COPI-FLOC-OBSERVATION — optional bridge: what a measurement series is about
+#
+# Separate module: imports copi-floc and adds nothing to it. It does not import
+# SOSA; the alignment with SOSA and IAO is a file of its own
+# (copi-floc-observation-alignment.ttl).
+#
+# The chain, from the plant historian to the plant:
+#   historian tag label --designates--> measurement time series
+#   measurement time series --series about--> characteristic (a quality or a
+#                                             process characteristic)
+#   characteristic --inheres in / process characteristic of--> its bearer
+#   measurement time series --series prescribed by--> functional location
+#                                             specification (level 1)
+# The series hangs on the specification of the position that requires the
+# measurement, never on the installation site and never on the instrument:
+# which instrument measured at an instant is a query on the installation
+# periods (test/floc/t10-instrument-at-instant.rq).
+#
+# Bearer by magnitude; no characteristic without a bearer:
+#   level, pressure, temperature of the fluid   quality of the fluid body
+#   composition                                 quality of a portion of fluid
+#                                               that is part of the fluid body
+#   flow rate                                   characteristic of the flow
+#                                               process that occurs in the site
+#   magnitudes of the equipment                 quality of the installed artifact
+# The installation site bears no observed characteristic.
+#
+# Classes of copi-vocab (portion of fluid, temperature, pressure, level,
+# composition) are referred to by IRI and declared, not imported, as
+# copi-floc-functions does with the function classes.
+#
+# IDs: block COPI_0009101–COPI_0009199 of the copi-floc bridges, observation
+# half (classes 0009101–0009109, object properties 0009120–0009129, data
+# properties 0009140–0009144). See ../ID-RANGES.md.
+#==============================================================================
+
+copi:copi-floc-observation a owl:Ontology ;
+    owl:versionIRI <https://www.inf.ufrgs.br/ontologies/copi/releases/2026-12-02/copi-floc-observation> ;
+    owl:imports <https://www.inf.ufrgs.br/ontologies/copi/copi-floc> ;
+    owl:versionInfo "0.1.0-draft" ;
+    dcterms:title "COPI Functional Location — observation bridge"@en,
+        "COPI Local de Instalação — ponte de observação"@pt-br ;
+    dcterms:creator "Nicolau Oyhenard dos Santos" ;
+    dcterms:created "2026-12-02"^^xsd:date ;
+    dcterms:modified "2026-12-02"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
+    rdfs:comment "Optional observation bridge of copi-floc. It says what a measurement series of the plant historian is about: a characteristic whose bearer is the fluid body contained in an installation site, a portion of fluid that is part of that body, the flow process that occurs in the site, or the installed artifact; never the site. The series is prescribed by the functional location specification of the position that requires the measurement, so it outlives the instruments installed there. It imports copi-floc and, through it, BFO 2020 and IOF Core 202603 only."@en,
+        "Ponte opcional de observação do copi-floc. Diz sobre o que é uma série de medições do historiador da planta: uma característica cujo portador é o corpo de fluido contido num sítio de instalação, uma porção de fluido que é parte desse corpo, o processo de escoamento que ocorre no sítio, ou o artefato instalado; nunca o sítio. A série é prescrita pela especificação do local de instalação da posição que exige a medição, e por isso sobrevive aos instrumentos ali instalados. Importa o copi-floc e, por meio dele, apenas BFO 2020 e IOF Core 202603."@pt-br ;
+    iof-av:maturity iof-ind:Provisional .
+
+#==============================================================================
+# CLASSES OF COPI-VOCAB REFERRED TO (declared, not imported)
+#==============================================================================
+
+copi:COPI_0000037 a owl:Class .    # portion of fluid
+copi:COPI_0000052 a owl:Class .    # temperature
+copi:COPI_0000053 a owl:Class .    # pressure
+copi:COPI_0000055 a owl:Class .    # level
+copi:COPI_0000056 a owl:Class .    # composition
+
+#==============================================================================
+# CLASSES
+#==============================================================================
+
+# fluid body
+copi:COPI_0009101 a owl:Class ;
+    rdfs:label "fluid body"@en,
+        "corpo de fluido"@pt-br ;
+    rdfs:subClassOf obo:BFO_0000040,
+        [ a owl:Restriction ;
+            owl:onProperty copi:COPI_0009120 ;
+            owl:someValuesFrom copi:COPI_0009001 ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000178 ;
+            owl:someValuesFrom copi:COPI_0000037 ] ;
+    owl:disjointWith copi:COPI_0000037, iof-constr:MaterialArtifact ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    rdfs:comment "A material entity formed by the fluid contained in one installation site, which persists while the portions of fluid that are its parts are renewed, and exists for as long as the site contains fluid."@en,
+        "Uma entidade material formada pelo fluido contido num sítio de instalação, que persiste enquanto as porções de fluido que são suas partes se renovam, e que existe enquanto o sítio contém fluido."@pt-br ;
+    skos:example "the liquid held in separator vessel V-101 between its filling and its draining; the gas in a line segment while the line is pressurised"@en,
+        "o líquido contido no vaso separador V-101 entre o seu enchimento e a sua drenagem; o gás num trecho de linha enquanto a linha está pressurizada"@pt-br ;
+    skos:scopeNote "Placed directly under bfo:material entity, in none of object, fiat object part and object aggregate. The BFO 2.0 reference states that the three are not an exhaustive list of the kinds of material entity and that no closure axiom should be associated with them (Smith, B. et al., Basic Formal Ontology 2.0: Specification and User's Guide, 26 June 2015, section 1.2 and the treatment of material entity). The distinction between a body of fluid, which keeps its identity while its matter is exchanged, and the matter that constitutes it at a time follows Brodaric, B., Hahmann, T. and Gruninger, M. (2019). Water features and their parts. Applied Ontology 14(1), 1–42."@en,
+        "Posta diretamente sob bfo:material entity, em nenhuma de object, fiat object part e object aggregate. A referência do BFO 2.0 afirma que as três não são uma lista exaustiva dos tipos de entidade material e que nenhum axioma de fechamento deve ser associado a elas (Smith, B. et al., Basic Formal Ontology 2.0: Specification and User's Guide, 26 de junho de 2015, seção 1.2 e o tratamento de material entity). A distinção entre um corpo de fluido, que mantém a identidade enquanto a sua matéria é trocada, e a matéria que o constitui num tempo segue Brodaric, B., Hahmann, T. e Gruninger, M. (2019). Water features and their parts. Applied Ontology 14(1), 1–42."@pt-br ;
+    iof-av:explanatoryNote "The fluid body is the bearer of the level, the pressure and the temperature of the fluid in a position. The installation site is immaterial and bears none of them; the vessel bears its own qualities (wall temperature, vibration), not those of its contents. A portion of fluid (copi:COPI_0000037) is some matter; the fluid body is what that matter makes up while it is in the site, so the two classes are disjoint and related by parthood: the body has portions of fluid as parts at some time."@en,
+        "O corpo de fluido é o portador do nível, da pressão e da temperatura do fluido numa posição. O sítio de instalação é imaterial e não porta nenhum deles; o vaso porta as suas próprias qualidades (temperatura de parede, vibração), não as do seu conteúdo. Uma porção de fluido (copi:COPI_0000037) é alguma matéria; o corpo de fluido é o que essa matéria compõe enquanto está no sítio, de modo que as duas classes são disjuntas e relacionadas por parte: o corpo tem porções de fluido como partes em algum tempo."@pt-br ;
+    iof-av:usageNote "A site that is drained and filled again has two fluid bodies, one after the other: the first ceases to exist when the site is empty. The beginning and the end of a fluid body are given by copi:COPI_0009140 and copi:COPI_0009141. 'has continuant part' (BFO_0000178) reads 'at some time' in the BFO 2020 OWL; which portion is part of the body at an instant is not recorded."@en,
+        "Um sítio drenado e enchido de novo tem dois corpos de fluido, um depois do outro: o primeiro deixa de existir quando o sítio fica vazio. O início e o fim de um corpo de fluido são dados por copi:COPI_0009140 e copi:COPI_0009141. 'has continuant part' (BFO_0000178) lê-se 'em algum tempo' no OWL do BFO 2020; qual porção é parte do corpo num instante não é registrado."@pt-br ;
+    iof-av:firstOrderLogicAxiom "FluidBody(x) → MaterialEntity(x) ∧ ¬PortionOfFluid(x) ∧ ¬MaterialArtifact(x) ∧ ∃s(InstallationSite(s) ∧ containedInSite(x,s)) ∧ ∃p(PortionOfFluid(p) ∧ hasContinuantPart(x,p))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'fluid body' then x is a 'material entity' that is 'contained in site' some 'installation site' and that 'has continuant part', at some time, some 'portion of fluid', and x is neither a 'portion of fluid' nor a 'material artifact'"@en,
+        "se x é um 'corpo de fluido' então x é uma 'entidade material' que está 'contida no sítio' algum 'sítio de instalação' e que 'tem parte continuante', em algum tempo, alguma 'porção de fluido', e x não é uma 'porção de fluido' nem um 'artefato material'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:primitiveRationale "Persistence through the renewal of its portions and existence only while the site contains fluid are identity conditions over time; OWL 2 DL carries the genus, the site and the parthood only."@en,
+        "A persistência através da renovação das suas porções e a existência apenas enquanto o sítio contém fluido são condições de identidade no tempo; o OWL 2 DL carrega apenas o gênero, o sítio e a relação de parte."@pt-br ;
+    iof-av:naturalLanguageDefinition "A material entity formed by the fluid contained in one installation site, which persists while the portions of fluid that are its parts are renewed, and exists for as long as the site contains fluid."@en,
+        "Uma entidade material formada pelo fluido contido num sítio de instalação, que persiste enquanto as porções de fluido que são suas partes se renovam, e que existe enquanto o sítio contém fluido."@pt-br .
+
+# measurement time series
+copi:COPI_0009102 a owl:Class ;
+    rdfs:label "measurement time series"@en,
+        "série temporal de medições"@pt-br ;
+    skos:altLabel "series"@en,
+        "série"@pt-br ;
+    rdfs:subClassOf iof-constr:InformationContentEntity,
+        [ a owl:Restriction ;
+            owl:onProperty copi:COPI_0009121 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( obo:BFO_0000019 iof-constr:ProcessCharacteristic ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty copi:COPI_0009122 ;
+            owl:someValuesFrom copi:COPI_0009009 ] ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    dcterms:source "ODP-FL v0.8: fl:TimeStampedMeasuredDataset" ;
+    rdfs:comment "An information content entity made of the time-stamped values recorded for one measurement that a position requires, kept as one series for as long as the position requires that measurement."@en,
+        "Uma entidade de conteúdo informacional formada pelos valores, com marca de tempo, registrados para uma medição que uma posição exige, mantida como uma só série enquanto a posição exigir essa medição."@pt-br ;
+    skos:example "the pressure series of position PT-101, recorded since the commissioning of the unit by the two transmitters that have been installed there"@en,
+        "a série de pressão da posição PT-101, registrada desde o comissionamento da unidade pelos dois transmissores que já estiveram ali instalados"@pt-br ;
+    iof-av:explanatoryNote "The series is linked to the functional location specification (level 1), which prescribes the measurement from design onwards, and not to the installation site or to the instrument. One series therefore crosses the replacement of the instrument, and a series can exist for a position that has no site yet. The values themselves stay in the historian; each one is a measurement result in the sense of copi-vocab (subclasses of iof:MeasurementInformationContentEntity)."@en,
+        "A série se liga à especificação do local de instalação (nível 1), que prescreve a medição desde o projeto, e não ao sítio de instalação nem ao instrumento. Uma mesma série atravessa, portanto, a troca do instrumento, e pode existir série para uma posição que ainda não tem sítio. Os valores ficam no historiador; cada um é um resultado de medição no sentido do copi-vocab (subclasses de iof:MeasurementInformationContentEntity)."@pt-br ;
+    iof-av:usageNote "A series is about every characteristic it has recorded: when the site is drained and filled again, the same series is about the pressure of the first fluid body and about the pressure of the second. Which instrument produced the values at an instant is not asserted: it is the artifact whose installation period, at the site specified by the specification of the series, contains the instant."@en,
+        "Uma série é sobre toda característica que registrou: quando o sítio é drenado e enchido de novo, a mesma série é sobre a pressão do primeiro corpo de fluido e sobre a pressão do segundo. Qual instrumento produziu os valores num instante não é afirmado: é o artefato cujo período de instalação, no sítio especificado pela especificação da série, contém o instante."@pt-br ;
+    iof-av:adaptedFrom "Santos, N.O., Rodrigues, F.H., Schmidt, D., Romeu, R.K., Nascimento, G. and Abel, M. (2024). O3PO: A domain ontology for offshore petroleum production plants. Expert Systems with Applications 238, 122104: information entities holding measurement data are tied by 'is about' to the properties that inhere in the entities of the plant" ;
+    iof-av:firstOrderLogicAxiom "MeasurementTimeSeries(x) → InformationContentEntity(x) ∧ ∃c((Quality(c) ∨ ProcessCharacteristic(c)) ∧ seriesAbout(x,c)) ∧ ∃s(FunctionalLocationSpecification(s) ∧ seriesPrescribedBy(x,s))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'measurement time series' then x is an 'information content entity' that is 'series about' some 'quality' or 'process characteristic' and that is 'series prescribed by' some 'functional location specification'"@en,
+        "se x é uma 'série temporal de medições' então x é uma 'entidade de conteúdo informacional' que é 'série sobre' alguma 'qualidade' ou 'característica de processo' e que é 'série prescrita por' alguma 'especificação do local de instalação'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:primitiveRationale "That the values are time-stamped and belong to one required measurement is a matter of record in the historian; OWL 2 DL carries the genus, the characteristic and the specification only."@en,
+        "Que os valores têm marca de tempo e pertencem a uma só medição exigida é matéria de registro no historiador; o OWL 2 DL carrega apenas o gênero, a característica e a especificação."@pt-br ;
+    iof-av:naturalLanguageDefinition "An information content entity made of the time-stamped values recorded for one measurement that a position requires, kept as one series for as long as the position requires that measurement."@en,
+        "Uma entidade de conteúdo informacional formada pelos valores, com marca de tempo, registrados para uma medição que uma posição exige, mantida como uma só série enquanto a posição exigir essa medição."@pt-br .
+
+# historian tag label
+copi:COPI_0009103 a owl:Class ;
+    rdfs:label "historian tag label"@en,
+        "rótulo de tag do historiador"@pt-br ;
+    rdfs:subClassOf iof-constr:Identifier,
+        [ a owl:Restriction ;
+            owl:onProperty iof-constr:designates ;
+            owl:someValuesFrom copi:COPI_0009102 ] ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    dcterms:source "ODP-FL v0.8: fl:hasSeriesLabel (a data property there)" ;
+    rdfs:comment "An identifier under which a plant historian stores and retrieves one measurement time series."@en,
+        "Um identificador sob o qual um historiador da planta armazena e recupera uma série temporal de medições."@pt-br ;
+    skos:example "'TEP3.V101.PT101.PV' in the historian of the plant"@en,
+        "'TEP3.V101.PT101.PV' no historiador da planta"@pt-br ;
+    iof-av:explanatoryNote "It designates the series, not the instrument and not the position: iof:designates is functional, so one label designates one series. It is distinct from the equipment tag of copi-floc (copi:COPI_0009008), which designates the functional location specification, even when the historian builds its label from that tag."@en,
+        "Designa a série, não o instrumento nem a posição: iof:designates é funcional, de modo que um rótulo designa uma série. É distinto da tag de equipamento do copi-floc (copi:COPI_0009008), que designa a especificação do local de instalação, mesmo quando o historiador monta o seu rótulo a partir dessa tag."@pt-br ;
+    iof-av:adaptedFrom "Santos, N.O. et al. (2024). O3PO: A domain ontology for offshore petroleum production plants. Expert Systems with Applications 238, 122104 (tags that point to the digital signals acquired by measurement instruments)" ;
+    iof-av:firstOrderLogicAxiom "HistorianTagLabel(x) → Identifier(x) ∧ ∃s(MeasurementTimeSeries(s) ∧ designates(x,s))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'historian tag label' then x is an 'identifier' that 'designates' some 'measurement time series'"@en,
+        "se x é um 'rótulo de tag do historiador' então x é um 'identificador' que 'designa' alguma 'série temporal de medições'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:primitiveRationale "That the label is issued and resolved by a historian is a matter of record; OWL 2 DL carries the genus and the designated series only."@en,
+        "Que o rótulo é emitido e resolvido por um historiador é matéria de registro; o OWL 2 DL carrega apenas o gênero e a série designada."@pt-br ;
+    iof-av:naturalLanguageDefinition "An identifier under which a plant historian stores and retrieves one measurement time series."@en,
+        "Um identificador sob o qual um historiador da planta armazena e recupera uma série temporal de medições."@pt-br .
+
+# flow rate characteristic
+copi:COPI_0009104 a owl:Class ;
+    rdfs:label "flow rate characteristic"@en,
+        "característica de vazão"@pt-br ;
+    rdfs:subClassOf iof-constr:ProcessCharacteristic,
+        [ a owl:Restriction ;
+            owl:onProperty iof-constr:processCharacteristicOf ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( obo:BFO_0000015
+                        [ a owl:Restriction ;
+                            owl:onProperty obo:BFO_0000066 ;
+                            owl:someValuesFrom copi:COPI_0009001 ] ) ] ] ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    rdfs:comment "A process characteristic of a flow process that occurs in an installation site: the amount of material that passes a cross-section of the site per unit of time."@en,
+        "Uma característica de processo de um processo de escoamento que ocorre num sítio de instalação: a quantidade de material que passa por uma seção transversal do sítio por unidade de tempo."@pt-br ;
+    skos:example "the flow rate of the flowing of gas through line 6\"-PG-1042, read by the flow transmitter of position FT-104"@en,
+        "a vazão do escoamento de gás pela linha 6\"-PG-1042, lida pelo transmissor de vazão da posição FT-104"@pt-br ;
+    iof-av:explanatoryNote "Flow rate has a process as its bearer, not the fluid and not the site: nothing has a flow rate while it does not flow. It is therefore not a subclass of 'flow rate' of copi-vocab (copi:COPI_0000054), which is a bfo:quality. The process is stated as a bfo:process that 'occurs in' (BFO_0000066) the installation site; with copi-core v2 loaded it is a 'material flow' (copi:COPI_0001001)."@en,
+        "A vazão tem um processo como portador, não o fluido nem o sítio: nada tem vazão enquanto não escoa. Por isso não é subclasse de 'flow rate' do copi-vocab (copi:COPI_0000054), que é uma bfo:quality. O processo é declarado como um bfo:process que 'occurs in' (BFO_0000066) o sítio de instalação; com o copi-core v2 carregado ele é um 'material flow' (copi:COPI_0001001)."@pt-br ;
+    iof-av:usageNote "IOF Core 202603 defines a process characteristic as a summary of an attribute over the whole process and leaves the variation in time to a 'process profile', which it does not declare as a class. The series records that variation; the characteristic it is about is the flow rate of the process taken as a whole."@en,
+        "O IOF Core 202603 define característica de processo como o resumo de um atributo sobre o processo inteiro e deixa a variação no tempo para um 'process profile', que ele não declara como classe. A série registra essa variação; a característica sobre a qual ela é, é a vazão do processo tomado como um todo."@pt-br ;
+    iof-av:firstOrderLogicAxiom "FlowRateCharacteristic(x) → ProcessCharacteristic(x) ∧ ∃p∃s(Process(p) ∧ InstallationSite(s) ∧ processCharacteristicOf(x,p) ∧ occursIn(p,s))" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is a 'flow rate characteristic' then x is a 'process characteristic' that is 'process characteristic of' some 'process' that 'occurs in' some 'installation site'"@en,
+        "se x é uma 'característica de vazão' então x é uma 'característica de processo' que é 'característica de processo de' algum 'processo' que 'ocorre em' algum 'sítio de instalação'"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:primitiveRationale "That the amount is taken per unit of time at a cross-section is expressed in the definition only; OWL 2 DL carries the genus, the process and the site."@en,
+        "Que a quantidade é tomada por unidade de tempo numa seção transversal está expresso apenas na definição; o OWL 2 DL carrega o gênero, o processo e o sítio."@pt-br ;
+    iof-av:naturalLanguageDefinition "A process characteristic of a flow process that occurs in an installation site: the amount of material that passes a cross-section of the site per unit of time."@en,
+        "Uma característica de processo de um processo de escoamento que ocorre num sítio de instalação: a quantidade de material que passa por uma seção transversal do sítio por unidade de tempo."@pt-br .
+
+#==============================================================================
+# OBJECT PROPERTIES
+#==============================================================================
+
+# contained in site
+copi:COPI_0009120 a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "contained in site"@en,
+        "contido no sítio"@pt-br ;
+    rdfs:subPropertyOf obo:BFO_0000171 ;
+    rdfs:domain copi:COPI_0009101 ;
+    rdfs:range copi:COPI_0009001 ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    rdfs:comment "Relation from a fluid body to the single installation site whose fluid forms it."@en,
+        "Relação de um corpo de fluido para o único sítio de instalação cujo fluido o forma."@pt-br ;
+    iof-av:explanatoryNote "Specialises bfo:located in (BFO_0000171). Functional: a fluid body is the fluid of one site. Not inverse functional: a site drained and filled again contains one fluid body after the other."@en,
+        "Especializa bfo:located in (BFO_0000171). Funcional: um corpo de fluido é o fluido de um sítio. Não é inversa funcional: um sítio drenado e enchido de novo contém um corpo de fluido depois do outro."@pt-br ;
+    iof-av:firstOrderLogicAxiom "containedInSite(x,y) → FluidBody(x) ∧ InstallationSite(y) ∧ locatedIn(x,y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is 'contained in site' y then x is a 'fluid body', y is an 'installation site', and x is 'located in' y"@en,
+        "se x está 'contido no sítio' y então x é um 'corpo de fluido', y é um 'sítio de instalação', e x está 'localizado em' y"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "Relation from a fluid body to the single installation site whose fluid forms it."@en,
+        "Relação de um corpo de fluido para o único sítio de instalação cujo fluido o forma."@pt-br .
+
+# series about
+copi:COPI_0009121 a owl:ObjectProperty ;
+    rdfs:label "series about"@en,
+        "série sobre"@pt-br ;
+    rdfs:subPropertyOf iof-constr:isAbout ;
+    rdfs:domain copi:COPI_0009102 ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000019 iof-constr:ProcessCharacteristic ) ] ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    rdfs:comment "Relation from a measurement time series to a characteristic, a quality or a process characteristic, whose values the series records."@en,
+        "Relação de uma série temporal de medições para uma característica, qualidade ou característica de processo, cujos valores a série registra."@pt-br ;
+    iof-av:explanatoryNote "Specialises iof:isAbout. The series is about the characteristic, and reaches the plant through the bearer of the characteristic: the fluid body, the portion of fluid, the flow process or the installed artifact. It is never about the installation site."@en,
+        "Especializa iof:isAbout. A série é sobre a característica, e chega à planta pelo portador da característica: o corpo de fluido, a porção de fluido, o processo de escoamento ou o artefato instalado. Nunca é sobre o sítio de instalação."@pt-br ;
+    iof-av:firstOrderLogicAxiom "seriesAbout(x,y) → MeasurementTimeSeries(x) ∧ (Quality(y) ∨ ProcessCharacteristic(y)) ∧ isAbout(x,y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is 'series about' y then x is a 'measurement time series', y is a 'quality' or a 'process characteristic', and x 'is about' y"@en,
+        "se x é 'série sobre' y então x é uma 'série temporal de medições', y é uma 'qualidade' ou uma 'característica de processo', e x 'é sobre' y"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "Relation from a measurement time series to a characteristic, a quality or a process characteristic, whose values the series records."@en,
+        "Relação de uma série temporal de medições para uma característica, qualidade ou característica de processo, cujos valores a série registra."@pt-br .
+
+# series prescribed by
+copi:COPI_0009122 a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "series prescribed by"@en,
+        "série prescrita por"@pt-br ;
+    rdfs:subPropertyOf iof-constr:prescribedBy ;
+    rdfs:domain copi:COPI_0009102 ;
+    rdfs:range copi:COPI_0009009 ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    dcterms:source "ODP-FL v0.8: fl:indexedBySite (the range there was the functional location taken as a site)" ;
+    rdfs:comment "Relation from a measurement time series to the single functional location specification of the position that requires the measurement the series records."@en,
+        "Relação de uma série temporal de medições para a única especificação do local de instalação da posição que exige a medição que a série registra."@pt-br ;
+    iof-av:explanatoryNote "Specialises iof:prescribedBy, as copi:COPI_0009034 (specified by) does for the installation site. The specification is that of the measuring position (PT-101), not that of the position whose contents are measured (V-101): the two are linked through the characteristic and its bearer. Functional: one series answers to one position."@en,
+        "Especializa iof:prescribedBy, como copi:COPI_0009034 (especificado por) faz para o sítio de instalação. A especificação é a da posição de medição (PT-101), não a da posição cujo conteúdo é medido (V-101): as duas se ligam pela característica e pelo seu portador. Funcional: uma série responde a uma posição."@pt-br ;
+    iof-av:firstOrderLogicAxiom "seriesPrescribedBy(x,y) → MeasurementTimeSeries(x) ∧ FunctionalLocationSpecification(y) ∧ prescribedBy(x,y)" ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is 'series prescribed by' y then x is a 'measurement time series', y is a 'functional location specification', and x is 'prescribed by' y"@en,
+        "se x é 'série prescrita por' y então x é uma 'série temporal de medições', y é uma 'especificação do local de instalação', e x é 'prescrita por' y"@pt-br ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "Relation from a measurement time series to the single functional location specification of the position that requires the measurement the series records."@en,
+        "Relação de uma série temporal de medições para a única especificação do local de instalação da posição que exige a medição que a série registra."@pt-br .
+
+#==============================================================================
+# DATA PROPERTIES
+#==============================================================================
+
+# fluid body start date
+copi:COPI_0009140 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "fluid body start date"@en,
+        "data de início do corpo de fluido"@pt-br ;
+    rdfs:domain copi:COPI_0009101 ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    rdfs:comment "The time at which the site began to contain the fluid that forms the fluid body."@en,
+        "O instante em que o sítio passou a conter o fluido que forma o corpo de fluido."@pt-br ;
+    iof-av:naturalLanguageDefinition "The time at which the site began to contain the fluid that forms the fluid body."@en,
+        "O instante em que o sítio passou a conter o fluido que forma o corpo de fluido."@pt-br .
+
+# fluid body end date
+copi:COPI_0009141 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "fluid body end date"@en,
+        "data de fim do corpo de fluido"@pt-br ;
+    rdfs:domain copi:COPI_0009101 ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy copi:copi-floc-observation ;
+    rdfs:comment "The time at which the site ceased to contain fluid and the fluid body ceased to exist. No value means the fluid body still exists."@en,
+        "O instante em que o sítio deixou de conter fluido e o corpo de fluido deixou de existir. A ausência de valor indica que o corpo de fluido ainda existe."@pt-br ;
+    iof-av:usageNote "'No value means the fluid body still exists' is a closed-world reading; under OWL's open world it holds only in the application layer (e.g. SPARQL FILTER NOT EXISTS)."@en,
+        "'A ausência de valor indica que o corpo de fluido ainda existe' é leitura de mundo fechado; no mundo aberto do OWL ela vale apenas na camada de aplicação (p. ex. SPARQL FILTER NOT EXISTS)."@pt-br ;
+    iof-av:naturalLanguageDefinition "The time at which the site ceased to contain fluid and the fluid body ceased to exist. No value means the fluid body still exists."@en,
+        "O instante em que o sítio deixou de conter fluido e o corpo de fluido deixou de existir. A ausência de valor indica que o corpo de fluido ainda existe."@pt-br .
+
+#==============================================================================
+# BEARER BY MAGNITUDE (general class axioms)
+#
+# 'Observed' below is the class expression  ∃ (inverse of 'series about') . ⊤ :
+# a characteristic some measurement time series is about. The axioms constrain
+# observed characteristics only; they say nothing of a quality of copi-vocab
+# that no series is about.
+#==============================================================================
+
+# B1. An observed quality inheres in something, and only in a fluid body, a
+#     portion of fluid or a material artifact.
+#     Quality(q) ∧ ∃s seriesAbout(s,q) → ∃b(inheresIn(q,b)) ∧ ∀b(inheresIn(q,b) → FluidBody(b) ∨ PortionOfFluid(b) ∨ MaterialArtifact(b))
+[ a owl:Class ;
+    owl:intersectionOf ( obo:BFO_0000019
+        [ a owl:Restriction ; owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ; owl:someValuesFrom owl:Thing ] ) ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom [ a owl:Class ; owl:unionOf ( copi:COPI_0009101 copi:COPI_0000037 iof-constr:MaterialArtifact ) ] ],
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ;
+            owl:allValuesFrom [ a owl:Class ; owl:unionOf ( copi:COPI_0009101 copi:COPI_0000037 iof-constr:MaterialArtifact ) ] ] ] .
+
+# B2. An observed level inheres only in a fluid body.
+#     Level(q) ∧ ∃s seriesAbout(s,q) → ∀b(inheresIn(q,b) → FluidBody(b))
+[ a owl:Class ;
+    owl:intersectionOf ( copi:COPI_0000055
+        [ a owl:Restriction ; owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ; owl:someValuesFrom owl:Thing ] ) ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ; owl:allValuesFrom copi:COPI_0009101 ] ] .
+
+# B3. An observed pressure or temperature inheres only in a fluid body (that of
+#     the fluid) or in a material artifact (that of the equipment).
+#     (Pressure(q) ∨ Temperature(q)) ∧ ∃s seriesAbout(s,q) → ∀b(inheresIn(q,b) → FluidBody(b) ∨ MaterialArtifact(b))
+[ a owl:Class ;
+    owl:intersectionOf ( [ a owl:Class ; owl:unionOf ( copi:COPI_0000053 copi:COPI_0000052 ) ]
+        [ a owl:Restriction ; owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ; owl:someValuesFrom owl:Thing ] ) ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ;
+            owl:allValuesFrom [ a owl:Class ; owl:unionOf ( copi:COPI_0009101 iof-constr:MaterialArtifact ) ] ] ] .
+
+# B4. An observed composition inheres only in a portion of fluid that is part,
+#     at some time, of a fluid body.
+#     Composition(q) ∧ ∃s seriesAbout(s,q) → ∀b(inheresIn(q,b) → PortionOfFluid(b) ∧ ∃f(FluidBody(f) ∧ continuantPartOf(b,f)))
+[ a owl:Class ;
+    owl:intersectionOf ( copi:COPI_0000056
+        [ a owl:Restriction ; owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ; owl:someValuesFrom owl:Thing ] ) ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( copi:COPI_0000037
+                        [ a owl:Restriction ; owl:onProperty obo:BFO_0000176 ; owl:someValuesFrom copi:COPI_0009101 ] ) ] ] ] .
+
+# B5. The installation site bears no observed characteristic.
+#     InstallationSite(x) → ¬∃q∃s(bearerOf(x,q) ∧ seriesAbout(s,q))
+copi:COPI_0009001 rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty obo:BFO_0000196 ;
+        owl:allValuesFrom [ a owl:Class ;
+                owl:complementOf [ a owl:Restriction ;
+                        owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ;
+                        owl:someValuesFrom owl:Thing ] ] ] .
