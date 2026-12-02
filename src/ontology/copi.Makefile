@@ -122,7 +122,9 @@ floc-functions-check:
 # ----------------------------------------
 # Profile and HermiT on copi-floc, copi-floc + lifecycle and both with
 # copi-core v2; the design-phase, required-function, site-is-not-a-bearer and
-# lifecycle scenarios; the competency queries. Test ABoxes live in test/floc/,
+# lifecycle scenarios; the competency queries; the optional bridges
+# (copi-floc-observation with its alignment with SOSA and IAO,
+# copi-floc-maintenance with IOF Maintenance 202603). Test ABoxes live in test/floc/,
 # are imported by no component and appear in no release artefact. The checks
 # that need the generated component copi-floc-functions are skipped, and said
 # to be, while it has not been generated.

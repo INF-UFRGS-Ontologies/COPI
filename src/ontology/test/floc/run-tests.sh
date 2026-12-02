@@ -1,6 +1,7 @@
 #!/bin/sh
 # Regression tests of the copi-floc module (copi-floc, copi-floc-lifecycle and,
-# when it has been generated, copi-floc-functions).
+# when it has been generated, copi-floc-functions) and of its optional bridges
+# (copi-floc-observation with its alignment, copi-floc-maintenance).
 #
 # Run from src/ontology:
 #     make test-floc
@@ -193,6 +194,67 @@ else
     echo "== 9. Competency queries"
     skip "copi-floc-functions or the competency-query dataset is missing"
 fi
+
+# The optional bridges: copi-floc-observation (with its alignment with SOSA and
+# IAO) and copi-floc-maintenance (with IOF Maintenance 202603, vendor/).
+OBS=$C/copi-floc-observation.ttl
+ALIGN=$C/copi-floc-observation-alignment.ttl
+MAINT=$C/copi-floc-maintenance.ttl
+
+echo "== 10. Observation bridge"
+merge obs $OBS
+check_profile obs "copi-floc-observation"
+check_consistent obs "copi-floc-observation"
+merge obs-align $ALIGN
+check_profile obs-align "copi-floc-observation + alignment with SOSA and IAO"
+check_consistent obs-align "copi-floc-observation + alignment with SOSA and IAO"
+merge t10 $OBS $C/copi-floc-lifecycle.ttl $T/t10-observation.ttl
+check_consistent t10 "pressure, level, composition, skin temperature and flow rate; site drained and filled again; instrument replaced"
+check_rows t10 $T/t10-series-bearers.rq "label, series, characteristic and bearer: each magnitude has the bearer of its kind"
+check_no_rows t10 $T/t10-no-bearer.rq "no characteristic without a bearer"
+check_rows t10 $T/t10-instrument-at-instant.rq "the instrument that measured comes from the installation periods"
+check_rows t10 $T/t10-one-series-across-swap.rq "instrument replaced, one series only"
+check_rows t10 $T/t10-body-at-instant.rq "site drained and filled again: two fluid bodies, the same series"
+check_rows t10 $T/t10-design-phase.rq "a series and its label exist for a position with no site"
+merge t10-orphan $OBS $T/t10-observation.ttl $T/t10-bearerless.ttl
+check_consistent t10-orphan "control: characteristics left without a bearer (open world)"
+cp $T/t10-no-bearer.rq "$OUT/t10-bearerless.rq"
+cp $T/t10-bearerless.expected.csv "$OUT/t10-bearerless.expected.csv"
+check_rows t10-orphan "$OUT/t10-bearerless.rq" "control: the bearer check names the characteristics left without a bearer"
+merge t10-neg-site $OBS $T/t10-observation.ttl $T/t10-neg-site-bearer.ttl
+check_inconsistent t10-neg-site "pressure stated as a quality of the installation site"
+merge t10-neg-level $OBS $T/t10-observation.ttl $T/t10-neg-level-of-vessel.ttl
+check_inconsistent t10-neg-level "level stated as a quality of the vessel"
+merge t10-sosa $ALIGN $T/t10-observation.ttl
+check_consistent t10-sosa "observation examples with the alignment"
+check_rows t10-sosa $T/t10-sosa-view.rq "SOSA reading at an instant: observed property, feature of interest, sensor"
+check_no_rows t10-sosa $T/t10-sosa-site-not-feature.rq "no installation site is a feature of interest; the bearers are"
+merge t10-neg-foi $ALIGN $T/t10-observation.ttl $T/t10-neg-site-feature.ttl
+check_inconsistent t10-neg-foi "observation with the installation site as feature of interest"
+
+echo "== 11. Maintenance bridge"
+merge maint $MAINT
+check_profile maint "copi-floc-maintenance + IOF Maintenance 202603"
+check_consistent maint "copi-floc-maintenance + IOF Maintenance 202603"
+merge t11 $MAINT $T/t11-maintenance.ttl
+check_consistent t11 "work order and note on a position whose item is replaced"
+check_rows t11 $T/t11-item-maintained.rq "the item that received the maintenance comes from the installation periods"
+check_rows t11 $T/t11-record-position-items.rq "order and note stay on the position: item when created, item today"
+check_no_rows t11 $T/t11-nothing-asserted-on-item.rq "no participant stated or derived; records concern the specification"
+merge t11-neg $MAINT $T/t11-maintenance.ttl $T/t11-neg-order-on-site.ttl
+check_inconsistent t11-neg "work order stated to concern the installation site"
+
+echo "== 12. Bridges together, and their IDs"
+if [ -f $FUNCTIONS ]; then
+    merge bridges-all $CORE $C/copi-floc.ttl $C/copi-floc-lifecycle.ttl $FUNCTIONS $ALIGN $MAINT $T/t10-observation.ttl $T/t11-maintenance.ttl
+else
+    merge bridges-all $CORE $C/copi-floc.ttl $C/copi-floc-lifecycle.ttl $ALIGN $MAINT $T/t10-observation.ttl $T/t11-maintenance.ttl
+fi
+check_profile bridges-all "all modules, both bridges, the alignment, copi-core v2 and copi-vocab, with the examples"
+check_consistent bridges-all "all modules, both bridges, the alignment, copi-core v2 and copi-vocab, with the examples"
+if python3 $T/check_bridge_ids.py > "$OUT/bridge-ids.log" 2>&1
+then pass "bridge IDs (COPI_0009101–COPI_0009199) are in the sub-range of their kind and used nowhere else"
+else ko "bridge IDs: see $OUT/bridge-ids.log"; fi
 
 if [ $fail -eq 0 ]; then echo "All copi-floc tests passed."; else echo "copi-floc tests FAILED."; fi
 exit $fail
