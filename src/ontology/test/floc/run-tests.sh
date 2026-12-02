@@ -231,6 +231,8 @@ check_rows t10-sosa $T/t10-sosa-view.rq "SOSA reading at an instant: observed pr
 check_no_rows t10-sosa $T/t10-sosa-site-not-feature.rq "no installation site is a feature of interest; the bearers are"
 merge t10-neg-foi $ALIGN $T/t10-observation.ttl $T/t10-neg-site-feature.ttl
 check_inconsistent t10-neg-foi "observation with the installation site as feature of interest"
+merge t10-neg-foi-process $ALIGN $T/t10-observation.ttl $T/t10-neg-process-feature.ttl
+check_inconsistent t10-neg-foi-process "observation with the flow process as feature of interest"
 
 echo "== 11. Maintenance bridge"
 merge maint $MAINT
@@ -252,6 +254,9 @@ else
 fi
 check_profile bridges-all "all modules, both bridges, the alignment, copi-core v2 and copi-vocab, with the examples"
 check_consistent bridges-all "all modules, both bridges, the alignment, copi-core v2 and copi-vocab, with the examples"
+# Run here and not in section 10: that a portion of fluid is a material entity
+# is stated by copi-vocab, which the bridge declares but does not import.
+check_no_rows bridges-all $T/t10-foi-material.rq "every feature of interest is a material entity (with copi-vocab)"
 if python3 $T/check_bridge_ids.py > "$OUT/bridge-ids.log" 2>&1
 then pass "bridge IDs (COPI_0009101–COPI_0009199) are in the sub-range of their kind and used nowhere else"
 else ko "bridge IDs: see $OUT/bridge-ids.log"; fi

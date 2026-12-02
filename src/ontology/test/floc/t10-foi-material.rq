@@ -1,0 +1,31 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+# Violation query (must return no row), over the alignment with SOSA: every
+# feature of interest is a material entity. A row is returned when
+#   - something classified as a sosa:FeatureOfInterest has no type that is
+#     bfo:material entity (BFO_0000040) or a subclass of it other than
+#     sosa:FeatureOfInterest itself (which axiom A7 puts under material
+#     entity: the feature must be material by what it is, not by A7), or
+#   - the control fails: nothing at all is classified as a feature of interest
+#     (the first branch would then prove nothing).
+SELECT ?x ?problem WHERE {
+  {
+    ?x rdf:type sosa:FeatureOfInterest .
+    FILTER NOT EXISTS {
+      ?x rdf:type ?t .
+      FILTER (?t != sosa:FeatureOfInterest)
+      ?t rdfs:subClassOf* obo:BFO_0000040 .
+    }
+    BIND ("feature of interest that is not a material entity" AS ?problem)
+  } UNION {
+    FILTER NOT EXISTS { ?y rdf:type sosa:FeatureOfInterest }
+    BIND (ex:none AS ?x)
+    BIND ("control failed: no feature of interest classified" AS ?problem)
+  }
+}

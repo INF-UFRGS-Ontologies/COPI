@@ -8,18 +8,21 @@ PREFIX sosa: <http://www.w3.org/ns/sosa/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 # The observation bridge read in SOSA, for a series at an instant: observed
-# property (the characteristic), feature of interest (the bearer of the
-# characteristic that existed at the instant) and sensor (the artifact
+# property (the characteristic), feature of interest (the material entity that
+# existed at the instant: the bearer of the quality or, for flow rate, the
+# fluid body that participates in the flow process) and sensor (the artifact
 # installed, at the instant, at the site of the measuring position). None of
 # the three is asserted with a SOSA property; the feature of interest is never
-# an installation site.
-# A bearer with no dates (a portion of fluid, an artifact, a process) is taken
-# to exist at the instant; a fluid body is filtered by its start and end dates.
+# an installation site and never a process.
+# A feature with no dates (a portion of fluid, an artifact) is taken to exist
+# at the instant; a fluid body is filtered by its start and end dates.
 SELECT ?instant ?label ?observedProperty ?featureOfInterest ?sensor WHERE {
   VALUES ?instant { "2026-02-01T00:00:00"^^xsd:dateTime "2026-07-01T00:00:00"^^xsd:dateTime }
   ?tagLabel rdf:type copi:COPI_0009103 ; rdfs:label ?label ; iof-constr:designates ?series .
   ?series copi:COPI_0009122 ?specification ; copi:COPI_0009121 ?c .
-  { ?c obo:BFO_0000197 ?b } UNION { ?c iof-constr:processCharacteristicOf ?b }
+  { ?c obo:BFO_0000197 ?b }
+  UNION { ?c iof-constr:processCharacteristicOf ?process .
+          ?process obo:BFO_0000057 ?b . ?b rdf:type copi:COPI_0009101 }
   # the fluid body that dates the bearer: the bearer itself, or the body a portion is part of
   OPTIONAL {
     { ?b rdf:type copi:COPI_0009101 . BIND (?b AS ?body) }

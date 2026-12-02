@@ -1,10 +1,10 @@
 instant,label,observedProperty,featureOfInterest,sensor
-2026-02-01T00:00:00,TEP3.L104.FT104.PV,flow-rate-1,flow-1,flow-transmitter
+2026-02-01T00:00:00,TEP3.L104.FT104.PV,flow-rate-1,body-line,flow-transmitter
 2026-02-01T00:00:00,TEP3.V101.AT101.PV,composition-1,portion-1,analyser
 2026-02-01T00:00:00,TEP3.V101.LT101.PV,level-1,body-1,level-transmitter
 2026-02-01T00:00:00,TEP3.V101.PT101.PV,pressure-1,body-1,transmitter-A
 2026-02-01T00:00:00,TEP3.V101.TT101.PV,skin-temperature,vessel-1,thermocouple
-2026-07-01T00:00:00,TEP3.L104.FT104.PV,flow-rate-1,flow-1,flow-transmitter
+2026-07-01T00:00:00,TEP3.L104.FT104.PV,flow-rate-1,body-line,flow-transmitter
 2026-07-01T00:00:00,TEP3.V101.AT101.PV,composition-2,portion-2,analyser
 2026-07-01T00:00:00,TEP3.V101.LT101.PV,level-2,body-2,level-transmitter
 2026-07-01T00:00:00,TEP3.V101.PT101.PV,pressure-2,body-2,transmitter-B

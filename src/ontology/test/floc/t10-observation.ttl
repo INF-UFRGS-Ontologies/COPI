@@ -15,7 +15,8 @@
 #   AT-101    composition in vessel V-101       portion of fluid, part of the body
 #   TT-101    skin temperature of the vessel    the vessel (installed artifact)
 #   FT-104    flow rate in line L-104           flow process that occurs in the
-#                                               site of L-104
+#                                               site of L-104; the fluid body
+#                                               of the line participates in it
 #   PT-201    pressure, design phase            (no site, no characteristic yet)
 #
 # Things that happen:
@@ -114,8 +115,9 @@ ex:body-line a owl:NamedIndividual, copi:COPI_0009101 ;
 ex:portion-1 a owl:NamedIndividual, copi:COPI_0000037 ; obo:BFO_0000176 ex:body-1 .
 ex:portion-2 a owl:NamedIndividual, copi:COPI_0000037 ; obo:BFO_0000176 ex:body-2 .
 
-# the flow process in the line
-ex:flow-1 a owl:NamedIndividual, obo:BFO_0000015 ; obo:BFO_0000066 ex:site-L-104 .
+# the flow process in the line; the fluid body of the line participates in it
+ex:flow-1 a owl:NamedIndividual, obo:BFO_0000015 ; obo:BFO_0000066 ex:site-L-104 ;
+    obo:BFO_0000057 ex:body-line .
 
 # --- characteristics, each with its bearer -------------------------------------
 ex:pressure-1 a owl:NamedIndividual, copi:COPI_0000053 ; obo:BFO_0000197 ex:body-1 .
