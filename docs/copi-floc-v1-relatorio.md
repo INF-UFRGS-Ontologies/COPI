@@ -194,8 +194,14 @@ A consulta "tag de um artefato num instante" está em `src/ontology/test/floc/t7
 
 **Miúdos.** `COPI_0009025` é "designated by tag" / "designada por tag". `owl:versionIRI`: `releases/2026-12-01/copi-floc`, e o mesmo padrão em copi-floc-lifecycle e copi-floc-functions, que não tinham. Segui a convenção de data dos outros componentes (`releases/AAAA-MM-DD/…`), não o número da versão; o `versionInfo` continua "1.0.0-rc.1". Se a intenção era o número no IRI, é uma troca de três linhas.
 
-## 12. Verificado × inferido
+## 12. Pontes opcionais (2026-12-02)
+
+Depois do rc.1 entraram duas pontes opcionais, que nenhum módulo do rc.1 importa: `copi-floc-observation` (com o arquivo de alinhamento `copi-floc-observation-alignment`, SOSA e IAO) e `copi-floc-maintenance` (com a IOF Maintenance 202603 em `vendor/`). IDs no bloco novo `COPI_0009101–COPI_0009199` (`ID-RANGES.md`). A suíte ganhou as seções 10 (observação), 11 (manutenção) e 12 (tudo junto e IDs das pontes), e o mapa SSSOM passou a apontar os termos de observação e de manutenção do ODP v0.8 para as pontes. Termos criados, o que foi reusado, verificações e pontos para leitura do autor estão em `docs/copi-floc-pontes-relatorio.md`.
+
+Com a cópia local da IOF Maintenance, um item que a seção seguinte dava como não conferido passou a verificado: `MaintenanceState ⊑ MaterialState`, definido como estado do item ("stasis … of the participating item"), como a nota do `position status period` afirma.
+
+## 13. Verificado × inferido
 
 **Verificado** (rodado ou lido): os resultados da seção 4; domínios e imagens de `prescribedBy`, `designates` (funcional), `requirementSatisfiedBy`, `has participant`; `iof:MaterialState ⊑ bfo:process`; `PhysicalLocationIdentifier ≡ Identifier ⊓ designates some Site`; a frase atribuída à ISO 14224 aparece neste repositório só em `feat/copi-floc-module` (`copi-floc.ttl`, `docs/copi-floc.html`) e em `src/ontology/tmp/reasoned-copi.owl`, e no repositório vizinho em `ODP-FunctionalLocations/functional-location.ttl:516`, `odp-fl-public-v0.7.ttl:537`, `docs/ontology.ttl` e `docs/ontology.owl`.
 
-**Inferido ou tomado do pedido, não conferido:** que a ISO 14224:2016 define "tag number" em 3.91 com a nota 3; o que a ontologia de manutenção do IOF chama de "maintenance state" (não há cópia local); que a especificação de um sítio passa a ser `DirectiveInformationContentEntity` (decorre do axioma do IOF, não consultei); o comportamento do alvo `make test-floc` dentro do contêiner ODK e do alvo `guards` com o copi-floc registrado.
+**Inferido ou tomado do pedido, não conferido:** que a ISO 14224:2016 define "tag number" em 3.91 com a nota 3; que a especificação de um sítio passa a ser `DirectiveInformationContentEntity` (decorre do axioma do IOF, não consultei); o comportamento do alvo `make test-floc` dentro do contêiner ODK e do alvo `guards` com o copi-floc registrado.
