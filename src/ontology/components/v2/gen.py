@@ -82,6 +82,37 @@ def annotate(key, en, nld=None, sfd=None, note=None, adapted=None, primitive=Tru
     for sr in srcs: w(f'    dcterms:source "{esc(sr)}" ;')
     w(f"    rdfs:isDefinedBy copi:copi-core ;")
 
+# Correspondents of Table 5 of Hirtz et al. (NIST TN 1447): the words the Functional Basis lists
+# beside each function term "as an aid for mapping from terms that are not in the reconciled
+# function set". They are alternative labels of the function class, each with its source; a
+# correspondent points to a candidate function and is not evidence that a term has it. The table
+# repeats some words under more than one term (allow, capture, constrain, emit, interrupt,
+# isolate, locate, move): those are alternative labels of every class that lists them.
+# The table itself (hirtz-correspondents.csv, as pdftotext -layout reads it from the PDF of the note) is
+# not kept in this repository: it is read from the COPIeditor repository, where it is versioned under
+# eval/round-odr027-2026-12-01/recovery/hirtz/. COPI_HIRTZ_CORRESPONDENTS names another copy; the
+# default is a COPIeditor checkout beside this repository. Without the table the file cannot be
+# regenerated; the alternative labels already in copi-core-v2.ttl do not depend on it.
+import csv as _csv
+CORR_SOURCE = "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents"
+CORR_SHA256 = "6f364e2b1d205a7171e34d9d10dd22cdb89f2c3d0963c1a0faef58b7cdeb1424"
+CORR_FILE = os.environ.get("COPI_HIRTZ_CORRESPONDENTS") or os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "COPIeditor", "eval",
+    "round-odr027-2026-12-01", "recovery", "hirtz", "hirtz-correspondents.csv"))
+if not os.path.isfile(CORR_FILE):
+    sys.exit(f"gen.py: the table of correspondents is not at {CORR_FILE}; set COPI_HIRTZ_CORRESPONDENTS "
+             "(COPIeditor, eval/round-odr027-2026-12-01/recovery/hirtz/hirtz-correspondents.csv)")
+import hashlib as _hashlib
+with open(CORR_FILE, "rb") as _fb:
+    if _hashlib.sha256(_fb.read()).hexdigest() != CORR_SHA256:
+        sys.exit(f"gen.py: {CORR_FILE} is not the table the alternative labels were generated from (sha256 differs)")
+CORR = {}
+with open(CORR_FILE, encoding="utf-8") as _fh:
+    for _r in _csv.DictReader(_fh):
+        _path = "Function/" + "/".join(x for x in dict.fromkeys((_r["primary"], _r["secondary"], _r["tertiary"])) if x)
+        CORR[_path] = [x.strip().lower() for x in _r["correspondents"].split(",") if x.strip()]
+CORR_USED = set()
+
 def cls(key, en, pt, supers=(), equiv=None, nld=None, sfd=None, note=None, adapted=None, primitive=True, source="ODR-024", close=None, related=None, extra=(), fb=None):
     iri = ids.get(key) or nid(key)
     w(f"{iri} a owl:Class ;")
@@ -90,10 +121,17 @@ def cls(key, en, pt, supers=(), equiv=None, nld=None, sfd=None, note=None, adapt
     if equiv: w(f"    owl:equivalentClass {equiv} ;")
     if close: w(f"    skos:closeMatch {close} ;")
     if fb: w(f'    {FBTERM} "{fb}" ;')
+    corr = CORR.get(fb, [])
+    if corr:
+        CORR_USED.add(fb)
+        w("    skos:altLabel " + " , ".join(f'"{esc(c)}"@en' for c in corr) + " ;")
     if related: w(f"    skos:relatedMatch {related} ;")
     for e in extra: w(f"    {e} ;")
     annotate(key, en, nld=nld, sfd=sfd, note=note, adapted=adapted, primitive=primitive, source=source)
     OUT[-1] = OUT[-1].rstrip(" ;") + " ."
+    for c in corr:
+        w(f'[] a owl:Axiom ; owl:annotatedSource {iri} ; owl:annotatedProperty skos:altLabel ; '
+          f'owl:annotatedTarget "{esc(c)}"@en ; dcterms:source "{esc(CORR_SOURCE)}" .')
     w()
     return iri
 
@@ -441,6 +479,7 @@ for iri,path in [(PORTION_GAS,"Flow/Material/Gas"),(PORTION_LIQ,"Flow/Material/L
     w(f'{iri} {FBTERM} "{path}" .')
 w()
 
+assert CORR_USED == set(CORR), sorted(set(CORR) - CORR_USED)      # every row of Table 5 found its class
 print("\n".join(OUT))
 import sys
 if MISSING:
