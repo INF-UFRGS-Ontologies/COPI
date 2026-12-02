@@ -7,7 +7,7 @@
 #mapping_set_id: https://www.inf.ufrgs.br/ontologies/copi/copi-floc-odp-map.sssom.tsv
 #mapping_set_title: COPI-FLOC to ODP-FL v0.8 term correspondence
 #mapping_set_version: 1.0.0-rc.1
-#mapping_date: 2026-12-01
+#mapping_date: 2026-12-02
 #license: https://creativecommons.org/licenses/by/4.0/
 #subject_source: https://www.inf.ufrgs.br/ontologies/odp/functional-location/0.8
 #object_source: https://www.inf.ufrgs.br/ontologies/copi/copi-floc
@@ -22,7 +22,10 @@
 #  continues but whose kind changed (a site class that is now a specification
 #  class, a parthood that is now a functional decomposition). A row whose
 #  object is sssom:NoTermFound states that the module has no counterpart, and
-#  its comment says why: RETIRED, OUTSIDE THE MODULE, or LEFT FOR a bridge.
+#  its comment says why: RETIRED, OUTSIDE THE MODULE, or not carried over to a
+#  bridge. The terms the pattern had for observations and for maintenance are
+#  mapped to the optional bridges copi-floc-observation and
+#  copi-floc-maintenance (block COPI_0009101–COPI_0009199).
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	comment
 https://www.inf.ufrgs.br/ontologies/odp/functional-location#FunctionalLocation	FunctionalLocation	skos:closeMatch	https://www.inf.ufrgs.br/ontologies/copi/COPI_0009001	installation site	semapv:ManualMappingCuration	same class under a new label: the physical place. The hierarchy and the identifiers moved to the specification
 https://www.inf.ufrgs.br/ontologies/odp/functional-location#FunctionalLocation	FunctionalLocation	skos:relatedMatch	https://www.inf.ufrgs.br/ontologies/copi/COPI_0009009	functional location specification	semapv:ManualMappingCuration	the other sense of 'functional location': the register entry that the code and the tag designate
@@ -61,12 +64,12 @@ https://www.inf.ufrgs.br/ontologies/odp/functional-location#GasLiquidSeparationF
 https://www.inf.ufrgs.br/ontologies/odp/functional-location#FlowRegulationFunction	FlowRegulationFunction	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	OUTSIDE THE MODULE: function classes belong to copi-core (v2); copi-floc-functions types a specification by them, it does not define them
 https://www.inf.ufrgs.br/ontologies/odp/functional-location#PressureSensingFunction	PressureSensingFunction	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	OUTSIDE THE MODULE: function classes belong to copi-core (v2); copi-floc-functions types a specification by them, it does not define them
 https://www.inf.ufrgs.br/ontologies/odp/functional-location#hostedBy	hostedBy	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	OUTSIDE THE MODULE: left to copi-core / copi-vocab, as in the 0.1.0 draft
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#TimeStampedMeasuredDataset	TimeStampedMeasuredDataset	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE OBSERVATION BRIDGE (copi-floc-sosa), not created yet
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#indexedBySite	indexedBySite	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE OBSERVATION BRIDGE (copi-floc-sosa), not created yet
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#hasSeriesLabel	hasSeriesLabel	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE OBSERVATION BRIDGE (copi-floc-sosa), not created yet
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#storedAt	storedAt	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE OBSERVATION BRIDGE (copi-floc-sosa), not created yet
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#MaintenanceNote	MaintenanceNote	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE MAINTENANCE BRIDGE, not created yet
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#noteText	noteText	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE MAINTENANCE BRIDGE, not created yet
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#noteTimestamp	noteTimestamp	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE MAINTENANCE BRIDGE, not created yet
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#performedAt	performedAt	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE MAINTENANCE BRIDGE, not created yet
-https://www.inf.ufrgs.br/ontologies/odp/functional-location#performedAtLocation	performedAtLocation	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	LEFT FOR THE MAINTENANCE BRIDGE, not created yet
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#TimeStampedMeasuredDataset	TimeStampedMeasuredDataset	skos:closeMatch	https://www.inf.ufrgs.br/ontologies/copi/COPI_0009102	measurement time series	semapv:ManualMappingCuration	OBSERVATION BRIDGE (copi-floc-observation): re-parented from IAO data item to iof:InformationContentEntity; the series is prescribed by the specification and is about a characteristic, not indexed by the site
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#indexedBySite	indexedBySite	skos:relatedMatch	https://www.inf.ufrgs.br/ontologies/copi/COPI_0009122	series prescribed by	semapv:ManualMappingCuration	OBSERVATION BRIDGE (copi-floc-observation): the range moved from the functional location taken as a site to the functional location specification (COPI_0009009); sub-property of iof:prescribedBy
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#hasSeriesLabel	hasSeriesLabel	skos:relatedMatch	https://www.inf.ufrgs.br/ontologies/copi/COPI_0009103	historian tag label	semapv:ManualMappingCuration	OBSERVATION BRIDGE (copi-floc-observation): the data property became a class of identifier that designates the series through iof:designates
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#storedAt	storedAt	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	OBSERVATION BRIDGE (copi-floc-observation): not carried over; where the historian stores the values is outside the bridge
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#MaintenanceNote	MaintenanceNote	skos:closeMatch	https://www.inf.ufrgs.br/ontologies/copi/COPI_0009151	maintenance note	semapv:ManualMappingCuration	MAINTENANCE BRIDGE (copi-floc-maintenance): re-parented from IAO data item to iof:InformationContentEntity; concerns the specification
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#noteText	noteText	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	MAINTENANCE BRIDGE (copi-floc-maintenance): not carried over; the text of a note is not modelled
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#noteTimestamp	noteTimestamp	skos:closeMatch	https://www.inf.ufrgs.br/ontologies/copi/COPI_0009192	record creation date	semapv:ManualMappingCuration	MAINTENANCE BRIDGE (copi-floc-maintenance): the domain was widened to the maintenance work order record of IOF Maintenance
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#performedAt	performedAt	skos:closeMatch	https://www.inf.ufrgs.br/ontologies/copi/COPI_0009170	concerns position	semapv:ManualMappingCuration	MAINTENANCE BRIDGE (copi-floc-maintenance): the range moved from the functional location taken as a site to the functional location specification; the domain was widened to the maintenance work order record; sub-property of iof:isAbout
+https://www.inf.ufrgs.br/ontologies/odp/functional-location#performedAtLocation	performedAtLocation	skos:relatedMatch	http://purl.obolibrary.org/obo/BFO_0000066	occurs in	semapv:ManualMappingCuration	MAINTENANCE BRIDGE (copi-floc-maintenance): no term of its own; a maintenance activity occurs in (BFO 2020) the installation site (COPI_0009001)
