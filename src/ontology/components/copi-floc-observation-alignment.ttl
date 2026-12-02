@@ -31,8 +31,8 @@
 #                             body, the portion of fluid or the installed
 #                             artifact. For flow rate, whose bearer is a
 #                             process, the fluid body that participates in the
-#                             flow process. NEVER the installation site, and
-#                             never a process.
+#                             flow process. NEVER the installation site (an
+#                             axiom); always material (a query).
 #   sosa:observedProperty     the characteristic ('series about', COPI_0009121).
 #   sosa:ObservableProperty
 #   sosa:madeBySensor         not asserted: the artifact whose installation
@@ -62,8 +62,8 @@ copi:copi-floc-observation-alignment a owl:Ontology ;
     dcterms:modified "2026-12-02"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
-    rdfs:comment "Alignment of copi-floc-observation with SOSA (2017) and IAO. The feature of interest of an observation is a material entity: the bearer of the observed quality (the fluid body, the portion of fluid, the installed artifact) and, for flow rate, the fluid body that participates in the flow process; never the installation site and never a process; the observed property is the characteristic; the sensor is the instrument installed at the measuring position at the time, obtained by query. It imports copi-floc-observation only: the SOSA and IAO terms it uses are declared, not imported."@en,
-        "Alinhamento do copi-floc-observation com SOSA (2017) e IAO. A feição de interesse de uma observação é uma entidade material: o portador da qualidade observada (o corpo de fluido, a porção de fluido, o artefato instalado) e, para a vazão, o corpo de fluido que participa do processo de escoamento; nunca o sítio de instalação e nunca um processo; a propriedade observada é a característica; o sensor é o instrumento instalado na posição de medição naquele tempo, obtido por consulta. Importa apenas o copi-floc-observation: os termos de SOSA e IAO que usa são declarados, não importados."@pt-br ;
+    rdfs:comment "Alignment of copi-floc-observation with SOSA (2017) and IAO. The feature of interest of an observation is a material entity: the bearer of the observed quality (the fluid body, the portion of fluid, the installed artifact) and, for flow rate, the fluid body that participates in the flow process; never the installation site (that it is always material is checked by query, not stated); the observed property is the characteristic; the sensor is the instrument installed at the measuring position at the time, obtained by query. It imports copi-floc-observation only: the SOSA and IAO terms it uses are declared, not imported."@en,
+        "Alinhamento do copi-floc-observation com SOSA (2017) e IAO. A feição de interesse de uma observação é uma entidade material: o portador da qualidade observada (o corpo de fluido, a porção de fluido, o artefato instalado) e, para a vazão, o corpo de fluido que participa do processo de escoamento; nunca o sítio de instalação (que ela é sempre material é verificado por consulta, não afirmado); a propriedade observada é a característica; o sensor é o instrumento instalado na posição de medição naquele tempo, obtido por consulta. Importa apenas o copi-floc-observation: os termos de SOSA e IAO que usa são declarados, não importados."@pt-br ;
     iof-av:maturity iof-ind:Provisional .
 
 #==============================================================================
@@ -140,11 +140,9 @@ copi:COPI_0009121 rdfs:subPropertyOf obo:IAO_0000136 .
                                     owl:someValuesFrom owl:Thing ] ) ] ] ] ) ;
     rdfs:subClassOf sosa:FeatureOfInterest ] .
 
-# A7. Every feature of interest is a material entity (so never a process, a
-#     site or a characteristic). This restricts sosa:FeatureOfInterest for
-#     whoever loads this alignment; SOSA itself leaves the class open.
-#     FeatureOfInterest(x) → MaterialEntity(x)
-sosa:FeatureOfInterest rdfs:subClassOf obo:BFO_0000040 .
+# That every feature of interest is a material entity is not an axiom of this
+# alignment (SOSA leaves the class open): it is checked by the closed-world
+# query test/floc/t10-foi-material.rq.
 
 #==============================================================================
 # MAPPING ANNOTATIONS (no logical force)
