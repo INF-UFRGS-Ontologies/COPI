@@ -78,8 +78,8 @@ A vazão já nasce com portador pelo axioma da própria classe (`COPI_0009104`).
 | SOSA / IAO | Na ponte | Como |
 |---|---|---|
 | `sosa:Observation` | um ato de medir (`iof:MeasurementProcess`) cujo resultado é um valor da série | só anotação (`skos:closeMatch`); a ponte não instancia valores, logo não instancia observações |
-| `sosa:hasFeatureOfInterest`, `sosa:FeatureOfInterest` | o portador da característica: corpo de fluido, porção de fluido ou artefato instalado | A4: quem porta qualidade observada é `FeatureOfInterest` |
-| o sítio | **nunca** é feição de interesse | A1: `installation site ⊑ ¬FeatureOfInterest ⊓ ¬∃hasFeatureOfInterest⁻.⊤` |
+| `sosa:hasFeatureOfInterest`, `sosa:FeatureOfInterest` | uma entidade material: o portador da qualidade (corpo de fluido, porção de fluido ou artefato instalado); para a vazão, o corpo de fluido que participa do processo de escoamento | A4: quem porta qualidade observada é `FeatureOfInterest`; A6: o `fluid body` que participa de um processo cuja característica de vazão é observada é `FeatureOfInterest`; A7: `FeatureOfInterest ⊑ bfo:material entity` |
+| o sítio | **nunca** é feição de interesse (nem um processo, por A7) | A1: `installation site ⊑ ¬FeatureOfInterest ⊓ ¬∃hasFeatureOfInterest⁻.⊤` |
 | `sosa:observedProperty`, `sosa:ObservableProperty` | a característica (`series about`) | A3: característica observada é `ObservableProperty` |
 | `sosa:madeBySensor`, `sosa:Sensor` | o instrumento instalado na posição de medição naquele instante | não afirmado; consulta `t10-sosa-view.rq` |
 | `IAO_0000584` | `measurement time series` | A5: subclasse |
@@ -89,7 +89,7 @@ Feição de interesse e sensor dependem do instante da observação; por isso sa
 
 ## 4. Verificação
 
-Suíte inteira rodada offline (`make test-floc`, aqui pelo `run-tests.sh` com proxy inválido para garantir que nada sai à rede): **71 de 71 verificações PASS, nenhuma falha, nenhuma pulada** (eram 42 antes das pontes; 29 são novas). As seções 1 a 9 são as do rc.1 e continuam passando; as seções 10 a 12 são novas.
+Suíte inteira rodada offline (`make test-floc`, aqui pelo `run-tests.sh` com proxy inválido para garantir que nada sai à rede): **73 de 73 verificações PASS, nenhuma falha, nenhuma pulada** (eram 42 antes das pontes; 29 vieram com as pontes e 2 com os ajustes da seção 8). As seções 1 a 9 são as do rc.1 e continuam passando; as seções 10 a 12 são novas.
 
 ### 4.1 Ponte de observação (seção 10, `test/floc/t10-*`)
 
@@ -117,6 +117,8 @@ Um vaso (V-101) e uma linha (L-104), seis posições de medição, seis séries.
 | Negativo: nível afirmado como qualidade do vaso | inconsistente, como esperado |
 | Alinhamento: exemplos consistentes; `t10-sosa-view.rq` (10 linhas em dois instantes); nenhum sítio é `FeatureOfInterest` e os portadores são (com controle) | PASS (3) |
 | Negativo: observação com o sítio como feição de interesse | inconsistente, como esperado |
+| Negativo: observação com o processo de escoamento como feição de interesse (`t10-neg-process-feature.ttl`) | inconsistente, como esperado |
+| **Toda feição de interesse é material**: `t10-foi-material.rq`, consulta de violação com controle, rodada na seção 12 da suíte (com o copi-vocab; ver seção 8) | PASS |
 
 **Um defeito encontrado pelo controle, na consulta e não no modelo.** Na primeira execução, `t10-no-bearer.rq` não apontou a pressão sem portador. O ramo "qualidade sem portador" só tinha `FILTER NOT EXISTS`, e em SPARQL um filtro só enxerga as variáveis ligadas no seu próprio grupo: sem o padrão `?s series about ?c` repetido dentro do ramo, o filtro nunca passava. Ou seja, a verificação "nenhuma característica sem portador" estava cega nesse ramo, e passava nos exemplos bons por isso. Repeti o padrão dentro do ramo; o controle agora aponta as duas características órfãs. O resultado que contrariou o esperado era da consulta; nenhum axioma foi mudado por causa dele.
 
@@ -155,7 +157,7 @@ O modelo veio do seu pedido. Os pontos abaixo são onde precisei escolher algo q
 6. **Composição e tempo.** "Parte do corpo no tempo da observação": o `has continuant part` do BFO 2020 em OWL lê-se "em algum tempo", e a ponte não registra quando a porção é parte do corpo. No exemplo, a porção é a amostra do analisador. Se a hora da amostra precisar entrar no modelo, falta um termo.
 7. **A série se liga à especificação da posição de medição** (PT-101), não à da posição medida (V-101). As duas se encontram pela característica e seu portador. Foi como li "a especificação prescreve a medição".
 8. **Rótulo do historiador** usa `iof:designates` direto, sem propriedade própria (no copi-floc, código e tag têm propriedades próprias).
-9. **SOSA.** (a) O SOSA de 2017 não tem classe de coleção de observações; a série fica sem contraparte em SOSA e ganha a de IAO. (b) Para a vazão, o portador é um processo, e você pediu "feição de interesse = o portador material". Não pus axioma que faça do processo uma feição de interesse; a consulta `t10-sosa-view.rq` devolve o processo nessa coluna, por ser o portador. Se a feição da vazão tiver de ser material, o candidato é o corpo de fluido da linha, e aí falta afirmar que ele participa do escoamento.
+9. **SOSA.** (a) O SOSA de 2017 não tem classe de coleção de observações; a série fica sem contraparte em SOSA e ganha a de IAO. (b) **Resolvido na seção 8**: a feição de interesse da vazão é o corpo de fluido que participa do escoamento. O texto original deste ponto era: Para a vazão, o portador é um processo, e você pediu "feição de interesse = o portador material". Não pus axioma que faça do processo uma feição de interesse; a consulta `t10-sosa-view.rq` devolve o processo nessa coluna, por ser o portador. Se a feição da vazão tiver de ser material, o candidato é o corpo de fluido da linha, e aí falta afirmar que ele participa do escoamento.
 10. **Nota de manutenção.** Rótulo "maintenance note", com "maintenance notification" como alternativo; a definição cobre condição encontrada, pedido e trabalho feito (o ODP v0.8 a definia só como registro textual do trabalho). Confirme se é essa a extensão que você quer.
 11. **Três propriedades de dados na manutenção, que você não pediu.** Sem data na atividade não há como ler o item dos períodos de instalação, e nem a IOF Maintenance nem o IOF Core declaram propriedade de dados. A data de criação do registro serve ao exemplo da ordem aberta antes da troca.
 12. **"A atividade ocorre no sítio" não é axioma.** Restringir `MaintenanceActivity` seria mexer numa classe da IOF, e manutenção em oficina não ocorre em sítio de instalação. É padrão de uso, descrito na nota de `concerns position` e exercitado no teste.
@@ -189,3 +191,28 @@ O modelo veio do seu pedido. Os pontos abaixo são onde precisei escolher algo q
 - As pontes não entraram em `copi-edit.owl`, `copi-odk.yaml`, nos alvos de publicação nem no deploy; `docs/copi-floc.html` não foi regenerado.
 - O alocador do COPIeditor continua sem conhecer 9001–9099, 9101–9199 e 10000–19999 (item que já estava aberto; o `ID-RANGES.md` agora cita o bloco novo).
 - Nada do tep3: a fase 2 fica para o seu próximo pedido.
+
+## 8. Ajustes depois da sua leitura (2026-12-02)
+
+Dois ajustes pedidos; as demais escolhas da seção 5 ficaram como estavam. O copi-vocab não foi editado. Nenhum termo COPI novo, nenhum ID novo.
+
+**1. Vazão: a feição de interesse é o corpo de fluido que participa do escoamento.** A propriedade observada continua sendo a característica de vazão do processo (A3, sem mudança).
+
+- Alinhamento (`copi-floc-observation-alignment.ttl`), dois axiomas novos:
+  - A6: `fluid body ⊓ ∃has participant⁻.(∃processCharacteristicOf⁻.(flow rate characteristic ⊓ ∃series about⁻.⊤)) ⊑ sosa:FeatureOfInterest`.
+  - A7: `sosa:FeatureOfInterest ⊑ bfo:material entity`.
+- Exemplo (`t10-observation.ttl`): `flow-1 has participant body-line` (o corpo de fluido da linha L-104, que já existia no exemplo).
+- Consulta (`t10-sosa-view.rq`): para a vazão, a coluna da feição de interesse devolve o corpo de fluido que participa do processo; antes devolvia o processo. Esperado: `flow-rate-1, body-line` nos dois instantes.
+- `t10-sosa-site-not-feature.rq`: ganhou o ramo "processo classificado como feição de interesse" e `body-line` no controle.
+- Verificações novas: o negativo do processo como feição de interesse (inconsistente por A7 e pela disjunção continuante/ocorrente do BFO) e a consulta `t10-foi-material.rq`.
+
+**2. Nota de escopo na característica de vazão** (`COPI_0009104`, `skos:scopeNote`, en e pt-br): "Each observation is about the temporal part of the flow in the observed interval." / "Cada observação é sobre a parte temporal do escoamento no intervalo observado."
+
+**Para a sua decisão:**
+
+- **A7 é um axioma, não só uma consulta.** Li "verificação de que toda feição de interesse é material" como algo que o HermiT faça valer, no padrão de A1. Ele restringe `sosa:FeatureOfInterest` para quem carregar o alinhamento; o SOSA deixa a classe aberta. Se você queria só a consulta, basta remover A7; o negativo do processo deixaria então de ser inconsistente.
+- **A participação do corpo de fluido no escoamento só está no exemplo.** Não pus axioma na ponte que obrigue todo processo com característica de vazão a ter um corpo de fluido como participante. Sem a asserção `has participant`, a vazão fica sem feição de interesse na leitura SOSA, e nenhuma verificação acusa.
+- **A ponte sozinha não diz que porção de fluido é material.** Na primeira execução, `t10-foi-material.rq` rodava sobre a ponte com o alinhamento e apontou `portion-1` e `portion-2`: a ponte declara `portion of fluid` (`COPI_0000037`) sem importar o copi-vocab, e é o vocab que a põe sob `material entity`. A consulta exige que a feição seja material pelo que ela é, sem contar a classificação que A7 dá. Não acrescentei axioma: movi a verificação para a seção 12 da suíte, onde o vocab é carregado, e lá ela passa. Se a ponte tiver de garantir isso sozinha, falta `portion of fluid ⊑ material entity` na ponte ou a importação do vocab.
+- **Nota de escopo e nota de uso.** A nota de uso de `COPI_0009104` continua dizendo que a característica sobre a qual a série é, é a vazão do processo tomado como um todo; a nota de escopo nova diz que cada observação é sobre a parte temporal. Leio as duas como compatíveis (série × observação), mas a parte temporal não é instanciada nem axiomatizada: fica só na nota.
+
+**Verificado:** suíte inteira offline, 73 de 73; os dois resultados novos; a falha da primeira execução e a sua causa (a mesma consulta, rodada à mão sobre o grafo com o vocab, sem linhas). **Inferido:** que A7 como axioma é o que você quis por "verificação".

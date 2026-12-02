@@ -198,6 +198,8 @@ A consulta "tag de um artefato num instante" está em `src/ontology/test/floc/t7
 
 Depois do rc.1 entraram duas pontes opcionais, que nenhum módulo do rc.1 importa: `copi-floc-observation` (com o arquivo de alinhamento `copi-floc-observation-alignment`, SOSA e IAO) e `copi-floc-maintenance` (com a IOF Maintenance 202603 em `vendor/`). IDs no bloco novo `COPI_0009101–COPI_0009199` (`ID-RANGES.md`). A suíte ganhou as seções 10 (observação), 11 (manutenção) e 12 (tudo junto e IDs das pontes), e o mapa SSSOM passou a apontar os termos de observação e de manutenção do ODP v0.8 para as pontes. Termos criados, o que foi reusado, verificações e pontos para leitura do autor estão em `docs/copi-floc-pontes-relatorio.md`.
 
+Ajuste posterior, no mesmo dia: na leitura SOSA a feição de interesse da vazão passou a ser o corpo de fluido que participa do escoamento, toda feição de interesse é entidade material, e a característica de vazão ganhou nota de escopo (seção 8 do relatório das pontes; suíte em 73 verificações).
+
 Com a cópia local da IOF Maintenance, um item que a seção seguinte dava como não conferido passou a verificado: `MaintenanceState ⊑ MaterialState`, definido como estado do item ("stasis … of the participating item"), como a nota do `position status period` afirma.
 
 ## 13. Verificado × inferido
