@@ -1,0 +1,133 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iof-av: <https://spec.industrialontologies.org/ontology/annotation/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix iof-ind: <https://spec.industrialontologies.org/ontology/individual/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#==============================================================================
+# COPI-FLOC-OBSERVATION-ALIGNMENT — the observation bridge read in SOSA and IAO
+#
+# Separate file: imports copi-floc-observation. It imports neither SOSA nor
+# IAO; the few terms of theirs used in axioms are declared here. It creates no
+# COPI term.
+#
+# Correspondence (SOSA of 2017, http://www.w3.org/ns/sosa/):
+#
+#   sosa:Observation          one act of measuring, an iof:MeasurementProcess,
+#                             whose result is one value of a measurement time
+#                             series. The bridge does not instantiate single
+#                             values, so it instantiates no observation; SOSA
+#                             of 2017 has no class for a collection of
+#                             observations to which the series could correspond.
+#   sosa:hasFeatureOfInterest the bearer of the characteristic the series is
+#   sosa:FeatureOfInterest    about, existing at the time of the observation:
+#                             the fluid body, the portion of fluid or the
+#                             installed artifact (and, for flow rate, the flow
+#                             process). NEVER the installation site.
+#   sosa:observedProperty     the characteristic ('series about', COPI_0009121).
+#   sosa:ObservableProperty
+#   sosa:madeBySensor         not asserted: the artifact whose installation
+#   sosa:Sensor               period, at the site specified by the specification
+#                             of the series, contains the time of the observation.
+#
+# Feature of interest and sensor depend on the time of the observation, so they
+# are a query, like every other reading in time of copi-floc:
+# test/floc/t10-sosa-view.rq gives the three for a series at an instant.
+#
+# Correspondence (IAO):
+#   IAO_0000584 time sampled measurement data set   measurement time series
+#   IAO_0000136 is about                            series about
+#   IAO_0000109 measurement datum                   one value of the series
+#                                                   (not instantiated)
+#   IAO_0020000 identifier                          historian tag label
+#==============================================================================
+
+copi:copi-floc-observation-alignment a owl:Ontology ;
+    owl:versionIRI <https://www.inf.ufrgs.br/ontologies/copi/releases/2026-12-02/copi-floc-observation-alignment> ;
+    owl:imports <https://www.inf.ufrgs.br/ontologies/copi/copi-floc-observation> ;
+    owl:versionInfo "0.1.0-draft" ;
+    dcterms:title "COPI Functional Location — alignment of the observation bridge with SOSA and IAO"@en,
+        "COPI Local de Instalação — alinhamento da ponte de observação com SOSA e IAO"@pt-br ;
+    dcterms:creator "Nicolau Oyhenard dos Santos" ;
+    dcterms:created "2026-12-02"^^xsd:date ;
+    dcterms:modified "2026-12-02"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
+    rdfs:comment "Alignment of copi-floc-observation with SOSA (2017) and IAO. The feature of interest of an observation is the bearer of the observed characteristic (the fluid body, the portion of fluid, the installed artifact; for flow rate, the flow process) and never the installation site; the observed property is the characteristic; the sensor is the instrument installed at the measuring position at the time, obtained by query. It imports copi-floc-observation only: the SOSA and IAO terms it uses are declared, not imported."@en,
+        "Alinhamento do copi-floc-observation com SOSA (2017) e IAO. A feição de interesse de uma observação é o portador da característica observada (o corpo de fluido, a porção de fluido, o artefato instalado; para a vazão, o processo de escoamento) e nunca o sítio de instalação; a propriedade observada é a característica; o sensor é o instrumento instalado na posição de medição naquele tempo, obtido por consulta. Importa apenas o copi-floc-observation: os termos de SOSA e IAO que usa são declarados, não importados."@pt-br ;
+    iof-av:maturity iof-ind:Provisional .
+
+#==============================================================================
+# TERMS OF SOSA AND IAO REFERRED TO (declared, not imported)
+#==============================================================================
+
+sosa:Observation a owl:Class .
+sosa:FeatureOfInterest a owl:Class .
+sosa:ObservableProperty a owl:Class .
+sosa:Sensor a owl:Class .
+sosa:hasFeatureOfInterest a owl:ObjectProperty .
+sosa:observedProperty a owl:ObjectProperty .
+sosa:madeBySensor a owl:ObjectProperty .
+
+obo:IAO_0000584 a owl:Class .           # time sampled measurement data set
+obo:IAO_0000136 a owl:ObjectProperty .  # is about
+
+#==============================================================================
+# AXIOMS
+#==============================================================================
+
+# A1. The installation site is never a feature of interest: neither typed as
+#     one nor the value of sosa:hasFeatureOfInterest.
+#     InstallationSite(x) → ¬FeatureOfInterest(x) ∧ ¬∃o hasFeatureOfInterest(o,x)
+copi:COPI_0009001 rdfs:subClassOf
+    [ a owl:Class ; owl:complementOf sosa:FeatureOfInterest ],
+    [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+                owl:onProperty [ owl:inverseOf sosa:hasFeatureOfInterest ] ;
+                owl:someValuesFrom owl:Thing ] ] .
+
+# A2. What an observation has as feature of interest is a feature of interest;
+#     what it has as observed property is an observable property (SOSA states
+#     both with schema:rangeIncludes only).
+sosa:hasFeatureOfInterest rdfs:range sosa:FeatureOfInterest .
+sosa:observedProperty rdfs:range sosa:ObservableProperty .
+
+# A3. A characteristic some series is about is an observable property.
+#     ∃s seriesAbout(s,c) → ObservableProperty(c)
+[ a owl:Restriction ;
+    owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ;
+    owl:someValuesFrom owl:Thing ;
+    rdfs:subClassOf sosa:ObservableProperty ] .
+
+# A4. The bearer of an observed quality is a feature of interest.
+#     ∃q∃s(bearerOf(x,q) ∧ seriesAbout(s,q)) → FeatureOfInterest(x)
+[ a owl:Restriction ;
+    owl:onProperty obo:BFO_0000196 ;
+    owl:someValuesFrom [ a owl:Restriction ;
+            owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ;
+            owl:someValuesFrom owl:Thing ] ;
+    rdfs:subClassOf sosa:FeatureOfInterest ] .
+
+# A5. IAO: the series is a time sampled measurement data set, and 'series
+#     about' is a case of IAO 'is about'.
+copi:COPI_0009102 rdfs:subClassOf obo:IAO_0000584 .
+copi:COPI_0009121 rdfs:subPropertyOf obo:IAO_0000136 .
+
+#==============================================================================
+# MAPPING ANNOTATIONS (no logical force)
+#==============================================================================
+
+copi:COPI_0009101 skos:broadMatch sosa:FeatureOfInterest .
+copi:COPI_0009102 skos:exactMatch obo:IAO_0000584 .
+copi:COPI_0009103 skos:broadMatch obo:IAO_0020000 .
+copi:COPI_0009121 skos:relatedMatch sosa:observedProperty ;
+    skos:broadMatch obo:IAO_0000136 .
+iof-constr:MeasurementProcess skos:closeMatch sosa:Observation .
+iof-constr:MeasurementInformationContentEntity skos:closeMatch obo:IAO_0000109 .
