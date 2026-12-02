@@ -1,0 +1,29 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Which item received the maintenance: not asserted, read from the installation
+# periods. The items of a maintenance activity are the artifacts whose
+# installation period, at the site the activity occurs in, overlaps the
+# activity (periods read as [start, end); an activity or an installation with
+# no end date is still going on).
+SELECT ?order ?position ?activity ?item WHERE {
+  ?o rdf:type iof-constr:MaintenanceWorkOrderRecord ;
+     copi:COPI_0009170 ?specification ; iof-constr:describes ?a .
+  ?a obo:BFO_0000066 ?site ; copi:COPI_0009190 ?begun .
+  OPTIONAL { ?a copi:COPI_0009191 ?ended }
+  ?site rdf:type copi:COPI_0009001 .
+  ?installation copi:COPI_0009032 ?site ; copi:COPI_0009031 ?artifact ; copi:COPI_0009043 ?installed .
+  OPTIONAL { ?installation copi:COPI_0009044 ?removed }
+  FILTER (!BOUND(?ended) || ?installed < ?ended)
+  FILTER (!BOUND(?removed) || ?begun < ?removed)
+  ?tag rdf:type copi:COPI_0009008 ; copi:COPI_0009024 ?specification ; rdfs:label ?position .
+  BIND (STRAFTER(STR(?o), "floc/") AS ?order)
+  BIND (STRAFTER(STR(?a), "floc/") AS ?activity)
+  BIND (STRAFTER(STR(?artifact), "floc/") AS ?item)
+}
+ORDER BY ?order ?activity ?item

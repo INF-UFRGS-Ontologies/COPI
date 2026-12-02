@@ -1,0 +1,61 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Test 11 — the maintenance bridge. A work order opened on a position whose
+# item is then replaced.
+#
+#   2026-01-05          pump A installed at position P-101A
+#   2026-02-15 09:30    maintenance note against P-101A (seal leaking)
+#   2026-02-20 10:00    work order opened on P-101A            -> pump A is there
+#   2026-03-05 07:00-15:00   activity 'replace pump': pump A out at 08:00,
+#                            pump B in at 14:00                -> both
+#   2026-03-10 08:00-12:00   activity 'align coupling'         -> pump B
+#
+# The order and the note concern the specification. The activities occur in
+# the installation site. No activity is given a participant: the item that
+# received each one is read from the installation periods.
+# Test-only ABox: not imported by any component, not in any release artefact.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t11-maintenance> a owl:Ontology .
+
+ex:spec-P-101A a owl:NamedIndividual, copi:COPI_0009009 .
+ex:tag-P-101A a owl:NamedIndividual, copi:COPI_0009008 ; rdfs:label "P-101A" ;
+    copi:COPI_0009024 ex:spec-P-101A .
+
+ex:skid a owl:NamedIndividual, obo:BFO_0000040 .
+ex:site-P-101A a owl:NamedIndividual, copi:COPI_0009001 ;
+    copi:COPI_0009034 ex:spec-P-101A ; copi:COPI_0009020 ex:skid .
+
+ex:pump-A a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:pump-B a owl:NamedIndividual, iof-constr:MaterialArtifact .
+ex:inst-pump-A a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pump-A ; copi:COPI_0009032 ex:site-P-101A ;
+    copi:COPI_0009043 "2026-01-05T00:00:00"^^xsd:dateTime ;
+    copi:COPI_0009044 "2026-03-05T08:00:00"^^xsd:dateTime .
+ex:inst-pump-B a owl:NamedIndividual, copi:COPI_0009010 ;
+    copi:COPI_0009031 ex:pump-B ; copi:COPI_0009032 ex:site-P-101A ;
+    copi:COPI_0009043 "2026-03-05T14:00:00"^^xsd:dateTime .
+
+ex:note-1 a owl:NamedIndividual, copi:COPI_0009151 ;
+    rdfs:comment "seal leaking, 5 drops per minute" ;
+    copi:COPI_0009170 ex:spec-P-101A ;
+    copi:COPI_0009192 "2026-02-15T09:30:00"^^xsd:dateTime .
+
+ex:order-1 a owl:NamedIndividual, iof-constr:MaintenanceWorkOrderRecord ;
+    copi:COPI_0009170 ex:spec-P-101A ;
+    copi:COPI_0009192 "2026-02-20T10:00:00"^^xsd:dateTime ;
+    iof-constr:describes ex:activity-replace, ex:activity-align .
+
+ex:activity-replace a owl:NamedIndividual, iof-constr:MaintenanceActivity ;
+    obo:BFO_0000066 ex:site-P-101A ;
+    copi:COPI_0009190 "2026-03-05T07:00:00"^^xsd:dateTime ;
+    copi:COPI_0009191 "2026-03-05T15:00:00"^^xsd:dateTime .
+ex:activity-align a owl:NamedIndividual, iof-constr:MaintenanceActivity ;
+    obo:BFO_0000066 ex:site-P-101A ;
+    copi:COPI_0009190 "2026-03-10T08:00:00"^^xsd:dateTime ;
+    copi:COPI_0009191 "2026-03-10T12:00:00"^^xsd:dateTime .

@@ -1,0 +1,30 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Violation query (must return no row). After reasoning,
+#   - no maintenance activity has a named participant: the item is not asserted
+#     and nothing derives it (IOF Maintenance only says that there is one);
+#   - no record is about an installation site or about an artifact: records
+#     concern the specification;
+#   - the control fails if the order is not inferred to be about its position
+#     through iof:isAbout (the second branch would then prove nothing).
+SELECT ?x ?y ?problem WHERE {
+  {
+    ?x rdf:type iof-constr:MaintenanceActivity ; obo:BFO_0000057 ?y .
+    BIND ("maintenance activity with a stated or derived participant" AS ?problem)
+  } UNION {
+    VALUES ?kind { copi:COPI_0009001 iof-constr:MaterialArtifact }
+    VALUES ?recordKind { iof-constr:MaintenanceWorkOrderRecord copi:COPI_0009151 }
+    ?x rdf:type ?recordKind ; copi:COPI_0009170|iof-constr:isAbout ?y . ?y rdf:type ?kind .
+    BIND ("record about a site or an artifact" AS ?problem)
+  } UNION {
+    VALUES (?x ?y) { (ex:order-1 ex:spec-P-101A) }
+    FILTER NOT EXISTS { ?x iof-constr:isAbout ?y }
+    BIND ("control failed: the order is not inferred to be about its position" AS ?problem)
+  }
+}

@@ -1,0 +1,32 @@
+PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# A record opened on a position whose item was replaced: the work order and the
+# maintenance note concern the position, so they stay with it. Per record: the
+# position, the item installed there when the record was created, and the item
+# installed there today (the installation period still open; closed-world
+# reading).
+SELECT ?record ?position ?itemWhenCreated ?itemToday WHERE {
+  ?r copi:COPI_0009170 ?specification ; copi:COPI_0009192 ?created .
+  ?tag rdf:type copi:COPI_0009008 ; copi:COPI_0009024 ?specification ; rdfs:label ?position .
+  ?site copi:COPI_0009034 ?specification .
+  OPTIONAL {
+    ?then copi:COPI_0009032 ?site ; copi:COPI_0009031 ?before ; copi:COPI_0009043 ?installed .
+    FILTER (?installed <= ?created)
+    OPTIONAL { ?then copi:COPI_0009044 ?removed }
+    FILTER (!BOUND(?removed) || ?created < ?removed)
+  }
+  OPTIONAL {
+    ?now copi:COPI_0009032 ?site ; copi:COPI_0009031 ?current .
+    FILTER NOT EXISTS { ?now copi:COPI_0009044 ?anyEnd }
+  }
+  BIND (STRAFTER(STR(?r), "floc/") AS ?record)
+  BIND (STRAFTER(STR(?before), "floc/") AS ?itemWhenCreated)
+  BIND (STRAFTER(STR(?current), "floc/") AS ?itemToday)
+}
+ORDER BY ?record

@@ -1,0 +1,14 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix ex: <https://www.inf.ufrgs.br/ontologies/copi/test/floc/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Test 11, negative: a work order is stated to concern the installation site
+# instead of the specification. Must be inconsistent (the range of 'concerns
+# position' is the functional location specification, an information content
+# entity; a site is none). Loaded with t11-maintenance.ttl. Test-only ABox.
+
+<https://www.inf.ufrgs.br/ontologies/copi/test/floc/t11-neg-order-on-site> a owl:Ontology .
+
+ex:order-2 a owl:NamedIndividual, iof-constr:MaintenanceWorkOrderRecord ;
+    copi:COPI_0009170 ex:site-P-101A .
