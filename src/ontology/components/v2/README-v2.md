@@ -176,3 +176,17 @@ As decisões das revisões de 2026-11-17 e 2026-11-18 estão registradas no ODR-
 Propriedade de anotação nova, `definition defect` / `defeito de definição` (COPI_0001097), para as marcas do item 15 do ODR-027 (`no_differentia`, `differentia_by_reference`, `unsupported_qualifier`), que o export gravava em `skos:editorialNote` com prefixo. Foi alocada depois de todas as entidades anteriores, então nenhum IRI existente mudou (`ids.txt`); o bloco do core v2 passa a ser COPI_0001000 a COPI_0001097. A tabela de anotação está em `ann_ops.py` e o `gen.py` a emite no fim, como fez com os terciários.
 
 Verificação: ROBOT 1.9.5 + HermiT, 53/53 no `check.py`, 124 entidades no padrão de anotação (123 antes). O merge desta verificação não incluiu o `ro-extracted.owl` do MENO, que não estava na máquina; o mesmo merge sobre o TTL anterior também deu 53/53.
+
+## Correspondentes da Tabela 5 (2026-12-02)
+
+As classes de função do núcleo trazem, como `skos:altLabel`, os correspondentes que a Tabela 5 de
+Hirtz et al. (NIST TN 1447) lista ao lado de cada termo (169 rótulos em 45 classes: 20
+secundárias, 24 terciárias e a primária Convert, cuja linha na tabela é a da secundária de mesmo
+nome). Cada rótulo tem a fonte num axioma de anotação (`dcterms:source`). A tabela repete algumas
+palavras em mais de um termo (allow, capture, constrain, emit, interrupt, isolate, locate, move):
+são rótulo alternativo de todas as classes que as listam. A tabela como o `pdftotext -layout` a lê do PDF da nota
+(`hirtz-correspondents.csv`) não fica neste repositório: está versionada no COPIeditor, em
+`eval/round-odr027-2026-12-01/recovery/hirtz/`. O `gen.py` a lê de lá (um checkout do COPIeditor ao
+lado deste repositório, ou o caminho em `COPI_HIRTZ_CORRESPONDENTS`), confere o SHA-256 e falha se
+ela faltar ou se alguma linha não achar sua classe; os rótulos já gerados no TTL não dependem dela. Um correspondente indica uma função candidata; não é evidência de que um termo a tem.
+`copi-core.ttl` não mudou. Verificado como acima (HermiT; `check.py` 53/53, sem o `ro-extracted.owl`).
