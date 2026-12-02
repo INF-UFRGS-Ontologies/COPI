@@ -19,6 +19,15 @@
          https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/
          SHA-256 26342082a23e629ea27777543b2e400fcd4feee8d6be22dedc72969917b01c00 -->
     <uri name="https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/" uri="vendor/iof-annotation-vocabulary.rdf" />
+    <!-- IOF Maintenance 202603, imported by components/copi-floc-maintenance.ttl. Kept in vendor/
+         for the same reason. Source (fetched 2026-12-02, Accept: application/rdf+xml):
+         https://spec.industrialontologies.org/ontology/202603/maintenance/Maintenance/
+         (redirects to github.com/iofoundry/ontology, tag Release_202603, maintenance/Maintenance.rdf)
+         SHA-256 0c7bdada677221469e67a004c0e3fcca6e65f467bdf35cf9afdd1f109bc3ca5f
+         It imports IOF Core by its version IRI, mapped below to the same mirror file. -->
+    <uri name="https://spec.industrialontologies.org/ontology/202603/maintenance/Maintenance/" uri="vendor/iof-maintenance.rdf" />
+    <uri name="https://spec.industrialontologies.org/ontology/maintenance/Maintenance/" uri="vendor/iof-maintenance.rdf" />
+    <uri name="https://spec.industrialontologies.org/ontology/202603/core/Core/" uri="mirror/iof-core.owl" />
   </group>
   <group id="components" prefer="public">
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-core" uri="components/copi-core.ttl" />
@@ -27,5 +36,8 @@
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc" uri="components/copi-floc.ttl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-lifecycle" uri="components/copi-floc-lifecycle.ttl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-functions" uri="components/copi-floc-functions.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-observation" uri="components/copi-floc-observation.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-observation-alignment" uri="components/copi-floc-observation-alignment.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-maintenance" uri="components/copi-floc-maintenance.ttl" />
   </group>
 </catalog>
