@@ -26,11 +26,13 @@
 #                             values, so it instantiates no observation; SOSA
 #                             of 2017 has no class for a collection of
 #                             observations to which the series could correspond.
-#   sosa:hasFeatureOfInterest the bearer of the characteristic the series is
-#   sosa:FeatureOfInterest    about, existing at the time of the observation:
-#                             the fluid body, the portion of fluid or the
-#                             installed artifact (and, for flow rate, the flow
-#                             process). NEVER the installation site.
+#   sosa:hasFeatureOfInterest a material entity, existing at the time of the
+#   sosa:FeatureOfInterest    observation. For a quality, its bearer: the fluid
+#                             body, the portion of fluid or the installed
+#                             artifact. For flow rate, whose bearer is a
+#                             process, the fluid body that participates in the
+#                             flow process. NEVER the installation site, and
+#                             never a process.
 #   sosa:observedProperty     the characteristic ('series about', COPI_0009121).
 #   sosa:ObservableProperty
 #   sosa:madeBySensor         not asserted: the artifact whose installation
@@ -60,8 +62,8 @@ copi:copi-floc-observation-alignment a owl:Ontology ;
     dcterms:modified "2026-12-02"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher "Institute of Informatics, Federal University of Rio Grande do Sul (UFRGS)"@en ;
-    rdfs:comment "Alignment of copi-floc-observation with SOSA (2017) and IAO. The feature of interest of an observation is the bearer of the observed characteristic (the fluid body, the portion of fluid, the installed artifact; for flow rate, the flow process) and never the installation site; the observed property is the characteristic; the sensor is the instrument installed at the measuring position at the time, obtained by query. It imports copi-floc-observation only: the SOSA and IAO terms it uses are declared, not imported."@en,
-        "Alinhamento do copi-floc-observation com SOSA (2017) e IAO. A feição de interesse de uma observação é o portador da característica observada (o corpo de fluido, a porção de fluido, o artefato instalado; para a vazão, o processo de escoamento) e nunca o sítio de instalação; a propriedade observada é a característica; o sensor é o instrumento instalado na posição de medição naquele tempo, obtido por consulta. Importa apenas o copi-floc-observation: os termos de SOSA e IAO que usa são declarados, não importados."@pt-br ;
+    rdfs:comment "Alignment of copi-floc-observation with SOSA (2017) and IAO. The feature of interest of an observation is a material entity: the bearer of the observed quality (the fluid body, the portion of fluid, the installed artifact) and, for flow rate, the fluid body that participates in the flow process; never the installation site and never a process; the observed property is the characteristic; the sensor is the instrument installed at the measuring position at the time, obtained by query. It imports copi-floc-observation only: the SOSA and IAO terms it uses are declared, not imported."@en,
+        "Alinhamento do copi-floc-observation com SOSA (2017) e IAO. A feição de interesse de uma observação é uma entidade material: o portador da qualidade observada (o corpo de fluido, a porção de fluido, o artefato instalado) e, para a vazão, o corpo de fluido que participa do processo de escoamento; nunca o sítio de instalação e nunca um processo; a propriedade observada é a característica; o sensor é o instrumento instalado na posição de medição naquele tempo, obtido por consulta. Importa apenas o copi-floc-observation: os termos de SOSA e IAO que usa são declarados, não importados."@pt-br ;
     iof-av:maturity iof-ind:Provisional .
 
 #==============================================================================
@@ -119,6 +121,30 @@ sosa:observedProperty rdfs:range sosa:ObservableProperty .
 #     about' is a case of IAO 'is about'.
 copi:COPI_0009102 rdfs:subClassOf obo:IAO_0000584 .
 copi:COPI_0009121 rdfs:subPropertyOf obo:IAO_0000136 .
+
+# A6. Flow rate: the feature of interest is the fluid body that participates
+#     in the flow process whose flow rate characteristic some series is about.
+#     The observed property remains that flow rate characteristic (A3).
+#     FluidBody(x) ∧ ∃p∃c∃s(hasParticipant(p,x) ∧ processCharacteristicOf(c,p)
+#       ∧ FlowRateCharacteristic(c) ∧ seriesAbout(s,c)) → FeatureOfInterest(x)
+[ a owl:Class ;
+    owl:intersectionOf ( copi:COPI_0009101
+        [ a owl:Restriction ;
+            owl:onProperty [ owl:inverseOf obo:BFO_0000057 ] ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty [ owl:inverseOf iof-constr:processCharacteristicOf ] ;
+                    owl:someValuesFrom [ a owl:Class ;
+                            owl:intersectionOf ( copi:COPI_0009104
+                                [ a owl:Restriction ;
+                                    owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ;
+                                    owl:someValuesFrom owl:Thing ] ) ] ] ] ) ;
+    rdfs:subClassOf sosa:FeatureOfInterest ] .
+
+# A7. Every feature of interest is a material entity (so never a process, a
+#     site or a characteristic). This restricts sosa:FeatureOfInterest for
+#     whoever loads this alignment; SOSA itself leaves the class open.
+#     FeatureOfInterest(x) → MaterialEntity(x)
+sosa:FeatureOfInterest rdfs:subClassOf obo:BFO_0000040 .
 
 #==============================================================================
 # MAPPING ANNOTATIONS (no logical force)
