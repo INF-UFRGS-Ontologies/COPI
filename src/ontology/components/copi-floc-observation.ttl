@@ -64,9 +64,13 @@ copi:copi-floc-observation a owl:Ontology ;
 
 #==============================================================================
 # CLASSES OF COPI-VOCAB REFERRED TO (declared, not imported)
+#
+# One axiom of copi-vocab is repeated here, so that the bridge holds without
+# it: a portion of fluid is a material entity.
 #==============================================================================
 
-copi:COPI_0000037 a owl:Class .    # portion of fluid
+copi:COPI_0000037 a owl:Class ;    # portion of fluid
+    rdfs:subClassOf obo:BFO_0000040 .
 copi:COPI_0000052 a owl:Class .    # temperature
 copi:COPI_0000053 a owl:Class .    # pressure
 copi:COPI_0000055 a owl:Class .    # level
@@ -187,10 +191,8 @@ copi:COPI_0009104 a owl:Class ;
         "a vazão do escoamento de gás pela linha 6\"-PG-1042, lida pelo transmissor de vazão da posição FT-104"@pt-br ;
     iof-av:explanatoryNote "Flow rate has a process as its bearer, not the fluid and not the site: nothing has a flow rate while it does not flow. It is therefore not a subclass of 'flow rate' of copi-vocab (copi:COPI_0000054), which is a bfo:quality. The process is stated as a bfo:process that 'occurs in' (BFO_0000066) the installation site; with copi-core v2 loaded it is a 'material flow' (copi:COPI_0001001)."@en,
         "A vazão tem um processo como portador, não o fluido nem o sítio: nada tem vazão enquanto não escoa. Por isso não é subclasse de 'flow rate' do copi-vocab (copi:COPI_0000054), que é uma bfo:quality. O processo é declarado como um bfo:process que 'occurs in' (BFO_0000066) o sítio de instalação; com o copi-core v2 carregado ele é um 'material flow' (copi:COPI_0001001)."@pt-br ;
-    skos:scopeNote "Each observation is about the temporal part of the flow in the observed interval."@en,
-        "Cada observação é sobre a parte temporal do escoamento no intervalo observado."@pt-br ;
-    iof-av:usageNote "IOF Core 202603 defines a process characteristic as a summary of an attribute over the whole process and leaves the variation in time to a 'process profile', which it does not declare as a class. The series records that variation; the characteristic it is about is the flow rate of the process taken as a whole."@en,
-        "O IOF Core 202603 define característica de processo como o resumo de um atributo sobre o processo inteiro e deixa a variação no tempo para um 'process profile', que ele não declara como classe. A série registra essa variação; a característica sobre a qual ela é, é a vazão do processo tomado como um todo."@pt-br ;
+    skos:scopeNote "The series is about the flow rate of the flow; each value of the series refers to the temporal part of the flow in the observed interval. IOF Core 202603 defines a process characteristic as a summary of an attribute over the whole process and leaves the variation in time to a 'process profile', which it does not declare as a class; the temporal part is therefore stated in this note only."@en,
+        "A série é sobre a vazão do escoamento; cada valor da série refere-se à parte temporal do escoamento no intervalo observado. O IOF Core 202603 define característica de processo como o resumo de um atributo sobre o processo inteiro e deixa a variação no tempo para um 'process profile', que ele não declara como classe; a parte temporal fica, por isso, expressa apenas nesta nota."@pt-br ;
     iof-av:firstOrderLogicAxiom "FlowRateCharacteristic(x) → ProcessCharacteristic(x) ∧ ∃p∃s(Process(p) ∧ InstallationSite(s) ∧ processCharacteristicOf(x,p) ∧ occursIn(p,s))" ;
     iof-av:semiFormalNaturalLanguageAxiom "if x is a 'flow rate characteristic' then x is a 'process characteristic' that is 'process characteristic of' some 'process' that 'occurs in' some 'installation site'"@en,
         "se x é uma 'característica de vazão' então x é uma 'característica de processo' que é 'característica de processo de' algum 'processo' que 'ocorre em' algum 'sítio de instalação'"@pt-br ;
@@ -352,3 +354,14 @@ copi:COPI_0009001 rdfs:subClassOf
                 owl:complementOf [ a owl:Restriction ;
                         owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ;
                         owl:someValuesFrom owl:Thing ] ] ] .
+
+# B6. The process whose flow rate characteristic is observed has some fluid
+#     body as participant.
+#     Process(p) ∧ ∃c∃s(FlowRateCharacteristic(c) ∧ processCharacteristicOf(c,p) ∧ seriesAbout(s,c)) → ∃f(FluidBody(f) ∧ hasParticipant(p,f))
+[ a owl:Restriction ;
+    owl:onProperty [ owl:inverseOf iof-constr:processCharacteristicOf ] ;
+    owl:someValuesFrom [ a owl:Class ;
+            owl:intersectionOf ( copi:COPI_0009104
+                [ a owl:Restriction ; owl:onProperty [ owl:inverseOf copi:COPI_0009121 ] ; owl:someValuesFrom owl:Thing ] ) ] ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000057 ; owl:someValuesFrom copi:COPI_0009101 ] ] .
