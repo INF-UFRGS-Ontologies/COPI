@@ -4,11 +4,11 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 # CQ1 (v0.8 CQ1): which item is currently installed at the position identified
-# by the code "30234.FSFS.FWSF.10.01.01"? The code designates the specification;
+# by the code "1000.U100.A.01.001"? The code designates the specification;
 # the item is reached through the site that the specification has.
 # Expected: sensor-v3.
 SELECT ?item WHERE {
-  ?code rdf:type copi:COPI_0009007 ; rdfs:label "30234.FSFS.FWSF.10.01.01" ; copi:COPI_0009023 ?position .
+  ?code rdf:type copi:COPI_0009007 ; rdfs:label "1000.U100.A.01.001" ; copi:COPI_0009023 ?position .
   ?site copi:COPI_0009034 ?position .
   ?installation copi:COPI_0009032 ?site ; copi:COPI_0009031 ?item .
   FILTER NOT EXISTS { ?installation copi:COPI_0009044 ?removed }

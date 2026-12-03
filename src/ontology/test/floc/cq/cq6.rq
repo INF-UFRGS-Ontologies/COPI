@@ -6,7 +6,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 # CQ6 (v0.8 CQ6): for each item installed at a position that requires a
 # separating function, which are the site and the specification? v0.8 selected
 # the items by an equipment class of its own; equipment classes are in copi-core.
-# Expected: separator-1, the site of V-23401 and its specification.
+# Expected: separator-1, the site of V-3401 and its specification.
 SELECT ?item ?site ?position WHERE {
   ?position rdf:type ?specificationClass .
   ?specificationClass copi:COPI_0009050 ?function .

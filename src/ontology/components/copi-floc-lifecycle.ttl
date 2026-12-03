@@ -54,8 +54,8 @@ copi:COPI_0009011 a owl:Class ;
     rdfs:isDefinedBy copi:copi-floc-lifecycle ;
     rdfs:comment "A process during which one position, taken as its functional location specification, holds one status, bounded by the moment the status begins and the moment it ends."@en,
         "Um processo durante o qual uma posição, tomada como a sua especificação do local de instalação, mantém um status, delimitado pelo momento em que o status começa e pelo momento em que termina."@pt-br ;
-    skos:example "position 30234.TEG.CIRC.02.01 in service from 2018-03-01 to 2022-07-14"@en,
-        "posição 30234.TEG.CIRC.02.01 em serviço de 2018-03-01 a 2022-07-14"@pt-br ;
+    skos:example "position 1000.U100.B.02.014 in service from 2018-03-01 to 2022-07-14"@en,
+        "posição 1000.U100.B.02.014 em serviço de 2018-03-01 a 2022-07-14"@pt-br ;
     iof-av:explanatoryNote "A status that lasts is modelled as an occurrent, like the installation period of copi-floc (copi:COPI_0009010): the precedent is IOF Core 202603, which models iof:MaterialState as a subclass of bfo:process. The status of a position is distinct from the 'maintenance state' of the IOF maintenance ontology, which is a state of the material item: a position can be in service while the item installed at it is failed, and out of service with a healthy item still installed."@en,
         "Um status que dura é modelado como ocorrente, como o período de instalação do copi-floc (copi:COPI_0009010): o precedente é o IOF Core 202603, que modela iof:MaterialState como subclasse de bfo:process. O status da posição é distinto do 'maintenance state' da ontologia de manutenção do IOF, que é estado do item material: uma posição pode estar em serviço com o item ali instalado em falha, e fora de serviço com um item íntegro ainda instalado."@pt-br ;
     iof-av:usageNote "Beginning and end are given by copi:COPI_0009045 and copi:COPI_0009046, functional xsd:dateTime data properties on the period, in the same way copi:COPI_0009043 and copi:COPI_0009044 date the installation period. Those two are not reused as they are: their domain is the installation period, so a status period carrying them would be inferred to be an installation. The current status of a position is the one of its period with no end date: a closed-world reading, so a query (SPARQL FILTER NOT EXISTS), not an axiom."@en,
@@ -77,8 +77,8 @@ copi:COPI_0009012 a owl:Class ;
     rdfs:isDefinedBy copi:copi-floc-lifecycle ;
     rdfs:comment "A position status period during which the position exists in design only and has not yet been put into service."@en,
         "Um período de status da posição durante o qual a posição existe apenas no projeto e ainda não foi posta em serviço."@pt-br ;
-    skos:example "position PT-23424 from the issue of its datasheet to the commissioning of the unit"@en,
-        "posição PT-23424 da emissão da sua folha de dados ao comissionamento da unidade"@pt-br ;
+    skos:example "position PT-3424 from the issue of its datasheet to the commissioning of the unit"@en,
+        "posição PT-3424 da emissão da sua folha de dados ao comissionamento da unidade"@pt-br ;
     iof-av:usageNote "A planned position needs no installation site: the code, the tag and the place in the functional breakdown are all stated on the specification."@en,
         "Uma posição planejada não precisa de sítio de instalação: o código, a tag e o lugar na estrutura funcional são todos declarados na especificação."@pt-br ;
     iof-av:firstOrderLogicAxiom "PlannedPeriod(x) → PositionStatusPeriod(x) ∧ ¬InServicePeriod(x) ∧ ¬OutOfServicePeriod(x)" ;
@@ -96,8 +96,8 @@ copi:COPI_0009013 a owl:Class ;
     rdfs:isDefinedBy copi:copi-floc-lifecycle ;
     rdfs:comment "A position status period during which the position is part of the operating plant."@en,
         "Um período de status da posição durante o qual a posição faz parte da planta em operação."@pt-br ;
-    skos:example "position 30234.TEG.CIRC.02.01 from the commissioning of the TEG unit to its mothballing"@en,
-        "posição 30234.TEG.CIRC.02.01 do comissionamento da unidade de TEG à sua hibernação"@pt-br ;
+    skos:example "position 1000.U100.B.02.014 from the commissioning of train B to its mothballing"@en,
+        "posição 1000.U100.B.02.014 do comissionamento do trem B à sua hibernação"@pt-br ;
     iof-av:usageNote "A position recommissioned after a period out of service has two in-service periods, not one reopened."@en,
         "Uma posição recomissionada depois de um período fora de serviço tem dois períodos em serviço, e não um reaberto."@pt-br ;
     iof-av:firstOrderLogicAxiom "InServicePeriod(x) → PositionStatusPeriod(x) ∧ ¬PlannedPeriod(x) ∧ ¬OutOfServicePeriod(x)" ;
@@ -115,8 +115,8 @@ copi:COPI_0009014 a owl:Class ;
     rdfs:isDefinedBy copi:copi-floc-lifecycle ;
     rdfs:comment "A position status period during which the position, having been in service, is no longer part of the operating plant."@en,
         "Um período de status da posição durante o qual a posição, tendo estado em serviço, não faz mais parte da planta em operação."@pt-br ;
-    skos:example "position 30234.TEG.CIRC.02.01 while the TEG unit is mothballed"@en,
-        "posição 30234.TEG.CIRC.02.01 enquanto a unidade de TEG está hibernada"@pt-br ;
+    skos:example "position 1000.U100.B.02.014 while train B is mothballed"@en,
+        "posição 1000.U100.B.02.014 enquanto o trem B está hibernado"@pt-br ;
     iof-av:usageNote "Temporary and final decommissioning are not two classes: whether a position came back is read from the periods that follow, by query."@en,
         "Descomissionamento temporário e definitivo não são duas classes: se a posição voltou é lido dos períodos seguintes, por consulta."@pt-br ;
     iof-av:firstOrderLogicAxiom "OutOfServicePeriod(x) → PositionStatusPeriod(x) ∧ ¬PlannedPeriod(x) ∧ ¬InServicePeriod(x)" ;
@@ -162,8 +162,8 @@ copi:COPI_0009036 a owl:ObjectProperty ;
     rdfs:isDefinedBy copi:copi-floc-lifecycle ;
     rdfs:comment "Relation from a functional location specification to an earlier one whose position it replaces in the plant's registers: the new supersedes the old."@en,
         "Relação de uma especificação do local de instalação para uma anterior cuja posição ela substitui nos cadastros da planta: a nova substitui a antiga."@pt-br ;
-    skos:example "after a revamp, position 30234.TEG.CIRC.03.01 supersedes position 30234.TEG.CIRC.02.01"@en,
-        "depois de um revamp, a posição 30234.TEG.CIRC.03.01 substitui a posição 30234.TEG.CIRC.02.01"@pt-br ;
+    skos:example "after a revamp, position 1000.U100.B.02.015 supersedes position 1000.U100.B.02.014"@en,
+        "depois de um revamp, a posição 1000.U100.B.02.015 substitui a posição 1000.U100.B.02.014"@pt-br ;
     iof-av:usageNote "Relates two positions, not two items: the replacement of the item installed at one position is a new installation period of copi-floc, and leaves the position as it is."@en,
         "Relaciona duas posições, e não dois itens: a troca do item instalado numa posição é um novo período de instalação do copi-floc, e deixa a posição como está."@pt-br ;
     iof-av:firstOrderLogicAxiom "supersedes(x,y) → FunctionalLocationSpecification(x) ∧ FunctionalLocationSpecification(y)" ;

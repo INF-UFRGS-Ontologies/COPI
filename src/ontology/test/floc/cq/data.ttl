@@ -7,7 +7,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Dataset of the competency queries of copi-floc: the synthetic scenario of
-# ODP-FL v0.8 (FPSO Atlântida, position PT-23424, separator V-23401) restated in
+# ODP-FL v0.8 (FPSO Atlântida, position PT-3424, separator V-3401) restated in
 # the three levels. Test-only ABox: not imported by any component.
 
 <https://www.inf.ufrgs.br/ontologies/copi/test/floc/cq/data> a owl:Ontology .
@@ -24,10 +24,10 @@ ex:spec-PT23424 a owl:NamedIndividual, copi:COPI_0009006, copi:COPI_0011035 ;
     copi:COPI_0009021 ex:spec-V23401 .
 
 ex:code-PT23424 a owl:NamedIndividual, copi:COPI_0009007 ;
-    rdfs:label "30234.FSFS.FWSF.10.01.01" ;
+    rdfs:label "1000.U100.A.01.001" ;
     copi:COPI_0009023 ex:spec-PT23424 .
 ex:tag-PT23424 a owl:NamedIndividual, copi:COPI_0009008 ;
-    rdfs:label "PT-23424" ;
+    rdfs:label "PT-3424" ;
     copi:COPI_0009024 ex:spec-PT23424 .
 
 # level 2: installation sites

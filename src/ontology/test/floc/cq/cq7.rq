@@ -6,7 +6,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 # CQ7 (v0.8 CQ7): for one position, its code, its tag, its site and the item
 # currently installed. The integration key is the specification. The fifth
 # concern of v0.8, the maintenance records, is left for the maintenance bridge.
-# Expected: one row for PT-23424.
+# Expected: one row for PT-3424.
 SELECT ?code ?tag ?site ?currentItem WHERE {
   BIND (ex:spec-PT23424 AS ?position)
   OPTIONAL { ?code rdf:type copi:COPI_0009007 ; copi:COPI_0009023 ?position }

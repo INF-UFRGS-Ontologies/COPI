@@ -19,7 +19,7 @@ ex:spec-PT-200 a owl:NamedIndividual, copi:COPI_0009006 ;
     copi:COPI_0009021 ex:spec-U-200 .
 
 ex:code-PT-200 a owl:NamedIndividual, copi:COPI_0009007 ;
-    rdfs:label "30234.NEW.SEP.20.01.1" ;
+    rdfs:label "1000.U100.C.03.021" ;
     copi:COPI_0009023 ex:spec-PT-200 .
 
 ex:tag-PT-200 a owl:NamedIndividual, copi:COPI_0009008 ;

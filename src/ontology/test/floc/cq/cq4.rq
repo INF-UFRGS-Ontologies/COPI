@@ -6,7 +6,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 # CQ4 (v0.8 CQ4): which positions require a separating function? v0.8 asked it
 # of fl:requiresFunction, now retired; the answer is read from the class of the
 # specification, through the annotation 'required function kind'.
-# Expected: the position of V-23401.
+# Expected: the position of V-3401.
 SELECT ?position WHERE {
   ?position rdf:type ?specificationClass .
   ?specificationClass copi:COPI_0009050 ?function .

@@ -4,9 +4,9 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 # CQ5 (v0.8 CQ5): which items are currently installed within 10 m of the site
-# of position PT-23424? Coordinates are on the installation site. Squared
+# of position PT-3424? Coordinates are on the installation site. Squared
 # distance, to avoid SQRT.
-# Expected: separator-1, at the site of V-23401 (2 m away).
+# Expected: separator-1, at the site of V-3401 (2 m away).
 SELECT ?item ?otherSite WHERE {
   ex:site-PT23424 copi:COPI_0009040 ?refX ; copi:COPI_0009041 ?refY ; copi:COPI_0009042 ?refZ .
   ?otherSite copi:COPI_0009040 ?x ; copi:COPI_0009041 ?y ; copi:COPI_0009042 ?z .
