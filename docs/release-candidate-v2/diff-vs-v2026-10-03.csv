@@ -69,91 +69,91 @@ COPI_0000067,kept: parents changed,compression function,compression function,fun
 COPI_0000068,obsolete,heat transfer function,"heat transfer function (deprecated, merged into copi-core v2)",função de transferência de calor,,DesignedFunction,heat transfer function
 COPI_0000069,obsolete,gas absorption function,gas absorption function (deprecated),função de absorção de gás,,DesignedFunction,
 COPI_0000070,kept: parents changed,temperature sensing function,temperature sensing function,função de sensoriamento de temperatura,função de sensoriamento de temperatura,DesignedFunction,sensing function
-COPI_0000072,"kept: pt-br label lost, parents changed",pump,pump,bomba,,Assembly,machine
+COPI_0000072,kept: parents changed,pump,pump,bomba,bomba,Assembly,machine
 COPI_0000073,kept: parents changed,compressor,compressor,compressor,compressor,Assembly,MaterialArtifact
-COPI_0000074,"kept: pt-br label lost, parents changed",shell and tube heat exchanger,shell and tube heat exchanger,trocador de calor de casco e tubos,,heat exchanger,tubular heat exchanger
-COPI_0000075,"kept: pt-br label lost, parents changed",absorber,absorber,absorvedor,,pressure vessel,MaterialArtifact
-COPI_0000076,"kept: pt-br label lost, parents changed",temperature element,temperature element,elemento de temperatura,,instrument,detecting element
+COPI_0000074,kept: parents changed,shell and tube heat exchanger,shell and tube heat exchanger,trocador de calor de casco e tubos,trocador de calor de casco e tubos,heat exchanger,tubular heat exchanger
+COPI_0000075,kept: parents changed,absorber,absorber,absorvedor,absorvedor,pressure vessel,MaterialArtifact
+COPI_0000076,kept: parents changed,temperature element,temperature element,elemento de temperatura,elemento de temperatura,instrument,detecting element
 COPI_0000077,kept: parents changed,valve,valve,válvula,válvula,MaterialArtifact,MaterialArtifact; fluid regulator
-COPI_0000078,"kept: pt-br label lost, parents changed",valve body,valve body,corpo de válvula,,MaterialArtifact,containment device
-COPI_0000081,kept: pt-br label lost,filter,filter,filtro,,separator,separator
-COPI_0000083,"kept: pt-br label lost, parents changed",flow modification accessory,flow modification accessory,MaterialArtifact que possui uma FlowModificationFunction e,,MaterialArtifact,modifier
-COPI_0000084,kept: pt-br label lost,separator,separator,separador,,vessel,vessel
-COPI_0000085,"kept: pt-br label lost, parents changed",sight glass,sight glass,visor,,instrument,MaterialArtifact
-COPI_0000086,"kept: pt-br label lost, parents changed",transformer,transformer,transformador,,Assembly,electric to electric energy converter
-COPI_0000087,kept: pt-br label lost,control valve,control valve,válvula de controle,,Assembly; valve,Assembly; valve
+COPI_0000078,kept: parents changed,valve body,valve body,corpo de válvula,corpo de válvula,MaterialArtifact,containment device
+COPI_0000081,kept,filter,filter,filtro,filtro,separator,separator
+COPI_0000083,kept: parents changed,flow modification accessory,flow modification accessory,MaterialArtifact que possui uma FlowModificationFunction e,MaterialArtifact que possui uma FlowModificationFunction e,MaterialArtifact,modifier
+COPI_0000084,kept,separator,separator,separador,separador,vessel,vessel
+COPI_0000085,kept: parents changed,sight glass,sight glass,visor,visor,instrument,MaterialArtifact
+COPI_0000086,kept: parents changed,transformer,transformer,transformador,transformador,Assembly,electric to electric energy converter
+COPI_0000087,kept,control valve,control valve,válvula de controle,válvula de controle,Assembly; valve,Assembly; valve
 COPI_0000089,kept: pt-br label changed,heat exchange,heat exchange,troca de calor,troca de calor|troca térmica,heat transfer,heat transfer
-COPI_0000090,kept: pt-br label lost,pressure vessel,pressure vessel,vaso de pressão,,vessel,vessel
+COPI_0000090,kept,pressure vessel,pressure vessel,vaso de pressão,vaso de pressão,vessel,vessel
 COPI_0000091,kept,instrument,instrument,instrumento,instrumento,MaterialArtifact,MaterialArtifact
-COPI_0000092,"kept: pt-br label lost, parents changed",heat exchanger,heat exchanger,trocador de calor,,pressure vessel,exchanger
-COPI_0000093,kept: pt-br label lost,angle valve,angle valve,válvula angular,,valve,valve
-COPI_0000094,"kept: pt-br label lost, parents changed",ball control valve,ball control valve,válvula de controle esférica,,control valve,ball valve; control valve
+COPI_0000092,kept: parents changed,heat exchanger,heat exchanger,trocador de calor,trocador de calor,pressure vessel,exchanger
+COPI_0000093,kept,angle valve,angle valve,válvula angular,válvula angular,valve,valve
+COPI_0000094,kept: parents changed,ball control valve,ball control valve,válvula de controle esférica,válvula de controle esférica,control valve,ball valve; control valve
 COPI_0000095,kept: parents changed,ball valve,ball valve,válvula esfera,válvula esfera,valve,rotary valve; valve
-COPI_0000096,"kept: pt-br label lost, parents changed",block and bleed valve,block and bleed valve,válvula de bloqueio e sangria,,valve,block valve
-COPI_0000097,kept: pt-br label lost,blow down valve,blow down valve,válvula de blow down,,valve,valve
-COPI_0000098,"kept: pt-br label lost, parents changed",blower,blower,soprador,,compressor,MaterialArtifact
-COPI_0000099,"kept: pt-br label lost, parents changed",butterfly control valve,butterfly control valve,válvula borboleta de controle,,control valve,butterfly valve; control valve
-COPI_0000100,"kept: pt-br label lost, parents changed",butterfly valve,butterfly valve,válvula borboleta,,valve,rotary valve
-COPI_0000101,kept: pt-br label lost,centrifugal compressor,centrifugal compressor,compressor centrífugo,,compressor,compressor
-COPI_0000102,kept: pt-br label lost,centrifugal pump,centrifugal pump,bomba centrífuga,,pump,pump
-COPI_0000103,kept: pt-br label lost,check valve,check valve,válvula de retenção,,valve,valve
-COPI_0000104,"kept: pt-br label lost, parents changed",choke control valve,choke control valve,válvula de controle de choke,,control valve,choke valve
-COPI_0000105,kept: pt-br label lost,choke valve,choke valve,válvula choke,,valve,valve
-COPI_0000106,"kept: pt-br label lost, parents changed",circuit breaker,circuit breaker,disjuntor,,MaterialArtifact,switching device
-COPI_0000107,"kept: pt-br label lost, parents changed",coalescer,coalescer,coalescedor,,separator,gravity separator
-COPI_0000108,"kept: pt-br label lost, parents changed",diaphragm valve,diaphragm valve,válvula de diafragma,,valve,membrane valve
-COPI_0000109,kept: pt-br label lost,differential pressure gauge,differential pressure gauge,manômetro de pressão diferencial,,pressure gauge,pressure gauge
-COPI_0000110,kept: pt-br label lost,differential pressure transmitter,differential pressure transmitter,transmissor de pressão diferencial,,pressure transmitter,pressure transmitter
-COPI_0000111,"kept: pt-br label lost, parents changed",double block and bleed valve,double block and bleed valve,válvula de bloqueio duplo e sangria,,valve,block and bleed valve
-COPI_0000112,kept: pt-br label lost,down hole safety valve,down hole safety valve,válvula de segurança de fundo de poço,,safety valve,safety valve
-COPI_0000113,"kept: pt-br label lost, parents changed",electric motor,electric motor,motor elétrico,,Assembly,electric rotating machine
-COPI_0000114,"kept: pt-br label lost, parents changed",emergency shut down valve,emergency shut down valve,válvula de parada de emergência,,valve,actuated valve
-COPI_0000115,"kept: pt-br label lost, parents changed",fan,fan,ventilador,,Assembly,MaterialArtifact
+COPI_0000096,kept: parents changed,block and bleed valve,block and bleed valve,válvula de bloqueio e sangria,válvula de bloqueio e sangria,valve,block valve
+COPI_0000097,kept,blow down valve,blow down valve,válvula de blow down,válvula de blow down,valve,valve
+COPI_0000098,kept: parents changed,blower,blower,soprador,soprador,compressor,MaterialArtifact
+COPI_0000099,kept: parents changed,butterfly control valve,butterfly control valve,válvula borboleta de controle,válvula borboleta de controle,control valve,butterfly valve; control valve
+COPI_0000100,kept: parents changed,butterfly valve,butterfly valve,válvula borboleta,válvula borboleta,valve,rotary valve
+COPI_0000101,kept,centrifugal compressor,centrifugal compressor,compressor centrífugo,compressor centrífugo,compressor,compressor
+COPI_0000102,kept,centrifugal pump,centrifugal pump,bomba centrífuga,bomba centrífuga,pump,pump
+COPI_0000103,kept,check valve,check valve,válvula de retenção,válvula de retenção,valve,valve
+COPI_0000104,kept: parents changed,choke control valve,choke control valve,válvula de controle de choke,válvula de controle de choke,control valve,choke valve
+COPI_0000105,kept,choke valve,choke valve,válvula choke,válvula choke,valve,valve
+COPI_0000106,kept: parents changed,circuit breaker,circuit breaker,disjuntor,disjuntor,MaterialArtifact,switching device
+COPI_0000107,kept: parents changed,coalescer,coalescer,coalescedor,coalescedor,separator,gravity separator
+COPI_0000108,kept: parents changed,diaphragm valve,diaphragm valve,válvula de diafragma,válvula de diafragma,valve,membrane valve
+COPI_0000109,kept,differential pressure gauge,differential pressure gauge,manômetro de pressão diferencial,manômetro de pressão diferencial,pressure gauge,pressure gauge
+COPI_0000110,kept,differential pressure transmitter,differential pressure transmitter,transmissor de pressão diferencial,transmissor de pressão diferencial,pressure transmitter,pressure transmitter
+COPI_0000111,kept: parents changed,double block and bleed valve,double block and bleed valve,válvula de bloqueio duplo e sangria,válvula de bloqueio duplo e sangria,valve,block and bleed valve
+COPI_0000112,kept,down hole safety valve,down hole safety valve,válvula de segurança de fundo de poço,válvula de segurança de fundo de poço,safety valve,safety valve
+COPI_0000113,kept: parents changed,electric motor,electric motor,motor elétrico,motor elétrico,Assembly,electric rotating machine
+COPI_0000114,kept: parents changed,emergency shut down valve,emergency shut down valve,válvula de parada de emergência,válvula de parada de emergência,valve,actuated valve
+COPI_0000115,kept: parents changed,fan,fan,ventilador,ventilador,Assembly,MaterialArtifact
 COPI_0000116,kept: parents changed,flow element,flow element,elemento de vazão,elemento de vazão,MaterialArtifact; instrument,instrument
-COPI_0000117,"kept: pt-br label lost, parents changed",flow indicator,flow indicator,indicador de fluxo,,indicator,flow measuring instrument
-COPI_0000118,"kept: pt-br label lost, parents changed",flow transmitter,flow transmitter,transmissor de fluxo,,transmitter,process variable transmitter
-COPI_0000119,"kept: pt-br label lost, parents changed",gate control valve,gate control valve,válvula de controle tipo gaveta,,control valve,control valve; gate valve
-COPI_0000120,kept: pt-br label lost,gate valve,gate valve,válvula gaveta,,valve,valve
-COPI_0000121,"kept: pt-br label lost, parents changed",gearbox,gearbox,caixa de engrenagens,,Assembly,transmitter force
-COPI_0000122,"kept: pt-br label lost, parents changed",globe control valve,globe control valve,válvula de controle globo,,control valve,control valve; globe valve
-COPI_0000123,kept: pt-br label lost,globe valve,globe valve,válvula globo,,valve,valve
-COPI_0000124,"kept: pt-br label lost, parents changed",heater,heater,aquecedor,,Assembly,MaterialArtifact
-COPI_0000125,"kept: pt-br label lost, parents changed",humidity analyser,humidity analyser,analisador de umidade,,instrument,analysing instrument
-COPI_0000126,kept: pt-br label lost,in line filter,in line filter,filtro em linha,,filter,filter
+COPI_0000117,kept: parents changed,flow indicator,flow indicator,indicador de fluxo,indicador de fluxo,indicator,flow measuring instrument
+COPI_0000118,kept: parents changed,flow transmitter,flow transmitter,transmissor de fluxo,transmissor de fluxo,transmitter,process variable transmitter
+COPI_0000119,kept: parents changed,gate control valve,gate control valve,válvula de controle tipo gaveta,válvula de controle tipo gaveta,control valve,control valve; gate valve
+COPI_0000120,kept,gate valve,gate valve,válvula gaveta,válvula gaveta,valve,valve
+COPI_0000121,kept: parents changed,gearbox,gearbox,caixa de engrenagens,caixa de engrenagens,Assembly,transmitter force
+COPI_0000122,kept: parents changed,globe control valve,globe control valve,válvula de controle globo,válvula de controle globo,control valve,control valve; globe valve
+COPI_0000123,kept,globe valve,globe valve,válvula globo,válvula globo,valve,valve
+COPI_0000124,kept: parents changed,heater,heater,aquecedor,aquecedor,Assembly,MaterialArtifact
+COPI_0000125,kept: parents changed,humidity analyser,humidity analyser,analisador de umidade,analisador de umidade,instrument,analysing instrument
+COPI_0000126,kept,in line filter,in line filter,filtro em linha,filtro em linha,filter,filter
 COPI_0000127,kept: parents changed,indicator,indicator,indicador,indicador,instrument,MaterialArtifact
-COPI_0000128,"kept: pt-br label lost, parents changed",level element,level element,elemento de nível,,instrument,detecting element
-COPI_0000129,"kept: pt-br label lost, parents changed",level indicator,level indicator,indicador de nível,,indicator,instrument
-COPI_0000130,kept: pt-br label lost,level sight glass,level sight glass,visor de nível,,sight glass,sight glass
-COPI_0000131,"kept: pt-br label lost, parents changed",level transmitter,level transmitter,transmissor de nível,,transmitter,process variable transmitter
-COPI_0000132,"kept: pt-br label lost, parents changed",limit switch,limit switch,limit switch,,instrument,position switch
-COPI_0000133,kept: pt-br label lost,manual valve,manual valve,válvula manual,,valve,valve
-COPI_0000134,"kept: pt-br label lost, parents changed",needle valve,needle valve,válvula agulha,,valve,globe valve
-COPI_0000135,kept: pt-br label lost,on off control valve,on off control valve,válvula de controle liga-desliga,,control valve,control valve
-COPI_0000136,"kept: pt-br label lost, parents changed",orifice plate,orifice plate,placa de orifício,,flow element,MaterialArtifact
-COPI_0000137,"kept: pt-br label lost, parents changed",phase sequence meter,phase sequence meter,medidor de sequência de fases,,instrument,electric variable measuring instrument
-COPI_0000138,"kept: pt-br label lost, parents changed",piston check valve,piston check valve,válvula de retenção tipo pistão,,check valve,lift check valve
-COPI_0000139,"kept: pt-br label lost, parents changed",plate heat exchanger,plate heat exchanger,trocador de calor de placas,,heat exchanger,non tubular heat exchanger
-COPI_0000140,"kept: pt-br label lost, parents changed",plug valve,plug valve,válvula plug,,valve,rotary valve
-COPI_0000141,kept: pt-br label lost,power transformer,power transformer,transformador de potência,,transformer,transformer
+COPI_0000128,kept: parents changed,level element,level element,elemento de nível,elemento de nível,instrument,detecting element
+COPI_0000129,kept: parents changed,level indicator,level indicator,indicador de nível,indicador de nível,indicator,instrument
+COPI_0000130,kept,level sight glass,level sight glass,visor de nível,visor de nível,sight glass,sight glass
+COPI_0000131,kept: parents changed,level transmitter,level transmitter,transmissor de nível,transmissor de nível,transmitter,process variable transmitter
+COPI_0000132,kept: parents changed,limit switch,limit switch,limit switch,limit switch,instrument,position switch
+COPI_0000133,kept,manual valve,manual valve,válvula manual,válvula manual,valve,valve
+COPI_0000134,kept: parents changed,needle valve,needle valve,válvula agulha,válvula agulha,valve,globe valve
+COPI_0000135,kept,on off control valve,on off control valve,válvula de controle liga-desliga,válvula de controle liga-desliga,control valve,control valve
+COPI_0000136,kept: parents changed,orifice plate,orifice plate,placa de orifício,placa de orifício,flow element,MaterialArtifact
+COPI_0000137,kept: parents changed,phase sequence meter,phase sequence meter,medidor de sequência de fases,medidor de sequência de fases,instrument,electric variable measuring instrument
+COPI_0000138,kept: parents changed,piston check valve,piston check valve,válvula de retenção tipo pistão,válvula de retenção tipo pistão,check valve,lift check valve
+COPI_0000139,kept: parents changed,plate heat exchanger,plate heat exchanger,trocador de calor de placas,trocador de calor de placas,heat exchanger,non tubular heat exchanger
+COPI_0000140,kept: parents changed,plug valve,plug valve,válvula plug,válvula plug,valve,rotary valve
+COPI_0000141,kept,power transformer,power transformer,transformador de potência,transformador de potência,transformer,transformer
 COPI_0000142,kept,pressure element,pressure element,elemento de pressão,elemento de pressão,instrument,instrument
-COPI_0000143,"kept: pt-br label lost, parents changed",pressure gauge,pressure gauge,manômetro,,indicator,process gauge
-COPI_0000144,"kept: pt-br label lost, parents changed",pressure transmitter,pressure transmitter,transmissor de pressão,,transmitter,process variable transmitter
-COPI_0000145,"kept: pt-br label lost, parents changed",relief valve,relief valve,válvula de alívio,,valve,pressure relief device
-COPI_0000146,kept: pt-br label lost,restriction orifice,restriction orifice,orifício de restrição,,flow modification accessory,flow modification accessory
-COPI_0000147,"kept: pt-br label lost, parents changed",safety relief valve,safety relief valve,válvula de segurança e alívio,,valve,safety valve
-COPI_0000148,"kept: pt-br label lost, parents changed",safety valve,safety valve,válvula de segurança,,valve,pressure relief device
-COPI_0000149,kept: pt-br label lost,self operating valve,self operating valve,válvula auto-operante,,valve,valve
-COPI_0000150,"kept: pt-br label lost, parents changed",solenoid valve,solenoid valve,válvula solenoide,,valve,actuated valve
-COPI_0000151,"kept: pt-br label lost, parents changed",storage tank,storage tank,tanque de armazenamento,,vessel,tank
-COPI_0000152,"kept: pt-br label lost, parents changed",strainer,strainer,filtro grosso,,MaterialArtifact,filter
-COPI_0000153,kept: pt-br label lost,swing check valve,swing check valve,válvula de retenção basculante,,check valve,check valve
-COPI_0000154,"kept: pt-br label lost, parents changed",temperature indicator,temperature indicator,indicador de temperatura,,indicator,instrument
-COPI_0000155,"kept: pt-br label lost, parents changed",temperature transmitter,temperature transmitter,transmissor de temperatura,,transmitter,process variable transmitter
-COPI_0000156,"kept: pt-br label lost, parents changed",thermowell,thermowell,poço termométrico,,instrument,MaterialArtifact
-COPI_0000157,"kept: pt-br label lost, parents changed",transmitter,transmitter,transmissor,,instrument,instrument equipment
-COPI_0000158,"kept: pt-br label lost, parents changed",vessel,vessel,vaso,,Assembly,containment device
-COPI_0000159,"kept: pt-br label lost, parents changed",vibration transmitter,vibration transmitter,transmissor de vibração,,transmitter,process variable transmitter
-COPI_0000160,"kept: pt-br label lost, parents changed",wafer check valve,wafer check valve,válvula de retenção wafer,,check valve,check valve; wafer pattern valve
+COPI_0000143,kept: parents changed,pressure gauge,pressure gauge,manômetro,manômetro,indicator,process gauge
+COPI_0000144,kept: parents changed,pressure transmitter,pressure transmitter,transmissor de pressão,transmissor de pressão,transmitter,process variable transmitter
+COPI_0000145,kept: parents changed,relief valve,relief valve,válvula de alívio,válvula de alívio,valve,pressure relief device
+COPI_0000146,kept,restriction orifice,restriction orifice,orifício de restrição,orifício de restrição,flow modification accessory,flow modification accessory
+COPI_0000147,kept: parents changed,safety relief valve,safety relief valve,válvula de segurança e alívio,válvula de segurança e alívio,valve,safety valve
+COPI_0000148,kept: parents changed,safety valve,safety valve,válvula de segurança,válvula de segurança,valve,pressure relief device
+COPI_0000149,kept,self operating valve,self operating valve,válvula auto-operante,válvula auto-operante,valve,valve
+COPI_0000150,kept: parents changed,solenoid valve,solenoid valve,válvula solenoide,válvula solenoide,valve,actuated valve
+COPI_0000151,kept: parents changed,storage tank,storage tank,tanque de armazenamento,tanque de armazenamento,vessel,tank
+COPI_0000152,kept: parents changed,strainer,strainer,filtro grosso,filtro grosso,MaterialArtifact,filter
+COPI_0000153,kept,swing check valve,swing check valve,válvula de retenção basculante,válvula de retenção basculante,check valve,check valve
+COPI_0000154,kept: parents changed,temperature indicator,temperature indicator,indicador de temperatura,indicador de temperatura,indicator,instrument
+COPI_0000155,kept: parents changed,temperature transmitter,temperature transmitter,transmissor de temperatura,transmissor de temperatura,transmitter,process variable transmitter
+COPI_0000156,kept: parents changed,thermowell,thermowell,poço termométrico,poço termométrico,instrument,MaterialArtifact
+COPI_0000157,kept: parents changed,transmitter,transmitter,transmissor,transmissor,instrument,instrument equipment
+COPI_0000158,kept: parents changed,vessel,vessel,vaso,vaso,Assembly,containment device
+COPI_0000159,kept: parents changed,vibration transmitter,vibration transmitter,transmissor de vibração,transmissor de vibração,transmitter,process variable transmitter
+COPI_0000160,kept: parents changed,wafer check valve,wafer check valve,válvula de retenção wafer,válvula de retenção wafer,check valve,check valve; wafer pattern valve
 COPI_0000161,kept: parents changed,backflow prevention function,backflow prevention function,função de prevenção de refluxo,função de prevenção de refluxo,DesignedFunction; flow control function,preventing function; stopping function
 COPI_0000162,kept: parents changed,binary flow control function,binary flow control function,função de controle binário de fluxo,função de controle binário de fluxo,process-controlled flow function,magnitude control function
 COPI_0000163,obsolete,flow restriction function,flow restriction function (deprecated),função de restrição de fluxo,,DesignedFunction,
@@ -191,178 +191,178 @@ COPI_0000197,obsolete,storage function,storage function (deprecated),função de
 COPI_0000199,obsolete,electrical power transformation function,electrical power transformation function (deprecated),função de transformação de energia elétrica,,DesignedFunction,
 COPI_0000200,kept: parents changed,electrical current interruption function,electrical current interruption function,função de interrupção de corrente elétrica,função de interrupção de corrente elétrica,DesignedFunction,stopping function
 COPI_0000201,obsolete,temperature sensor protection function,temperature sensor protection function (deprecated),função de proteção de sensor de temperatura,,DesignedFunction,
-COPI_0000205,kept: pt-br label lost,absolute pressure transmitter,absolute pressure transmitter,transmissor de pressão absoluta,,pressure transmitter,pressure transmitter
-COPI_0000206,"kept: pt-br label lost, parents changed",accumulator,accumulator,acumulador,,vessel,MaterialArtifact
+COPI_0000205,kept,absolute pressure transmitter,absolute pressure transmitter,transmissor de pressão absoluta,transmissor de pressão absoluta,pressure transmitter,pressure transmitter
+COPI_0000206,kept: parents changed,accumulator,accumulator,acumulador,acumulador,vessel,MaterialArtifact
 COPI_0000207,kept: parents changed,actuator,actuator,atuador,atuador,Assembly,MaterialArtifact; transducer
-COPI_0000208,"kept: pt-br label lost, parents changed",agitator,agitator,agitador,,mixer,dynamic mixer
-COPI_0000209,"kept: pt-br label lost, parents changed",air cooled heat exchanger,air cooled heat exchanger,trocador de calor resfriado a ar,,heat exchanger,cooler
+COPI_0000208,kept: parents changed,agitator,agitator,agitador,agitador,mixer,dynamic mixer
+COPI_0000209,kept: parents changed,air cooled heat exchanger,air cooled heat exchanger,trocador de calor resfriado a ar,trocador de calor resfriado a ar,heat exchanger,cooler
 COPI_0000210,kept,analogue temperature indicator,analogue temperature indicator,indicador analógico de temperatura,indicador analógico de temperatura,instrument,instrument
-COPI_0000211,"kept: pt-br label lost, parents changed",angle valve body,angle valve body,corpo de válvula angular,,MaterialArtifact; valve body,valve body
+COPI_0000211,kept: parents changed,angle valve body,angle valve body,corpo de válvula angular,corpo de válvula angular,MaterialArtifact; valve body,valve body
 COPI_0000212,kept: parents changed,anode,anode,ânodo,ânodo,Assembly; MaterialArtifact,MaterialArtifact; electrical device
-COPI_0000213,"kept: pt-br label lost, parents changed",axial displacement transmitter,axial displacement transmitter,transmissor de deslocamento axial,,transmitter,displacement transmitter
-COPI_0000214,"kept: pt-br label lost, parents changed",basin,basin,bacia,,vessel,containment device
-COPI_0000215,"kept: pt-br label lost, parents changed",bearing,bearing,mancal,,MaterialArtifact,support device
-COPI_0000216,"kept: pt-br label lost, parents changed",bell nipple,bell nipple,bell nipple,,pipe,piping network segment
-COPI_0000217,kept: pt-br label lost,boiler,boiler,caldeira,,heater,heater
-COPI_0000218,"kept: pt-br label lost, parents changed",bottom hole assembly,bottom hole assembly,conjunto de fundo de poço,,Assembly,drilling component
-COPI_0000219,"kept: pt-br label lost, parents changed",brake,brake,freio,,Assembly,MaterialArtifact
-COPI_0000220,"kept: pt-br label lost, parents changed",burner,burner,queimador,,heater,MaterialArtifact
-COPI_0000221,"kept: pt-br label lost, parents changed",cable tray,cable tray,bandeja de cabos,,Assembly,MaterialArtifact
+COPI_0000213,kept: parents changed,axial displacement transmitter,axial displacement transmitter,transmissor de deslocamento axial,transmissor de deslocamento axial,transmitter,displacement transmitter
+COPI_0000214,kept: parents changed,basin,basin,bacia,bacia,vessel,containment device
+COPI_0000215,kept: parents changed,bearing,bearing,mancal,mancal,MaterialArtifact,support device
+COPI_0000216,kept: parents changed,bell nipple,bell nipple,bell nipple,bell nipple,pipe,piping network segment
+COPI_0000217,kept,boiler,boiler,caldeira,caldeira,heater,heater
+COPI_0000218,kept: parents changed,bottom hole assembly,bottom hole assembly,conjunto de fundo de poço,conjunto de fundo de poço,Assembly,drilling component
+COPI_0000219,kept: parents changed,brake,brake,freio,freio,Assembly,MaterialArtifact
+COPI_0000220,kept: parents changed,burner,burner,queimador,queimador,heater,MaterialArtifact
+COPI_0000221,kept: parents changed,cable tray,cable tray,bandeja de cabos,bandeja de cabos,Assembly,MaterialArtifact
 COPI_0000222,kept: parents changed,casing,casing,casing,casing,Assembly,MaterialArtifact; enclosure
-COPI_0000223,"kept: pt-br label lost, parents changed",cathodic protection system,cathodic protection system,sistema de proteção catódica,,EngineeredSystem,corrosion protection system
-COPI_0000224,"kept: pt-br label lost, parents changed",centrifugal compressor casing,centrifugal compressor casing,invólucro,,Assembly; casing,compressor casing
-COPI_0000225,kept: pt-br label lost,centrifuge,centrifuge,centrífuga,,separator,separator
-COPI_0000226,kept: pt-br label lost,check valve body,check valve body,corpo de válvula de retenção,,valve body,valve body
-COPI_0000227,"kept: pt-br label lost, parents changed",check valve closure member,check valve closure member,membro de fechamento de válvula de retenção,,MaterialArtifact,valve closure member
-COPI_0000228,"kept: pt-br label lost, parents changed",christmas tree,christmas tree,árvore de natal,,Assembly,piping system
-COPI_0000229,"kept: pt-br label lost, parents changed",chromatograph,chromatograph,cromatógrafo,,instrument,process analyser
-COPI_0000230,kept: pt-br label lost,compensator,compensator,compensador,,MaterialArtifact,MaterialArtifact
-COPI_0000231,kept: pt-br label lost,compressor casing,compressor casing,Invólucro,,casing,casing
-COPI_0000232,"kept: pt-br label lost, parents changed",condenser,condenser,condensador,,heat exchanger,cooler
-COPI_0000233,"kept: pt-br label lost, parents changed",conductivity transmitter,conductivity transmitter,transmissor de condutividade,,transmitter,conductivity meter
-COPI_0000234,"kept: pt-br label lost, parents changed",controller,controller,controlador,,instrument,regulator
-COPI_0000235,kept: pt-br label lost,cooler,cooler,resfriador,,heat exchanger,heat exchanger
-COPI_0000236,"kept: pt-br label lost, parents changed",cooling tower,cooling tower,torre de resfriamento,,cooler,air cooled heat exchanger
-COPI_0000237,kept: pt-br label lost,coriolis mass flow meter,coriolis mass flow meter,medidor de vazão Coriolis,,flow meter,flow meter
+COPI_0000223,kept: parents changed,cathodic protection system,cathodic protection system,sistema de proteção catódica,sistema de proteção catódica,EngineeredSystem,corrosion protection system
+COPI_0000224,kept: parents changed,centrifugal compressor casing,centrifugal compressor casing,invólucro,invólucro,Assembly; casing,compressor casing
+COPI_0000225,kept,centrifuge,centrifuge,centrífuga,centrífuga,separator,separator
+COPI_0000226,kept,check valve body,check valve body,corpo de válvula de retenção,corpo de válvula de retenção,valve body,valve body
+COPI_0000227,kept: parents changed,check valve closure member,check valve closure member,membro de fechamento de válvula de retenção,membro de fechamento de válvula de retenção,MaterialArtifact,valve closure member
+COPI_0000228,kept: parents changed,christmas tree,christmas tree,árvore de natal,árvore de natal,Assembly,piping system
+COPI_0000229,kept: parents changed,chromatograph,chromatograph,cromatógrafo,cromatógrafo,instrument,process analyser
+COPI_0000230,kept,compensator,compensator,compensador,compensador,MaterialArtifact,MaterialArtifact
+COPI_0000231,kept,compressor casing,compressor casing,Invólucro,Invólucro,casing,casing
+COPI_0000232,kept: parents changed,condenser,condenser,condensador,condensador,heat exchanger,cooler
+COPI_0000233,kept: parents changed,conductivity transmitter,conductivity transmitter,transmissor de condutividade,transmissor de condutividade,transmitter,conductivity meter
+COPI_0000234,kept: parents changed,controller,controller,controlador,controlador,instrument,regulator
+COPI_0000235,kept,cooler,cooler,resfriador,resfriador,heat exchanger,heat exchanger
+COPI_0000236,kept: parents changed,cooling tower,cooling tower,torre de resfriamento,torre de resfriamento,cooler,air cooled heat exchanger
+COPI_0000237,kept,coriolis mass flow meter,coriolis mass flow meter,medidor de vazão Coriolis,medidor de vazão Coriolis,flow meter,flow meter
 COPI_0000238,kept,coupling,coupling,acoplamento,acoplamento,MaterialArtifact,MaterialArtifact
-COPI_0000239,"kept: pt-br label lost, parents changed",damper,damper,amortecedor,,Assembly,MaterialArtifact
-COPI_0000240,kept: pt-br label lost,deaerator,deaerator,desaerador,,separator,separator
-COPI_0000241,"kept: pt-br label lost, parents changed",degasser,degasser,degaseificador,,separator,flash separator
-COPI_0000242,"kept: pt-br label lost, parents changed",dehumidifier,dehumidifier,desumidificador,,Assembly,MaterialArtifact
-COPI_0000243,"kept: pt-br label lost, parents changed",dehydrator,dehydrator,desidratador,,separator,vessel
-COPI_0000244,"kept: pt-br label lost, parents changed",demister,demister,demister,,separator,MaterialArtifact
-COPI_0000245,"kept: pt-br label lost, parents changed",densitometer,densitometer,densitômetro,,instrument,measuring instrument
-COPI_0000246,kept: pt-br label lost,detector,detector,detector,,instrument,instrument
-COPI_0000247,"kept: pt-br label lost, parents changed",dew point analyser,dew point analyser,analisador de ponto de orvalho,,instrument,process analyser
-COPI_0000248,"kept: pt-br label lost, parents changed",diaphragm actuator,diaphragm actuator,atuador de diafragma,,actuator,controlled actuator
-COPI_0000249,kept: pt-br label lost,diaphragm pump,diaphragm pump,bomba de diafragma,,reciprocating pump,reciprocating pump
-COPI_0000250,"kept: pt-br label lost, parents changed",diesel engine,diesel engine,motor diesel,,engine,reciprocating piston engine
-COPI_0000251,"kept: pt-br label lost, parents changed",differential pressure measuring element,differential pressure measuring element,elemento medidor de pressão diferencial,,MaterialArtifact; pressure element,pressure measuring element
-COPI_0000252,"kept: pt-br label lost, parents changed",differential pressure switch,differential pressure switch,interruptor de pressão diferencial,,instrument,pressure switch
-COPI_0000253,"kept: pt-br label lost, parents changed",diffuser,diffuser,difusor,,Assembly,MaterialArtifact
-COPI_0000254,"kept: pt-br label lost, parents changed",display,display,display,,instrument,MaterialArtifact
-COPI_0000255,"kept: pt-br label lost, parents changed",distillation column,distillation column,coluna de destilação,,separator,process column
-COPI_0000256,kept: pt-br label lost,diverter,diverter,diverter,,MaterialArtifact,MaterialArtifact
-COPI_0000257,"kept: pt-br label lost, parents changed",drive shaft,drive shaft,eixo de transmissão,,Assembly; MaterialArtifact,energy transferrer
-COPI_0000258,"kept: pt-br label lost, parents changed",dryer,dryer,secador,,Assembly,MaterialArtifact
-COPI_0000259,kept: pt-br label lost,eductor,eductor,edutor,,pump,pump
-COPI_0000260,"kept: pt-br label lost, parents changed",electric actuator,electric actuator,atuador elétrico,,actuator,controlled actuator
-COPI_0000261,"kept: pt-br label lost, parents changed",electric generator,electric generator,gerador elétrico,,Assembly,generator
-COPI_0000263,kept: pt-br label lost,electrical connector,electrical connector,conector elétrico,,MaterialArtifact,MaterialArtifact
-COPI_0000264,kept: pt-br label lost,engine,engine,motor,,motor,motor
-COPI_0000265,"kept: pt-br label lost, parents changed",expansion joint,expansion joint,junta de expansão,,MaterialArtifact,joint
-COPI_0000266,"kept: pt-br label lost, parents changed",filter cartridge,filter cartridge,cartucho de filtro,,filter,filter element
-COPI_0000267,kept: pt-br label lost,filter element,filter element,elemento filtrante,,filter,filter
-COPI_0000268,kept: pt-br label lost,filter press,filter press,prensa filtrante,,filter,filter
-COPI_0000269,"kept: pt-br label lost, parents changed",finned tube heat exchanger,finned tube heat exchanger,trocador de calor de tubos aletados,,heat exchanger,indirect contact heat exchanger
-COPI_0000270,kept: pt-br label lost,fired heater,fired heater,aquecedor a combustão,,heater,heater
-COPI_0000271,"kept: pt-br label lost, parents changed",flame arrestor,flame arrestor,arrestador de chama,,MaterialArtifact,arrestor
-COPI_0000272,kept: pt-br label lost,flame detector,flame detector,detector de chama,,detector,detector
-COPI_0000273,"kept: pt-br label lost, parents changed",flange,flange,flange,,coupling,MaterialArtifact
-COPI_0000274,kept: pt-br label lost,flare,flare,flare,,burner,burner
-COPI_0000275,kept: pt-br label lost,flare tip,flare tip,queimador de flare,,burner,burner
-COPI_0000276,"kept: pt-br label lost, parents changed",flash drum,flash drum,tambor de flash,,drum,vessel
-COPI_0000277,kept: pt-br label lost,flexible riser,flexible riser,riser flexível,,riser,riser
-COPI_0000278,"kept: pt-br label lost, parents changed",flow meter,flow meter,medidor de vazão,,instrument,instrument equipment
-COPI_0000279,"kept: pt-br label lost, parents changed",flow switch,flow switch,interruptor de fluxo,,instrument,process switch
-COPI_0000280,kept: pt-br label lost,flowline,flowline,linha de fluxo,,pipeline,pipeline
-COPI_0000281,kept: pt-br label lost,furnace,furnace,forno,,heater,heater
-COPI_0000282,"kept: pt-br label lost, parents changed",fuse,fuse,fusível,,Assembly,electrical element
-COPI_0000283,kept: pt-br label lost,gas cyclone separator,gas cyclone separator,separador ciclônico de gás,,separator,separator
-COPI_0000284,kept: pt-br label lost,gas detector,gas detector,detector de gás,,detector,detector
-COPI_0000285,"kept: pt-br label lost, parents changed",gas engine,gas engine,motor a gás,,engine,reciprocating piston engine
-COPI_0000286,kept: pt-br label lost,gas turbine,gas turbine,turbina a gás,,turbine,turbine
-COPI_0000287,"kept: pt-br label lost, parents changed",gasket,gasket,junta,,MaterialArtifact,seal
+COPI_0000239,kept: parents changed,damper,damper,amortecedor,amortecedor,Assembly,MaterialArtifact
+COPI_0000240,kept,deaerator,deaerator,desaerador,desaerador,separator,separator
+COPI_0000241,kept: parents changed,degasser,degasser,degaseificador,degaseificador,separator,flash separator
+COPI_0000242,kept: parents changed,dehumidifier,dehumidifier,desumidificador,desumidificador,Assembly,MaterialArtifact
+COPI_0000243,kept: parents changed,dehydrator,dehydrator,desidratador,desidratador,separator,vessel
+COPI_0000244,kept: parents changed,demister,demister,demister,demister,separator,MaterialArtifact
+COPI_0000245,kept: parents changed,densitometer,densitometer,densitômetro,densitômetro,instrument,measuring instrument
+COPI_0000246,kept,detector,detector,detector,detector,instrument,instrument
+COPI_0000247,kept: parents changed,dew point analyser,dew point analyser,analisador de ponto de orvalho,analisador de ponto de orvalho,instrument,process analyser
+COPI_0000248,kept: parents changed,diaphragm actuator,diaphragm actuator,atuador de diafragma,atuador de diafragma,actuator,controlled actuator
+COPI_0000249,kept,diaphragm pump,diaphragm pump,bomba de diafragma,bomba de diafragma,reciprocating pump,reciprocating pump
+COPI_0000250,kept: parents changed,diesel engine,diesel engine,motor diesel,motor diesel,engine,reciprocating piston engine
+COPI_0000251,kept: parents changed,differential pressure measuring element,differential pressure measuring element,elemento medidor de pressão diferencial,elemento medidor de pressão diferencial,MaterialArtifact; pressure element,pressure measuring element
+COPI_0000252,kept: parents changed,differential pressure switch,differential pressure switch,interruptor de pressão diferencial,interruptor de pressão diferencial,instrument,pressure switch
+COPI_0000253,kept: parents changed,diffuser,diffuser,difusor,difusor,Assembly,MaterialArtifact
+COPI_0000254,kept: parents changed,display,display,display,display,instrument,MaterialArtifact
+COPI_0000255,kept: parents changed,distillation column,distillation column,coluna de destilação,coluna de destilação,separator,process column
+COPI_0000256,kept,diverter,diverter,diverter,diverter,MaterialArtifact,MaterialArtifact
+COPI_0000257,kept: parents changed,drive shaft,drive shaft,eixo de transmissão,eixo de transmissão,Assembly; MaterialArtifact,energy transferrer
+COPI_0000258,kept: parents changed,dryer,dryer,secador,secador,Assembly,MaterialArtifact
+COPI_0000259,kept,eductor,eductor,edutor,edutor,pump,pump
+COPI_0000260,kept: parents changed,electric actuator,electric actuator,atuador elétrico,atuador elétrico,actuator,controlled actuator
+COPI_0000261,kept: parents changed,electric generator,electric generator,gerador elétrico,gerador elétrico,Assembly,generator
+COPI_0000263,kept,electrical connector,electrical connector,conector elétrico,conector elétrico,MaterialArtifact,MaterialArtifact
+COPI_0000264,kept,engine,engine,motor,motor,motor,motor
+COPI_0000265,kept: parents changed,expansion joint,expansion joint,junta de expansão,junta de expansão,MaterialArtifact,joint
+COPI_0000266,kept: parents changed,filter cartridge,filter cartridge,cartucho de filtro,cartucho de filtro,filter,filter element
+COPI_0000267,kept,filter element,filter element,elemento filtrante,elemento filtrante,filter,filter
+COPI_0000268,kept,filter press,filter press,prensa filtrante,prensa filtrante,filter,filter
+COPI_0000269,kept: parents changed,finned tube heat exchanger,finned tube heat exchanger,trocador de calor de tubos aletados,trocador de calor de tubos aletados,heat exchanger,indirect contact heat exchanger
+COPI_0000270,kept,fired heater,fired heater,aquecedor a combustão,aquecedor a combustão,heater,heater
+COPI_0000271,kept: parents changed,flame arrestor,flame arrestor,arrestador de chama,arrestador de chama,MaterialArtifact,arrestor
+COPI_0000272,kept,flame detector,flame detector,detector de chama,detector de chama,detector,detector
+COPI_0000273,kept: parents changed,flange,flange,flange,flange,coupling,MaterialArtifact
+COPI_0000274,kept,flare,flare,flare,flare,burner,burner
+COPI_0000275,kept,flare tip,flare tip,queimador de flare,queimador de flare,burner,burner
+COPI_0000276,kept: parents changed,flash drum,flash drum,tambor de flash,tambor de flash,drum,vessel
+COPI_0000277,kept,flexible riser,flexible riser,riser flexível,riser flexível,riser,riser
+COPI_0000278,kept: parents changed,flow meter,flow meter,medidor de vazão,medidor de vazão,instrument,instrument equipment
+COPI_0000279,kept: parents changed,flow switch,flow switch,interruptor de fluxo,interruptor de fluxo,instrument,process switch
+COPI_0000280,kept,flowline,flowline,linha de fluxo,linha de fluxo,pipeline,pipeline
+COPI_0000281,kept,furnace,furnace,forno,forno,heater,heater
+COPI_0000282,kept: parents changed,fuse,fuse,fusível,fusível,Assembly,electrical element
+COPI_0000283,kept,gas cyclone separator,gas cyclone separator,separador ciclônico de gás,separador ciclônico de gás,separator,separator
+COPI_0000284,kept,gas detector,gas detector,detector de gás,detector de gás,detector,detector
+COPI_0000285,kept: parents changed,gas engine,gas engine,motor a gás,motor a gás,engine,reciprocating piston engine
+COPI_0000286,kept,gas turbine,gas turbine,turbina a gás,turbina a gás,turbine,turbine
+COPI_0000287,kept: parents changed,gasket,gasket,junta,junta,MaterialArtifact,seal
 COPI_0000288,kept: parents changed,gear casing,gear casing,carcaça de caixa de engrenagens,carcaça de caixa de engrenagens,MaterialArtifact; casing,MaterialArtifact; housing
-COPI_0000289,"kept: pt-br label lost, parents changed",gear pump,gear pump,bomba de engrenagem,,pump,rotary pump
+COPI_0000289,kept: parents changed,gear pump,gear pump,bomba de engrenagem,bomba de engrenagem,pump,rotary pump
 COPI_0000290,kept: parents changed,gear wheel,gear wheel,roda dentada,roda dentada,MaterialArtifact; gearbox,MaterialArtifact; transmitter force
-COPI_0000291,kept: pt-br label lost,globe valve body,globe valve body,corpo de válvula globo,,valve body,valve body
-COPI_0000292,"kept: pt-br label lost, parents changed",gravity separator,gravity separator,separador gravitacional,,separator,fluid separator
-COPI_0000293,"kept: pt-br label lost, parents changed",header,header,header,,manifold,piping network segment
+COPI_0000291,kept,globe valve body,globe valve body,corpo de válvula globo,corpo de válvula globo,valve body,valve body
+COPI_0000292,kept: parents changed,gravity separator,gravity separator,separador gravitacional,separador gravitacional,separator,fluid separator
+COPI_0000293,kept: parents changed,header,header,header,header,manifold,piping network segment
 COPI_0000294,kept: parents changed,heat transfer plate,heat transfer plate,MaterialArtifact que possui uma HeatTransferFunction e,MaterialArtifact que possui uma HeatTransferFunction e,MaterialArtifact,MaterialArtifact; plate
-COPI_0000295,"kept: pt-br label lost, parents changed",hopper,hopper,hopper,,vessel,containment device
-COPI_0000296,"kept: pt-br label lost, parents changed",hose,hose,mangueira,,pipe,tubular
+COPI_0000295,kept: parents changed,hopper,hopper,hopper,hopper,vessel,containment device
+COPI_0000296,kept: parents changed,hose,hose,mangueira,mangueira,pipe,tubular
 COPI_0000297,kept: parents changed,housing,housing,carcaça,carcaça,Assembly,enclosure
-COPI_0000298,"kept: pt-br label lost, parents changed",hydraulic actuator,hydraulic actuator,atuador hidráulico,,actuator,controlled actuator
-COPI_0000299,kept: pt-br label lost,hydraulic motor,hydraulic motor,motor hidráulico,,motor,motor
-COPI_0000300,kept: pt-br label lost,hydraulic pump,hydraulic pump,bomba hidráulica,,positive displacement pump,positive displacement pump
-COPI_0000301,"kept: pt-br label lost, parents changed",hydrocyclone,hydrocyclone,hidrociclone,,separator,cyclone
+COPI_0000298,kept: parents changed,hydraulic actuator,hydraulic actuator,atuador hidráulico,atuador hidráulico,actuator,controlled actuator
+COPI_0000299,kept,hydraulic motor,hydraulic motor,motor hidráulico,motor hidráulico,motor,motor
+COPI_0000300,kept,hydraulic pump,hydraulic pump,bomba hidráulica,bomba hidráulica,positive displacement pump,positive displacement pump
+COPI_0000301,kept: parents changed,hydrocyclone,hydrocyclone,hidrociclone,hidrociclone,separator,cyclone
 COPI_0000302,kept: parents changed,impeller,impeller,impulsor,impulsor,Assembly; MaterialArtifact,MaterialArtifact; mechanical to mechanical energy converter
-COPI_0000303,kept: pt-br label lost,incinerator,incinerator,incinerador,,furnace,furnace
-COPI_0000304,"kept: pt-br label lost, parents changed",injection pump,injection pump,bomba de injeção,,pump,positive displacement pump
-COPI_0000305,kept: pt-br label lost,injection well,injection well,poço de injeção,,well,well
-COPI_0000306,"kept: pt-br label lost, parents changed",input shaft,input shaft,eixo de entrada,,MaterialArtifact; shaft,shaft
-COPI_0000307,"kept: pt-br label lost, parents changed",kettle reboiler,kettle reboiler,refervedor tipo kettle,,heat exchanger,reboiler
-COPI_0000308,kept: pt-br label lost,knock out drum,knock out drum,vaso separador de condensado,,drum,drum
-COPI_0000309,"kept: pt-br label lost, parents changed",level switch,level switch,interruptor de nível,,instrument,level measuring instrument
-COPI_0000310,"kept: pt-br label lost, parents changed",load cell,load cell,célula de carga,,instrument,transducer
+COPI_0000303,kept,incinerator,incinerator,incinerador,incinerador,furnace,furnace
+COPI_0000304,kept: parents changed,injection pump,injection pump,bomba de injeção,bomba de injeção,pump,positive displacement pump
+COPI_0000305,kept,injection well,injection well,poço de injeção,poço de injeção,well,well
+COPI_0000306,kept: parents changed,input shaft,input shaft,eixo de entrada,eixo de entrada,MaterialArtifact; shaft,shaft
+COPI_0000307,kept: parents changed,kettle reboiler,kettle reboiler,refervedor tipo kettle,refervedor tipo kettle,heat exchanger,reboiler
+COPI_0000308,kept,knock out drum,knock out drum,vaso separador de condensado,vaso separador de condensado,drum,drum
+COPI_0000309,kept: parents changed,level switch,level switch,interruptor de nível,interruptor de nível,instrument,level measuring instrument
+COPI_0000310,kept: parents changed,load cell,load cell,célula de carga,célula de carga,instrument,transducer
 COPI_0000311,kept,manifold,manifold,manifold,manifold,Assembly,Assembly
-COPI_0000312,kept: pt-br label lost,manual actuator,manual actuator,atuador manual,,actuator,actuator
-COPI_0000313,"kept: pt-br label lost, parents changed",mill,mill,moinho,,Assembly,tool
-COPI_0000314,"kept: pt-br label lost, parents changed",mixer,mixer,misturador,,Assembly,MaterialArtifact
-COPI_0000315,"kept: pt-br label lost, parents changed",motor,motor,motor,,Assembly,driver function
+COPI_0000312,kept,manual actuator,manual actuator,atuador manual,atuador manual,actuator,actuator
+COPI_0000313,kept: parents changed,mill,mill,moinho,moinho,Assembly,tool
+COPI_0000314,kept: parents changed,mixer,mixer,misturador,misturador,Assembly,MaterialArtifact
+COPI_0000315,kept: parents changed,motor,motor,motor,motor,Assembly,driver function
 COPI_0000316,kept: parents changed,nozzle,nozzle,bocal,bocal,MaterialArtifact,MaterialArtifact; fluid port
-COPI_0000317,"kept: pt-br label lost, parents changed",output shaft,output shaft,eixo de saída,,MaterialArtifact; shaft,shaft
+COPI_0000317,kept: parents changed,output shaft,output shaft,eixo de saída,eixo de saída,MaterialArtifact; shaft,shaft
 COPI_0000318,kept: parents changed,pig launcher,pig launcher,lançador de pig,lançador de pig,MaterialArtifact; vessel,MaterialArtifact; pressure vessel
 COPI_0000319,kept: parents changed,pig receiver,pig receiver,recebedor de pig,recebedor de pig,MaterialArtifact; vessel,MaterialArtifact; receiver
-COPI_0000320,"kept: pt-br label lost, parents changed",pig trap,pig trap,armadilha de pig,,Assembly,tool
+COPI_0000320,kept: parents changed,pig trap,pig trap,armadilha de pig,armadilha de pig,Assembly,tool
 COPI_0000321,kept: parents changed,pipe,pipe,tubo,tubo,MaterialArtifact,MaterialArtifact; fluid conductor
-COPI_0000322,"kept: pt-br label lost, parents changed",pipe bend,pipe bend,curva de tubo,,pipe,MaterialArtifact
-COPI_0000323,"kept: pt-br label lost, parents changed",pipe elbow,pipe elbow,cotovelo de tubulação,,pipe,elbow
-COPI_0000324,"kept: pt-br label lost, parents changed",pipe reducer,pipe reducer,redutor de tubulação,,pipe,reducer
-COPI_0000325,"kept: pt-br label lost, parents changed",pipe tee,pipe tee,tê de tubulação,,pipe,MaterialArtifact
-COPI_0000326,kept: pt-br label lost,pipeline,pipeline,pipeline,,EngineeredSystem,EngineeredSystem
-COPI_0000327,"kept: pt-br label lost, parents changed",pneumatic actuator,pneumatic actuator,atuador pneumático,,actuator,controlled actuator
-COPI_0000328,"kept: pt-br label lost, parents changed",pneumatic motor,pneumatic motor,motor pneumático,,motor,air motor
-COPI_0000329,kept: pt-br label lost,port,port,MaterialArtifact que possui uma InterfacingFunction e,,MaterialArtifact,MaterialArtifact
-COPI_0000330,"kept: pt-br label lost, parents changed",position transmitter,position transmitter,transmissor de posição,,transmitter,process variable transmitter
-COPI_0000331,kept: pt-br label lost,positive displacement pump,positive displacement pump,bomba de deslocamento positivo,,pump,pump
-COPI_0000332,"kept: pt-br label lost, parents changed",power transformer primary winding,power transformer primary winding,enrolamento de transformador,,MaterialArtifact,transformer primary winding
-COPI_0000333,"kept: pt-br label lost, parents changed",power transformer secondary winding,power transformer secondary winding,enrolamento secundário de transformador de potência,,MaterialArtifact,transformer secondary winding
-COPI_0000334,"kept: pt-br label lost, parents changed",pressure indicating transmitter,pressure indicating transmitter,transmissor indicador de pressão,,transmitter,MaterialArtifact
-COPI_0000335,"kept: pt-br label lost, parents changed",pump casing,pump casing,carcaça de bomba,,MaterialArtifact; casing,casing
-COPI_0000336,"kept: pt-br label lost, parents changed",pump shaft,pump shaft,eixo de bomba,,MaterialArtifact,shaft
-COPI_0000337,"kept: pt-br label lost, parents changed",reciprocating pump,reciprocating pump,bomba alternativa,,pump,positive displacement pump
-COPI_0000338,"kept: pt-br label lost, parents changed",relay,relay,relé,,MaterialArtifact,switching device
-COPI_0000339,kept: pt-br label lost,riser,riser,riser,,pipe,pipe
-COPI_0000340,kept: pt-br label lost,rotary actuator,rotary actuator,atuador rotativo,,actuator,actuator
-COPI_0000341,kept: pt-br label lost,rotary pump,rotary pump,bomba rotativa,,positive displacement pump,positive displacement pump
-COPI_0000342,"kept: pt-br label lost, parents changed",rotor,rotor,rotor,,Assembly,MaterialArtifact
-COPI_0000343,"kept: pt-br label lost, parents changed",rupture disc,rupture disc,disco de ruptura,,instrument,overpressure protector
-COPI_0000344,kept: pt-br label lost,scraper,scraper,raspador,,MaterialArtifact,MaterialArtifact
-COPI_0000345,kept: pt-br label lost,scrubber,scrubber,lavador de gases,,separator,separator
-COPI_0000346,"kept: pt-br label lost, parents changed",shaft,shaft,eixo,,Assembly,MaterialArtifact
-COPI_0000347,"kept: pt-br label lost, parents changed",shaker,shaker,agitador,,Assembly,MaterialArtifact
-COPI_0000348,"kept: pt-br label lost, parents changed",shear ram,shear ram,aríete de corte,,Assembly,ram
-COPI_0000349,"kept: pt-br label lost, parents changed",sheave,sheave,polia,,MaterialArtifact,wheel
-COPI_0000350,"kept: pt-br label lost, parents changed",silencer,silencer,silenciador,,Assembly,MaterialArtifact
-COPI_0000351,"kept: pt-br label lost, parents changed",silo,silo,silo,,vessel,containment device
-COPI_0000352,"kept: pt-br label lost, parents changed",skid,skid,skid,,Assembly,support device
-COPI_0000353,"kept: pt-br label lost, parents changed",solenoid actuator,solenoid actuator,atuador solenoide,,actuator; electric actuator,electric actuator
-COPI_0000354,kept: pt-br label lost,spacer,spacer,espaçador,,MaterialArtifact,MaterialArtifact
-COPI_0000355,kept: pt-br label lost,stator,stator,MaterialArtifact que possui uma StationaryMachineComponentFunction e,,MaterialArtifact,MaterialArtifact
-COPI_0000356,"kept: pt-br label lost, parents changed",switch contact,switch contact,contato de chave,,MaterialArtifact,electrical contact
-COPI_0000357,"kept: pt-br label lost, parents changed",switchboard,switchboard,quadro de distribuição,,Assembly,switching device
+COPI_0000322,kept: parents changed,pipe bend,pipe bend,curva de tubo,curva de tubo,pipe,MaterialArtifact
+COPI_0000323,kept: parents changed,pipe elbow,pipe elbow,cotovelo de tubulação,cotovelo de tubulação,pipe,elbow
+COPI_0000324,kept: parents changed,pipe reducer,pipe reducer,redutor de tubulação,redutor de tubulação,pipe,reducer
+COPI_0000325,kept: parents changed,pipe tee,pipe tee,tê de tubulação,tê de tubulação,pipe,MaterialArtifact
+COPI_0000326,kept,pipeline,pipeline,pipeline,pipeline,EngineeredSystem,EngineeredSystem
+COPI_0000327,kept: parents changed,pneumatic actuator,pneumatic actuator,atuador pneumático,atuador pneumático,actuator,controlled actuator
+COPI_0000328,kept: parents changed,pneumatic motor,pneumatic motor,motor pneumático,motor pneumático,motor,air motor
+COPI_0000329,kept,port,port,MaterialArtifact que possui uma InterfacingFunction e,MaterialArtifact que possui uma InterfacingFunction e,MaterialArtifact,MaterialArtifact
+COPI_0000330,kept: parents changed,position transmitter,position transmitter,transmissor de posição,transmissor de posição,transmitter,process variable transmitter
+COPI_0000331,kept,positive displacement pump,positive displacement pump,bomba de deslocamento positivo,bomba de deslocamento positivo,pump,pump
+COPI_0000332,kept: parents changed,power transformer primary winding,power transformer primary winding,enrolamento de transformador,enrolamento de transformador,MaterialArtifact,transformer primary winding
+COPI_0000333,kept: parents changed,power transformer secondary winding,power transformer secondary winding,enrolamento secundário de transformador de potência,enrolamento secundário de transformador de potência,MaterialArtifact,transformer secondary winding
+COPI_0000334,kept: parents changed,pressure indicating transmitter,pressure indicating transmitter,transmissor indicador de pressão,transmissor indicador de pressão,transmitter,MaterialArtifact
+COPI_0000335,kept: parents changed,pump casing,pump casing,carcaça de bomba,carcaça de bomba,MaterialArtifact; casing,casing
+COPI_0000336,kept: parents changed,pump shaft,pump shaft,eixo de bomba,eixo de bomba,MaterialArtifact,shaft
+COPI_0000337,kept: parents changed,reciprocating pump,reciprocating pump,bomba alternativa,bomba alternativa,pump,positive displacement pump
+COPI_0000338,kept: parents changed,relay,relay,relé,relé,MaterialArtifact,switching device
+COPI_0000339,kept,riser,riser,riser,riser,pipe,pipe
+COPI_0000340,kept,rotary actuator,rotary actuator,atuador rotativo,atuador rotativo,actuator,actuator
+COPI_0000341,kept,rotary pump,rotary pump,bomba rotativa,bomba rotativa,positive displacement pump,positive displacement pump
+COPI_0000342,kept: parents changed,rotor,rotor,rotor,rotor,Assembly,MaterialArtifact
+COPI_0000343,kept: parents changed,rupture disc,rupture disc,disco de ruptura,disco de ruptura,instrument,overpressure protector
+COPI_0000344,kept,scraper,scraper,raspador,raspador,MaterialArtifact,MaterialArtifact
+COPI_0000345,kept,scrubber,scrubber,lavador de gases,lavador de gases,separator,separator
+COPI_0000346,kept: parents changed,shaft,shaft,eixo,eixo,Assembly,MaterialArtifact
+COPI_0000347,kept: parents changed,shaker,shaker,agitador,agitador,Assembly,MaterialArtifact
+COPI_0000348,kept: parents changed,shear ram,shear ram,aríete de corte,aríete de corte,Assembly,ram
+COPI_0000349,kept: parents changed,sheave,sheave,polia,polia,MaterialArtifact,wheel
+COPI_0000350,kept: parents changed,silencer,silencer,silenciador,silenciador,Assembly,MaterialArtifact
+COPI_0000351,kept: parents changed,silo,silo,silo,silo,vessel,containment device
+COPI_0000352,kept: parents changed,skid,skid,skid,skid,Assembly,support device
+COPI_0000353,kept: parents changed,solenoid actuator,solenoid actuator,atuador solenoide,atuador solenoide,actuator; electric actuator,electric actuator
+COPI_0000354,kept,spacer,spacer,espaçador,espaçador,MaterialArtifact,MaterialArtifact
+COPI_0000355,kept,stator,stator,MaterialArtifact que possui uma StationaryMachineComponentFunction e,MaterialArtifact que possui uma StationaryMachineComponentFunction e,MaterialArtifact,MaterialArtifact
+COPI_0000356,kept: parents changed,switch contact,switch contact,contato de chave,contato de chave,MaterialArtifact,electrical contact
+COPI_0000357,kept: parents changed,switchboard,switchboard,quadro de distribuição,quadro de distribuição,Assembly,switching device
 COPI_0000359,"kept: pt-br label changed, parents changed",thermowell stem,thermowell stem,termowell stem,haste de termopoço,MaterialArtifact,MaterialArtifact; enclosure
-COPI_0000360,"kept: pt-br label lost, parents changed",thin plate,thin plate,Placa que possui geometria de espessura fina e,,MaterialArtifact,plate
-COPI_0000361,"kept: pt-br label lost, parents changed",three phase separator,three phase separator,separador trifásico,,separator,fluid separator
-COPI_0000362,"kept: pt-br label lost, parents changed",transducer,transducer,transdutor,,instrument,energy converter
-COPI_0000363,"kept: pt-br label lost, parents changed",transmitter housing,transmitter housing,invólucro de transmissor,,Assembly,instrument housing
-COPI_0000364,"kept: pt-br label lost, parents changed",tubing hanger,tubing hanger,suporte de coluna de produção,,Assembly,well string hanger
-COPI_0000365,"kept: pt-br label lost, parents changed",tubing head,tubing head,cabeça de coluna,,Assembly,drilling component
-COPI_0000366,"kept: pt-br label lost, parents changed",turbine,turbine,turbina,,Assembly,driver function
-COPI_0000367,"kept: pt-br label lost, parents changed",umbilical,umbilical,umbilical,,Assembly,drilling component
-COPI_0000368,"kept: pt-br label lost, parents changed",ups unit,ups unit,unidade UPS,,Assembly,ac electric power supply unit
-COPI_0000369,kept: pt-br label lost,vacuum column,vacuum column,coluna de vácuo,,distillation column,distillation column
+COPI_0000360,kept: parents changed,thin plate,thin plate,Placa que possui geometria de espessura fina e,Placa que possui geometria de espessura fina e,MaterialArtifact,plate
+COPI_0000361,kept: parents changed,three phase separator,three phase separator,separador trifásico,separador trifásico,separator,fluid separator
+COPI_0000362,kept: parents changed,transducer,transducer,transdutor,transdutor,instrument,energy converter
+COPI_0000363,kept: parents changed,transmitter housing,transmitter housing,invólucro de transmissor,invólucro de transmissor,Assembly,instrument housing
+COPI_0000364,kept: parents changed,tubing hanger,tubing hanger,suporte de coluna de produção,suporte de coluna de produção,Assembly,well string hanger
+COPI_0000365,kept: parents changed,tubing head,tubing head,cabeça de coluna,cabeça de coluna,Assembly,drilling component
+COPI_0000366,kept: parents changed,turbine,turbine,turbina,turbina,Assembly,driver function
+COPI_0000367,kept: parents changed,umbilical,umbilical,umbilical,umbilical,Assembly,drilling component
+COPI_0000368,kept: parents changed,ups unit,ups unit,unidade UPS,unidade UPS,Assembly,ac electric power supply unit
+COPI_0000369,kept,vacuum column,vacuum column,coluna de vácuo,coluna de vácuo,distillation column,distillation column
 COPI_0000370,kept: parents changed,valve closure member,valve closure member,membro de fechamento de válvula,membro de fechamento de válvula,MaterialArtifact,MaterialArtifact; closure
-COPI_0000371,"kept: label en changed, pt-br label changed",valve seat,seat|valve seat,assento de válvula,assento|assento de válvula,MaterialArtifact,MaterialArtifact
-COPI_0000372,"kept: pt-br label lost, parents changed",valve stem,valve stem,haste de válvula,,Assembly,transmitter force
-COPI_0000373,kept: pt-br label lost,vessel head,vessel head,tampo de vaso,,MaterialArtifact,MaterialArtifact
-COPI_0000374,"kept: pt-br label lost, parents changed",vessel shell,vessel shell,parte de objeto por fiat,,MaterialArtifact,shell structure
-COPI_0000375,kept: pt-br label lost,well,well,poço,,EngineeredSystem,EngineeredSystem
+COPI_0000371,kept,valve seat,valve seat,assento de válvula,assento de válvula,MaterialArtifact,MaterialArtifact
+COPI_0000372,kept: parents changed,valve stem,valve stem,haste de válvula,haste de válvula,Assembly,transmitter force
+COPI_0000373,kept,vessel head,vessel head,tampo de vaso,tampo de vaso,MaterialArtifact,MaterialArtifact
+COPI_0000374,kept: parents changed,vessel shell,vessel shell,parte de objeto por fiat,parte de objeto por fiat,MaterialArtifact,shell structure
+COPI_0000375,kept,well,well,poço,poço,EngineeredSystem,EngineeredSystem
 COPI_0000376,kept,wellbore,wellbore,poço perfurado,poço perfurado,BFO_0000029,BFO_0000029
-COPI_0000377,"kept: pt-br label lost, parents changed",wellhead,wellhead,cabeçal de poço,,Assembly,MaterialArtifact
-COPI_0000378,"kept: pt-br label lost, parents changed",wireline,wireline,wireline,,MaterialArtifact,electrical cable
+COPI_0000377,kept: parents changed,wellhead,wellhead,cabeçal de poço,cabeçal de poço,Assembly,MaterialArtifact
+COPI_0000378,kept: parents changed,wireline,wireline,wireline,wireline,MaterialArtifact,electrical cable
 COPI_0000381,obsolete,pressure containment function,pressure containment function (deprecated),função de contenção de pressão,,containment function,
 COPI_0000383,kept,electrical current,electrical current,corrente elétrica,corrente elétrica,BFO_0000019,BFO_0000019
 COPI_0000384,kept,mechanical force,mechanical force,força mecânica,força mecânica,BFO_0000019,BFO_0000019
@@ -458,7 +458,7 @@ COPI_0000475,kept: parents changed,distillation process,distillation process,pro
 COPI_0000476,obsolete,diverging channel,diverging channel (deprecated),canal divergente,,MaterialArtifact,
 COPI_0000477,kept,diverting function,diverting function,função de desvio de fluxo,função de desvio de fluxo,DesignedFunction,DesignedFunction
 COPI_0000478,kept: parents changed,diverting process,diverting process,processo de desvio de fluxo,processo de desvio de fluxo,flow control,PlannedProcess
-COPI_0000480,"kept: pt-br label lost, parents changed",drill string,drill string,coluna de perfuração,,Assembly,drilling component
+COPI_0000480,kept: parents changed,drill string,drill string,coluna de perfuração,coluna de perfuração,Assembly,drilling component
 COPI_0000481,obsolete,drilling fluid conduction function,drilling fluid conduction function (deprecated),função de condução de fluido de perfuração,,DesignedFunction,
 COPI_0000482,obsolete,drilling fluid conduction process,drilling fluid conduction process (deprecated),processo de condução de fluido de perfuração,,PlannedProcess,
 COPI_0000483,obsolete,drilling tool,drilling tool (deprecated),ferramenta de perfuração,,BFO_0000030,
@@ -467,7 +467,7 @@ COPI_0000485,kept: parents changed,drying process,drying process,processo de sec
 COPI_0000486,kept: parents changed,electric energy generation function,electric energy generation function,função de geração de energia elétrica,função de geração de energia elétrica,DesignedFunction,conversion function
 COPI_0000487,kept,electric energy generation process,electric energy generation process,processo de geração de energia elétrica,processo de geração de energia elétrica,PlannedProcess,PlannedProcess
 COPI_0000488,kept,electric to mechanical conversion process,electric to mechanical conversion process,processo de conversão elétrico-mecânica,processo de conversão elétrico-mecânica,PlannedProcess,PlannedProcess
-COPI_0000489,"kept: pt-br label lost, parents changed",electrical cable,electrical cable,cabo elétrico,,MaterialArtifact,electrical conductor
+COPI_0000489,kept: parents changed,electrical cable,electrical cable,cabo elétrico,cabo elétrico,MaterialArtifact,electrical conductor
 COPI_0000490,obsolete,electrical circuit control function,electrical circuit control function (deprecated),função de controle de circuito elétrico,,DesignedFunction,
 COPI_0000491,obsolete,electrical circuit control process,electrical circuit control process (deprecated),processo de controle de circuito elétrico,,PlannedProcess,
 COPI_0000492,obsolete,electrical conduction function,electrical conduction function (deprecated),função de condução elétrica,,DesignedFunction,
@@ -514,7 +514,7 @@ COPI_0000532,obsolete,fluid direction process,fluid direction process (deprecate
 COPI_0000533,kept: parents changed,fluid distribution function,fluid distribution function,função de distribuição de fluido,função de distribuição de fluido,DesignedFunction,distributing function
 COPI_0000534,kept: parents changed,fluid distribution process,fluid distribution process,processo de distribuição de fluido,processo de distribuição de fluido,momentum transfer,BFO_0000015
 COPI_0000535,kept,fluid opening,fluid opening,abertura de fluido,abertura de fluido,MaterialArtifact,MaterialArtifact
-COPI_0000536,kept: pt-br label lost,fluid port,fluid port,porta de fluido,,port,port
+COPI_0000536,kept,fluid port,fluid port,porta de fluido,porta de fluido,port,port
 COPI_0000537,kept: parents changed,fluid transport function,fluid transport function,função de transporte de fluido,função de transporte de fluido,DesignedFunction,transporting function
 COPI_0000538,obsolete,fluid transport process,fluid transport process (deprecated),processo de transporte de fluido,,momentum transfer,
 COPI_0000539,kept: parents changed,force to electrical transduction function,force to electrical transduction function,função de transdução força-elétrica,função de transdução força-elétrica,DesignedFunction,conversion function
@@ -547,7 +547,7 @@ COPI_0000566,obsolete,level switching function,level switching function (depreca
 COPI_0000567,obsolete,level switching process,level switching process (deprecated),processo de chaveamento de nível,,MeasurementProcess,
 COPI_0000569,obsolete,material processing function,material processing function (deprecated),função de processamento de material,,DesignedFunction,
 COPI_0000570,obsolete,material processing process,material processing process (deprecated),processo de processamento de material,,PlannedProcess,
-COPI_0000573,"kept: pt-br label lost, parents changed",measuring element,measuring element,elemento de medição,,instrument,MaterialArtifact
+COPI_0000573,kept: parents changed,measuring element,measuring element,elemento de medição,elemento de medição,instrument,MaterialArtifact
 COPI_0000574,obsolete,mechanical energy generation function,mechanical energy generation function (deprecated),função de geração de energia mecânica,,DesignedFunction,
 COPI_0000575,obsolete,mechanical energy generation process,mechanical energy generation process (deprecated),processo de geração de energia mecânica,,PlannedProcess,
 COPI_0000578,obsolete,mixing function,"mixing function (deprecated, merged into copi-core v2)",função de mistura,,DesignedFunction,mixing function
@@ -688,79 +688,79 @@ COPI_0000719,kept: parents changed,tube,tube,tubo de equipamento,tubo de equipam
 COPI_0000720,kept,tubing hanger seating function,tubing hanger seating function,função de assentamento do suspensor de coluna,função de assentamento do suspensor de coluna,DesignedFunction,DesignedFunction
 COPI_0000721,kept,tubing hanger seating process,tubing hanger seating process,processo de assentamento do suspensor de coluna,processo de assentamento do suspensor de coluna,PlannedProcess,PlannedProcess
 COPI_0000722,kept: parents changed,chamber,chamber,câmara,câmara,MaterialArtifact,MaterialArtifact; enclosure
-COPI_0000723,kept: pt-br label lost,drill bit,drill bit,broca,,MaterialArtifact,MaterialArtifact
-COPI_0000724,"kept: pt-br label lost, parents changed",electrical switch,electrical switch,chave elétrica,,MaterialArtifact,switching device
+COPI_0000723,kept,drill bit,drill bit,broca,broca,MaterialArtifact,MaterialArtifact
+COPI_0000724,kept: parents changed,electrical switch,electrical switch,chave elétrica,chave elétrica,MaterialArtifact,switching device
 COPI_0000725,kept,filter medium,filter medium,meio filtrante,meio filtrante,MaterialArtifact,MaterialArtifact
 COPI_0000726,kept: parents changed,finned tube,finned tube,tubo aletado,tubo aletado,MaterialArtifact,MaterialArtifact; tube
-COPI_0000727,kept: pt-br label lost,gas detecting measuring element,gas detecting measuring element,elemento de medição de detecção de gás,,measuring element,measuring element
-COPI_0000728,kept: pt-br label lost,master valve,master valve,válvula mestra,,valve,valve
+COPI_0000727,kept,gas detecting measuring element,gas detecting measuring element,elemento de medição de detecção de gás,elemento de medição de detecção de gás,measuring element,measuring element
+COPI_0000728,kept,master valve,master valve,válvula mestra,válvula mestra,valve,valve
 COPI_0000729,kept: parents changed,panel,panel,painel,painel,MaterialArtifact,MaterialArtifact; support device
 COPI_0000730,kept: parents changed,piston,piston,pistão,pistão,MaterialArtifact,MaterialArtifact; displacer
 COPI_0000731,kept: parents changed,stator winding,stator winding,enrolamento do estator,enrolamento do estator,MaterialArtifact,MaterialArtifact; winding
-COPI_0000732,"kept: pt-br label lost, parents changed",tube bundle,tube bundle,feixe tubular,,Assembly,bundle petro
+COPI_0000732,kept: parents changed,tube bundle,tube bundle,feixe tubular,feixe tubular,Assembly,bundle petro
 COPI_0000733,kept,tubing bowl,tubing bowl,alojamento da coluna de produção,alojamento da coluna de produção,MaterialArtifact,MaterialArtifact
-COPI_0000734,kept: pt-br label lost,wing valve,wing valve,válvula lateral,,valve,valve
+COPI_0000734,kept,wing valve,wing valve,válvula lateral,válvula lateral,valve,valve
 COPI_0000735,kept: parents changed,ball valve closure member,ball valve closure member,elemento de fechamento de válvula esfera,elemento de fechamento de válvula esfera,MaterialArtifact,valve closure member
 COPI_0000736,kept: parents changed,butterfly valve closure member,butterfly valve closure member,elemento de fechamento de válvula borboleta,elemento de fechamento de válvula borboleta,MaterialArtifact,MaterialArtifact; valve closure member
-COPI_0000737,"kept: pt-br label lost, parents changed",globe valve closure member,globe valve closure member,elemento de fechamento de válvula globo,,MaterialArtifact,valve closure member
+COPI_0000737,kept: parents changed,globe valve closure member,globe valve closure member,elemento de fechamento de válvula globo,elemento de fechamento de válvula globo,MaterialArtifact,valve closure member
 COPI_0000738,kept: parents changed,suction nozzle,suction nozzle,bocal de sucção,bocal de sucção,MaterialArtifact,MaterialArtifact; nozzle
 COPI_0000739,kept: parents changed,wafer check valve body,wafer check valve body,corpo de válvula de retenção tipo wafer,corpo de válvula de retenção tipo wafer,MaterialArtifact,check valve body; valve body wafer end
-COPI_0000740,"kept: pt-br label lost, parents changed",swing check valve body,swing check valve body,corpo de válvula de retenção portinhola,,MaterialArtifact,check valve body
-COPI_0000741,kept: pt-br label lost,volute,volute,voluta,,MaterialArtifact,MaterialArtifact
-COPI_0000742,"kept: pt-br label lost, parents changed",plug,plug,obturador,,MaterialArtifact,blocker
+COPI_0000740,kept: parents changed,swing check valve body,swing check valve body,corpo de válvula de retenção portinhola,corpo de válvula de retenção portinhola,MaterialArtifact,check valve body
+COPI_0000741,kept,volute,volute,voluta,voluta,MaterialArtifact,MaterialArtifact
+COPI_0000742,kept: parents changed,plug,plug,obturador,obturador,MaterialArtifact,blocker
 COPI_0000743,obsolete,bimetallic coil,bimetallic coil (deprecated),espiral bimetálica,,MaterialArtifact,
-COPI_0000744,"kept: pt-br label lost, parents changed",blanking cap pipe union,blanking cap pipe union,tampão cego com união,,cap,Assembly
-COPI_0000745,"kept: pt-br label lost, parents changed",blind flange,blind flange,flange cego,,flange,pipe flange
+COPI_0000744,kept: parents changed,blanking cap pipe union,blanking cap pipe union,tampão cego com união,tampão cego com união,cap,Assembly
+COPI_0000745,kept: parents changed,blind flange,blind flange,flange cego,flange cego,flange,pipe flange
 COPI_0000746,kept,cap,cap,tampa,tampa,MaterialArtifact,MaterialArtifact
 COPI_0000747,obsolete,carrier gas cylinder,carrier gas cylinder (deprecated),cilindro de portador de gás,,MaterialArtifact,
 COPI_0000748,kept: parents changed,closure function,closure function,função de fechamento,função de fechamento,DesignedFunction,stopping function
 COPI_0000749,kept: parents changed,closure process,closure process,processo de fechamento,processo de fechamento,material containment,BFO_0000015
-COPI_0000750,"kept: pt-br label lost, parents changed",coalescent filter,coalescent filter,filtro coalescedor,,filter,gas filter
+COPI_0000750,kept: parents changed,coalescent filter,coalescent filter,filtro coalescedor,filtro coalescedor,filter,gas filter
 COPI_0000751,kept: parents changed,digital display,digital display,mostrador digital,mostrador digital,MaterialArtifact,MaterialArtifact; display
 COPI_0000752,kept,female union sub,female union sub,luva de união fêmea,luva de união fêmea,MaterialArtifact,MaterialArtifact
-COPI_0000753,kept: pt-br label lost,gas chromatograph,gas chromatograph,cromatógrafo a gás,,chromatograph,chromatograph
+COPI_0000753,kept,gas chromatograph,gas chromatograph,cromatógrafo a gás,cromatógrafo a gás,chromatograph,chromatograph
 COPI_0000754,kept: parents changed,gravity collection function,gravity collection function,função de coleta por gravidade,função de coleta por gravidade,containment function,collecting function
 COPI_0000755,kept,gravity collection process,gravity collection process,processo de coleta por gravidade,processo de coleta por gravidade,material containment,material containment
 COPI_0000758,kept: parents changed,moisture measurement function,moisture measurement function,função de medição de teor de umidade,função de medição de teor de umidade,DesignedFunction,measuring function
 COPI_0000759,kept: parents changed,moisture measurement process,moisture measurement process,processo de medição de teor de umidade,processo de medição de teor de umidade,MeasurementProcess,PlannedProcess
-COPI_0000760,"kept: pt-br label lost, parents changed",moisture meter,moisture meter,medidor de umidade,,instrument,measuring instrument
+COPI_0000760,kept: parents changed,moisture meter,moisture meter,medidor de umidade,medidor de umidade,instrument,measuring instrument
 COPI_0000761,kept: parents changed,moisture sensing element,moisture sensing element,elemento de umidade de sensoriamento,elemento de umidade de sensoriamento,MaterialArtifact,MaterialArtifact; measuring element
-COPI_0000762,"kept: pt-br label lost, parents changed",pipe cap,pipe cap,tampão de tubo,,cap,MaterialArtifact
+COPI_0000762,kept: parents changed,pipe cap,pipe cap,tampão de tubo,tampão de tubo,cap,MaterialArtifact
 COPI_0000763,obsolete,pipe end closure function,pipe end closure function (deprecated),função de fechamento de extremidade de tubo,,DesignedFunction,
 COPI_0000764,obsolete,pipe end closure process,pipe end closure process (deprecated),processo de fechamento de extremidade de tubo,,material containment,
-COPI_0000765,kept: pt-br label lost,pipe reducer concentric,pipe reducer concentric,redução concêntrica,,pipe reducer,pipe reducer
-COPI_0000766,"kept: pt-br label lost, parents changed",probe,probe,sonda,,instrument,MaterialArtifact
+COPI_0000765,kept,pipe reducer concentric,pipe reducer concentric,redução concêntrica,redução concêntrica,pipe reducer,pipe reducer
+COPI_0000766,kept: parents changed,probe,probe,sonda,sonda,instrument,MaterialArtifact
 COPI_0000767,kept,probing function,probing function,função de sondagem,função de sondagem,DesignedFunction,DesignedFunction
 COPI_0000768,kept: parents changed,probing process,probing process,processo de sondagem,processo de sondagem,MeasurementProcess,PlannedProcess
-COPI_0000769,kept: pt-br label lost,process variable transmitter,process variable transmitter,transmissor de variável de processo,,transmitter,transmitter
-COPI_0000770,kept: pt-br label lost,quick acting valve,quick acting valve,válvula de ação rápida,,valve,valve
+COPI_0000769,kept,process variable transmitter,process variable transmitter,transmissor de variável de processo,transmissor de variável de processo,transmitter,transmitter
+COPI_0000770,kept,quick acting valve,quick acting valve,válvula de ação rápida,válvula de ação rápida,valve,valve
 COPI_0000771,kept: parents changed,quick connection function,quick connection function,função de conexão rápida,função de conexão rápida,connection function,connecting function
 COPI_0000772,kept,quick connection process,quick connection process,processo de conexão rápida,processo de conexão rápida,PlannedProcess,PlannedProcess
-COPI_0000773,"kept: pt-br label lost, parents changed",quick connector,quick connector,conector rápido,,MaterialArtifact,physical connector
+COPI_0000773,kept: parents changed,quick connector,quick connector,conector rápido,conector rápido,MaterialArtifact,physical connector
 COPI_0000774,obsolete,rapid actuation function,rapid actuation function (deprecated),função de atuação rápida,,flow control function,
 COPI_0000775,obsolete,rapid actuation process,rapid actuation process (deprecated),processo de atuação rápida,,flow control,
-COPI_0000776,"kept: pt-br label lost, parents changed",sample bomb,sample bomb,cilindro de amostragem,,sample vessel,cylinder
+COPI_0000776,kept: parents changed,sample bomb,sample bomb,cilindro de amostragem,cilindro de amostragem,sample vessel,cylinder
 COPI_0000777,kept: parents changed,sample collection function,sample collection function,função de coleta de amostra,função de coleta de amostra,containment function,collecting function
 COPI_0000778,kept,sample collection process,sample collection process,processo de coleta de amostra,processo de coleta de amostra,material containment,material containment
-COPI_0000779,kept: pt-br label lost,sample cooler,sample cooler,resfriador de amostra,,cooler,cooler
+COPI_0000779,kept,sample cooler,sample cooler,resfriador de amostra,resfriador de amostra,cooler,cooler
 COPI_0000781,kept,sample vessel,sample vessel,vaso de amostragem,vaso de amostragem,vessel,vessel
-COPI_0000782,"kept: pt-br label lost, parents changed",siphon,siphon,sifão,,pipe,fluid conductor
+COPI_0000782,kept: parents changed,siphon,siphon,sifão,sifão,pipe,fluid conductor
 COPI_0000783,kept,siphonic transfer function,siphonic transfer function,função de transferência por sifão,função de transferência por sifão,fluid conduction function,fluid conduction function
 COPI_0000784,kept,siphonic transfer process,siphonic transfer process,processo de transferência por sifão,processo de transferência por sifão,PlannedProcess,PlannedProcess
-COPI_0000785,"kept: pt-br label lost, parents changed",sump,sump,poço coletor,,vessel,reservoir
-COPI_0000786,"kept: pt-br label lost, parents changed",temperature measuring instrument bimetal,temperature measuring instrument bimetal,termômetro bimetálico,,analogue temperature indicator,temperature measuring instrument
-COPI_0000787,kept: pt-br label lost,threaded pipe cap,threaded pipe cap,tampão rosqueado de tubo,,pipe cap,pipe cap
-COPI_0000788,"kept: pt-br label lost, parents changed",three way valve,three way valve,válvula de três vias,,valve,multi way valve
+COPI_0000785,kept: parents changed,sump,sump,poço coletor,poço coletor,vessel,reservoir
+COPI_0000786,kept: parents changed,temperature measuring instrument bimetal,temperature measuring instrument bimetal,termômetro bimetálico,termômetro bimetálico,analogue temperature indicator,temperature measuring instrument
+COPI_0000787,kept,threaded pipe cap,threaded pipe cap,tampão rosqueado de tubo,tampão rosqueado de tubo,pipe cap,pipe cap
+COPI_0000788,kept: parents changed,three way valve,three way valve,válvula de três vias,válvula de três vias,valve,multi way valve
 COPI_0000789,kept: parents changed,electrical switching function,electrical switching function,função de chaveamento elétrico,função de chaveamento elétrico,DesignedFunction,magnitude control function
 COPI_0000790,kept,electrical switching process,electrical switching process,processo de chaveamento elétrico,processo de chaveamento elétrico,PlannedProcess,PlannedProcess
 COPI_0000791,obsolete,electromagnetic field generation function,electromagnetic field generation function (deprecated),função de geração de campo eletromagnético,,DesignedFunction,
 COPI_0000792,obsolete,electromagnetic field generation process,electromagnetic field generation process (deprecated),processo de geração de campo eletromagnético,,PlannedProcess,
-COPI_0000793,"kept: pt-br label lost, parents changed",double ball valve,double ball valve,válvula de esfera dupla,,ball valve,valve
-COPI_0000794,"kept: pt-br label lost, parents changed",drum,drum,tambor,,separator,containment device
-COPI_0000795,kept: pt-br label lost,eccentric butterfly valve,eccentric butterfly valve,válvula borboleta excêntrica,,butterfly valve,butterfly valve
+COPI_0000793,kept: parents changed,double ball valve,double ball valve,válvula de esfera dupla,válvula de esfera dupla,ball valve,valve
+COPI_0000794,kept: parents changed,drum,drum,tambor,tambor,separator,containment device
+COPI_0000795,kept,eccentric butterfly valve,eccentric butterfly valve,válvula borboleta excêntrica,válvula borboleta excêntrica,butterfly valve,butterfly valve
 COPI_0000796,kept: parents changed,gas disengagement function,gas disengagement function,função de liberação de gás,função de liberação de gás,separation function,separating function
 COPI_0000797,kept,gas disengagement process,gas disengagement process,processo de liberação de gás,processo de liberação de gás,mechanical separation,mechanical separation
-COPI_0000798,kept: pt-br label lost,offset valve disc,offset valve disc,disco excêntrico de válvula,,butterfly valve closure member,butterfly valve closure member
+COPI_0000798,kept,offset valve disc,offset valve disc,disco excêntrico de válvula,disco excêntrico de válvula,butterfly valve closure member,butterfly valve closure member
 COPI_0000799,obsolete,sample cooling function,sample cooling function (deprecated),função de resfriamento de amostra,,cooling function,
 COPI_0000800,obsolete,sample cooling process,sample cooling process (deprecated),processo de resfriamento de amostra,,heat transfer,
 COPI_0000801,kept: parents changed,coalescing filtration function,coalescing filtration function,função de filtração por coalescência,função de filtração por coalescência,filtration function,removing function

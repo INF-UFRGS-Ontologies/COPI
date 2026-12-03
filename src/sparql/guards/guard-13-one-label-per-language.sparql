@@ -1,0 +1,15 @@
+# Guard 13: a COPI entity has at most one rdfs:label and at most one skos:definition
+# per language; further names are skos:altLabel.
+# Violation: an entity of the COPI namespace with two or more values of one of the
+# two properties in the same language.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?x ?property ?language (COUNT(DISTINCT ?value) AS ?values) WHERE {
+  VALUES ?property { rdfs:label skos:definition }
+  ?x ?property ?value .
+  FILTER(STRSTARTS(STR(?x), "https://www.inf.ufrgs.br/ontologies/copi/"))
+  BIND(LANG(?value) AS ?language)
+}
+GROUP BY ?x ?property ?language
+HAVING (COUNT(DISTINCT ?value) > 1)

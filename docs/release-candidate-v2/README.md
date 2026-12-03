@@ -79,3 +79,36 @@ processo antigo sai como definição do processo herdado, e o axioma semiformal,
 de primeira ordem e a justificativa de classe primitiva de elbow, process column e overpressure
 protector ainda citam a função antiga (`author-review.csv` do COPIeditor, marca "texto anterior à
 correção de herança").
+
+## Ajustes de 2026-12-04
+
+A candidata fica fixada por commit (a ponta deste branch), sem tag, sem merge e sem push, até a
+decisão da release pública. As seções acima descrevem os estados anteriores; esta vale para a ponta.
+
+- **Guard 10** reescrito (`guard-10-stp-not-planned.sparql`): afirma a decisão do ODR-024, signal
+  transmission process é `bfo:process` e não é planned process.
+- **Guard 13**, novo: nenhuma entidade da COPI com dois `rdfs:label` ou duas `skos:definition`
+  na mesma língua.
+- **Export** do COPIeditor em `e4beed7`: um rótulo e uma definição por classe e por língua;
+  COPI_0000371 com o rótulo 'valve seat' e 'seat' como alternativo; rótulo em português da
+  release restaurado em 266 classes (419 das 964 classes vivas do export seguem sem); os textos
+  anteriores à correção de herança não saem em 11 classes.
+- **`copi-obsolete.ttl`**: comentário público, neutro e uniforme em cada classe; o processo
+  obsoleto segue o apontamento da função.
+- **Pontes**: seguem como módulos avulsos.
+- **Notas da release**, rascunho em inglês: `RELEASE-NOTES-draft.md`.
+
+| Verificação | Resultado |
+|---|---|
+| IRIs da release v2026-10-03 presentes | 767 de 767 |
+| Obsoletos | 166: 11 `isReplacedBy`, 90 `consider`, 65 sem ponteiro (eram 7, 68 e 91) |
+| HermiT sobre tudo junto | consistente, nenhuma insatisfazível, 12 s |
+| Perfil OWL 2 DL | dentro do perfil |
+| Suíte do copi-floc | 77 de 77 |
+| `floc-functions-check` | em dia |
+| Guards | 12 de 13; o guard 10 passa; falha o guard 13 |
+| Diff contra a release | 553 novos, 166 obsoletos, 601 vivos nas duas; rótulo em inglês mudado em 3; nenhum rótulo em português perdido, 4 mudados; pai mudado em 367; equivalência 161 → 43 |
+
+O guard 13 falha em uma classe, fora do export: COPI_0000089 'heat exchange' tem 'troca de calor'
+em `copi-core.ttl` (congelado) e 'troca térmica' em `copi-core-v2.ttl`. Não foi alterado.
+O check do núcleo v2 não foi rodado de novo: não lê o export, e os arquivos que lê não mudaram.

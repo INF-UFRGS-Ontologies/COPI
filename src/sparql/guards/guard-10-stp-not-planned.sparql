@@ -1,0 +1,23 @@
+# Guard 10: SignalTransmissionProcess is a bfo:process and must NOT be entailed
+# ⊑ iof-constr:PlannedProcess (ODR-024, copi-core v2: its genus changed from
+# iof-constr:MeasurementProcess, which is planned, to bfo:process; continuous
+# sensing and transmission is not a planned measurement).
+# Violation: STP IS subClassOf* PlannedProcess, or STP is NOT subClassOf* bfo:process.
+# Until ODR-024 this guard required the opposite (STP ⊑ MeasurementProcess ⊑ PlannedProcess).
+PREFIX owl:        <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:       <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo:        <http://purl.obolibrary.org/obo/>
+PREFIX copi:       <https://www.inf.ufrgs.br/ontologies/copi/>
+PREFIX iof-constr: <https://spec.industrialontologies.org/ontology/construct/>
+
+SELECT ?x ?violation WHERE {
+  BIND(copi:COPI_0000035 AS ?x)
+  ?x a owl:Class .
+  {
+    ?x rdfs:subClassOf* iof-constr:PlannedProcess .
+    BIND("entailed under PlannedProcess" AS ?violation)
+  } UNION {
+    FILTER NOT EXISTS { ?x rdfs:subClassOf* obo:BFO_0000015 . }
+    BIND("not under bfo:process" AS ?violation)
+  }
+}

@@ -8,7 +8,8 @@ that no IRI of a release is missing from the candidate.
 <prepared ttl>: eval/round-odr027-2026-12-01/recovery/obsolescence/copi-obsolete.prepared.ttl
 (obsolescence_module.py): one owl:deprecated class per IRI of the release that the export no
 longer has, with dcterms:isReplacedBy, oboInOwl:consider or no pointer. This script adds the
-ontology header and the declarations, and then counts: every COPI IRI of copi-core, copi-vocab
+ontology header and the declarations, replaces the comment of each class (the reason of the
+author's table, which stays in COPIeditor) by a neutral public text, and then counts: every COPI IRI of copi-core, copi-vocab
 and copi-enriched at <release tag> (default v2026-10-03) must be a subject in the components of
 this checkout. Exit code 1 when one is missing.
 """
@@ -31,13 +32,37 @@ g = rdflib.Graph().parse(sys.argv[1], format="turtle")
 onto = URIRef(NS + "copi-obsolete")
 for t in list(g.triples((onto, None, None))):
     g.remove(t)
+# The comment of each class is public, neutral and uniform; the reasons of the author's table stay in COPIeditor.
+names = rdflib.Graph()
+for name, fmt in (("copi-core.ttl", "turtle"), ("copi-vocab.ttl", "turtle"), ("copi-enriched.owl", "xml"), ("v2/copi-core-v2.ttl", "turtle")):
+    names.parse(C / name, format=fmt)
+
+
+def label_of(u):
+    labs = sorted(str(o) for o in names.objects(u, RDFS.label) if getattr(o, "language", None) == "en")
+    assert labs, f"{u} has no English label in the components"
+    return labs[0]
+
+
+for s in sorted(set(g.subjects(OWL.deprecated, None))):
+    for c in list(g.objects(s, RDFS.comment)):
+        g.remove((s, RDFS.comment, c))
+    replaced, consider = sorted(g.objects(s, DCTERMS.isReplacedBy)), sorted(g.objects(s, OIO.consider))
+    if replaced:
+        tail = "Replaced by " + ", ".join(f"'{label_of(t)}'" for t in replaced) + "."
+    elif consider:
+        tail = "No exact successor; consider " + ", ".join(f"'{label_of(t)}'" for t in consider) + "."
+    else:
+        tail = "No successor."
+    g.add((s, RDFS.comment, Literal(f"Obsolete since this version (a class of release {tag}). {tail}", lang="en")))
 g.add((onto, RDF.type, OWL.Ontology))
 g.add((onto, DCTERMS.title, Literal("COPI — obsolete classes", lang="en")))
 g.add((onto, DCTERMS.description, Literal(
     f"Classes of COPI release {tag} that the corpus of copi-core v2 no longer has. Each one is kept on its IRI as an "
     "owl:deprecated class, with dcterms:isReplacedBy when another class replaces it exactly, oboInOwl:consider when there is a "
     "class to look at that is not an exact substitute, and no pointer otherwise. Generated (scripts/gen_obsolete_component.py) "
-    "from the list COPIeditor prepares out of the author's function identity table; never edited by hand.", lang="en")))
+    "from the list COPIeditor prepares out of the author's function identity table; never edited by hand. The rdfs:comment of each "
+    "class says only since when it is obsolete and what its successor is.", lang="en")))
 g.add((onto, DCTERMS.license, URIRef("https://creativecommons.org/licenses/by/4.0/")))
 g.add((onto, OWL.versionInfo, Literal("0.1.0-rc.1")))
 g.add((OIO.consider, RDF.type, OWL.AnnotationProperty))
