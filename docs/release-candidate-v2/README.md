@@ -8,7 +8,7 @@ tag, sem release publicada, sem push. `copi-core.ttl` não foi tocado.
 - `components/v2/`: os dois commits do branch `copi-core-v2` que faltavam aqui (a propriedade
   'definition defect', COPI_0001097, e os correspondentes de Hirtz como rótulos alternativos). O
   export depende deles.
-- `components/copi-enriched.owl`: export do COPIeditor em `aa68a00` (rodada ODR-027, tabela de
+- `components/copi-enriched.owl`: export do COPIeditor em `c73b00d` (rodada ODR-027, tabela de
   identidade de função, regra de honestidade, correção de herança). `copi-iri-map.tsv`: o registro
   do editor (1340 linhas).
 - `components/copi-obsolete.ttl`: 162 classes da release v2026-10-03 que o export não tem mais,
@@ -54,3 +54,28 @@ Diff contra a release v2026-10-03 (`diff-vs-v2026-10-03.csv`, uma linha por IRI)
   `copi-odk.yaml`. `update_repo`, `make test` e os alvos de release do ODK não foram rodados.
 - As consultas do tep3 não foram rodadas contra esta candidata; o tep3 não foi alterado.
 - `docs/copi-floc.html` e a documentação gerada não foram regeneradas.
+
+## Export refeito depois da correção de herança das windings (2026-12-03)
+
+`components/copi-enriched.owl` é agora o export do COPIeditor em `c73b00d`. Contra o anterior
+(`aa68a00`): as mesmas 968 classes declaradas; stator winding, transformer winding, transformer
+primary winding e power transformer primary winding passam a ter `hasFunction` 'transmitting
+function' e as anotações 'primary function' e 'identity function' (herdadas de conductor pela
+cadeia de gênero); 'transmitting process' recebe quatro definições a mais, uma de cada linha.
+O registro de IRIs e `copi-obsolete.ttl` não mudaram.
+
+Refeito com este export: IRIs da release presentes (767 de 767; 166 obsoletos, 7/68/91); HermiT
+sobre tudo junto (consistente, nenhuma insatisfazível, 12 s) e perfil OWL 2 DL; suíte do
+copi-floc (77 de 77, `floc-tests.log`); `floc-functions-check` (em dia); guards (11 de 12, o
+mesmo guard 10). O diff contra a release (`scripts/release_diff.py`, que agora gera a tabela)
+saiu idêntico byte a byte. O check do núcleo v2 não foi rodado de novo: não lê o export, e os
+arquivos que lê não mudaram.
+
+Para ler antes de autorizar, além do que já estava listado: o export escreve uma definição por
+linha do corpus que nomeia a classe de função ou de processo, e 121 classes saem com mais de uma
+definição em inglês ('regulating process' tem 30, 'containing process' 18, 'transmitting process'
+15). Nas 11 espécies com herança refeita, a definição de processo que a sessão escreveu para o
+processo antigo sai como definição do processo herdado, e o axioma semiformal, o axioma em lógica
+de primeira ordem e a justificativa de classe primitiva de elbow, process column e overpressure
+protector ainda citam a função antiga (`author-review.csv` do COPIeditor, marca "texto anterior à
+correção de herança").
