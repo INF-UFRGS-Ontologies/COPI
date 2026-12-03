@@ -170,9 +170,9 @@ if ${MAKE:-make} -s floc-functions-check > "$OUT/functions-check.log" 2>&1
 then pass "make floc-functions without arguments reproduces the committed component byte for byte"
 else ko "committed copi-floc-functions differs from what make floc-functions writes: see $OUT/functions-check.log"; fi
 # The generator on function classes outside copi-core v2: one of copi-vocab
-# (COPI_0000025) and one of copi-enriched (COPI_0000197), next to one of the core.
+# (COPI_0000025) and one of copi-enriched (COPI_0000190, heating function), next to one of the core.
 if python3 ../../scripts/gen_floc_function_specs.py --id-offset 10000 \
-        --only COPI_0000025 COPI_0000197 COPI_0001033 --out "$OUT/functions-other-components.ttl" > "$OUT/generator.log" 2>&1 \
+        --only COPI_0000025 COPI_0000190 COPI_0001033 --out "$OUT/functions-other-components.ttl" > "$OUT/generator.log" 2>&1 \
     && python3 $T/check_generated_ids.py "$OUT/functions-other-components.ttl" >> "$OUT/generator.log" 2>&1
 then pass "generator on copi-vocab and copi-enriched functions: same ID rule, no collision"
 else ko "generator on copi-vocab and copi-enriched functions: see $OUT/generator.log"; fi
