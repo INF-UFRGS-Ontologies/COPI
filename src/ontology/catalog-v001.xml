@@ -7,6 +7,10 @@
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/components/copi-vocab.ttl" uri="components/copi-vocab.ttl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/components/copi-enriched.owl" uri="components/copi-enriched.owl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/components/copi-floc.ttl" uri="components/copi-floc.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/components/copi-floc-lifecycle.ttl" uri="components/copi-floc-lifecycle.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/components/copi-floc-functions.ttl" uri="components/copi-floc-functions.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/components/v2/copi-core-v2.ttl" uri="components/v2/copi-core-v2.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/components/copi-obsolete.ttl" uri="components/copi-obsolete.ttl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-idranges.owl" uri="copi-idranges.owl" />
   </group>
   <group id="upstream-mirrors" prefer="public">
@@ -39,5 +43,6 @@
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-observation" uri="components/copi-floc-observation.ttl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-observation-alignment" uri="components/copi-floc-observation-alignment.ttl" />
     <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-floc-maintenance" uri="components/copi-floc-maintenance.ttl" />
+    <uri name="https://www.inf.ufrgs.br/ontologies/copi/copi-obsolete" uri="components/copi-obsolete.ttl" />
   </group>
 </catalog>

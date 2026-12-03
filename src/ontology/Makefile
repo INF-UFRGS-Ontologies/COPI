@@ -57,7 +57,7 @@ OBODATE ?=                  $(shell date +'%d:%m:%Y %H:%M')
 VERSION=                    $(TODAY)
 ANNOTATE_ONTOLOGY_VERSION = annotate -V $(ONTBASE)/releases/$(VERSION)/$@ --annotation owl:versionInfo $(VERSION)
 ANNOTATE_CONVERT_FILE =     annotate --ontology-iri $(ONTBASE)/$@ $(ANNOTATE_ONTOLOGY_VERSION) convert -f ofn --output $@.tmp.owl && mv $@.tmp.owl $@
-OTHER_SRC =                 $(COMPONENTSDIR)/copi-core.ttl $(COMPONENTSDIR)/copi-vocab.ttl $(COMPONENTSDIR)/copi-enriched.owl $(COMPONENTSDIR)/copi-floc.ttl 
+OTHER_SRC =                 $(COMPONENTSDIR)/copi-core.ttl $(COMPONENTSDIR)/copi-vocab.ttl $(COMPONENTSDIR)/copi-enriched.owl $(COMPONENTSDIR)/copi-floc.ttl $(COMPONENTSDIR)/copi-floc-lifecycle.ttl $(COMPONENTSDIR)/copi-floc-functions.ttl $(COMPONENTSDIR)/v2/copi-core-v2.ttl $(COMPONENTSDIR)/copi-obsolete.ttl 
 ONTOLOGYTERMS =             $(TMPDIR)/ontologyterms.txt
 EDIT_PREPROCESSED =         $(TMPDIR)/$(ONT)-preprocess.owl
 

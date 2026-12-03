@@ -28,6 +28,15 @@ of this repository.
 
 ## The editor's allocator and these ranges
 
+**Update of 2026-12-03** (COPIeditor branch `odr-024-026` at de0839d): the allocator now knows the
+three ranges by name. `RESERVED_RANGES` in `scripts/regen_enriched_owl.py` lists 1000–1096,
+9001–9199 and 10000–19999, and no number inside them is given to a class of the corpus, whatever
+the base modules declare (test `tests/test_iri_allocation_skips_reserved.py`). The registry of the
+round ODR-027 was adopted on that date: 508 rows, COPI_0000809–0000999 and COPI_0001200–0001516;
+none falls in a reserved range. The annotation property 'definition defect' of copi-core v2 is
+COPI_0001097, the first number after the block; the allocator steps over it because the module
+declares it. The paragraphs below describe the state read on 2026-12-01 and are kept as a record.
+
 State of `COPIeditor/scripts/regen_enriched_owl.py` read on 2026-12-01 (branch `odr-024-026` at d3c97b9; the file was last changed in c0f4bb9):
 
 - It steps over 1000–1096: the block is listed in `PROTECTED_EXTRA` (lines 66–67), and the

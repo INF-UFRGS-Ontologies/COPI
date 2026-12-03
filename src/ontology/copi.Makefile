@@ -28,7 +28,8 @@ $(ONT).ttl: $(ONT).owl
 		convert --check false -f ttl -o $@.tmp.ttl && mv $@.tmp.ttl $@
 
 # Scoped HermiT guard target (ODR-015)
-# Merges copi-core + copi-vocab + copi-enriched + mirrors; reasons with HermiT;
+# Merges copi-core + copi-core v2 + copi-vocab + copi-enriched + copi-obsolete + the functional
+# location module (copi-floc, lifecycle, functions) + mirrors; reasons with HermiT;
 # then verifies violation-style SPARQL guards.
 # CHAIN_TEST_ABOX is test-only: not in OTHER_SRC, not imported by copi-edit.owl,
 # does not appear in any release artefact.
@@ -44,6 +45,10 @@ $(REASONED_GRAPH): $(OTHER_SRC) $(CHAIN_TEST_ABOX) | $(TMPDIR)
 		-i $(COMPONENTSDIR)/copi-vocab.ttl \
 		-i $(COMPONENTSDIR)/copi-enriched.owl \
 		-i $(COMPONENTSDIR)/copi-floc.ttl \
+		-i $(COMPONENTSDIR)/copi-floc-lifecycle.ttl \
+		-i $(COMPONENTSDIR)/copi-floc-functions.ttl \
+		-i $(COMPONENTSDIR)/v2/copi-core-v2.ttl \
+		-i $(COMPONENTSDIR)/copi-obsolete.ttl \
 		-i $(CHAIN_TEST_ABOX) \
 		reason --reasoner HermiT \
 			--equivalent-classes-allowed asserted-only \
@@ -67,7 +72,10 @@ guards: $(REASONED_GRAPH)
 # publish that standalone form; they are built by all_odk and copied to the
 # release directory with the other release assets.
 
-MODULE_PRODUCTS = copi-floc.owl copi-floc.ttl
+FLOC_MODULES = copi-floc-lifecycle copi-floc-functions copi-floc-observation \
+	copi-floc-observation-alignment copi-floc-maintenance
+FLOC_MODULE_PRODUCTS = $(foreach m,$(FLOC_MODULES),$(m).owl $(m).ttl)
+MODULE_PRODUCTS = copi-floc.owl copi-floc.ttl $(FLOC_MODULE_PRODUCTS)
 RELEASE_ASSETS += $(MODULE_PRODUCTS)
 all_odk: $(MODULE_PRODUCTS)
 
@@ -83,6 +91,24 @@ copi-floc.owl: $(COMPONENTSDIR)/copi-floc.ttl
 		convert -o $@.tmp.owl && mv $@.tmp.owl $@
 
 copi-floc.ttl: $(COMPONENTSDIR)/copi-floc.ttl
+	$(ROBOT) annotate --input $< \
+		--ontology-iri $(ONTBASE)/$@ \
+		--version-iri $(ONTBASE)/releases/$(VERSION)/$@ \
+		convert --check false -f ttl -o $@.tmp.ttl && mv $@.tmp.ttl $@
+
+# The other modules of the functional location pattern, published the same way, each as it
+# is in components/ (imports kept, own owl:versionInfo kept): the position lifecycle and the
+# generated specification classes, which are also components of the COPI release artefacts,
+# and the two optional bridges, which are not (they import SOSA and IAO through the alignment,
+# and IOF Maintenance). Nothing here publishes: the targets only build the files.
+
+$(foreach m,$(FLOC_MODULES),$(m).owl): %.owl: $(COMPONENTSDIR)/%.ttl
+	$(ROBOT) annotate --input $< \
+		--ontology-iri $(ONTBASE)/$@ \
+		--version-iri $(ONTBASE)/releases/$(VERSION)/$@ \
+		convert -o $@.tmp.owl && mv $@.tmp.owl $@
+
+$(foreach m,$(FLOC_MODULES),$(m).ttl): %.ttl: $(COMPONENTSDIR)/%.ttl
 	$(ROBOT) annotate --input $< \
 		--ontology-iri $(ONTBASE)/$@ \
 		--version-iri $(ONTBASE)/releases/$(VERSION)/$@ \
