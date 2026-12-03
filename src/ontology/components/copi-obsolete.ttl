@@ -1,0 +1,906 @@
+@prefix copi: <https://www.inf.ufrgs.br/ontologies/copi/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:isReplacedBy a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+oboInOwl:consider a owl:AnnotationProperty ;
+    rdfs:label "consider"@en .
+
+copi:COPI_0000069 a owl:Class ;
+    rdfs:label "gas absorption function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001092 ;
+    rdfs:comment "The successor is the class of the Functional Basis. The verb went from Extract to Collect through a correspondent ('absorb'); gas absorption is selective transfer, closer to Extract. The row of absorber is to be reviewed."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000163 a owl:Class ;
+    rdfs:label "flow restriction function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001016 ;
+    rdfs:comment "The successor is the class of the Functional Basis. Whether FlowLimitingFunction (restriction orifice) is the same function is still to be checked."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000165 a owl:Class ;
+    rdfs:label "emergency shut down function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001030 ;
+    rdfs:comment "The successor is the class of the Functional Basis. The verb went from Stop to Regulate on an emergency shut down valve: the bearer is to be reviewed."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000168 a owl:Class ;
+    rdfs:label "safety venting function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000169 ;
+    rdfs:comment "Venting excess pressure to disposal is not automatic relief at a set point."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000170 a owl:Class ;
+    rdfs:label "subsurface safety function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001016 ;
+    rdfs:comment "The successor is the class of the Functional Basis, at the primary level only."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000172 a owl:Class ;
+    rdfs:label "level indication function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: LevelDisplayingFunction ×1; LiquidLevelViewingFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000176 a owl:Class ;
+    rdfs:label "level detection function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001495 ;
+    rdfs:comment "Detecting that the level passed a threshold is not converting a variable into a signal. The new definition ('determining a level') does not match the name."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000183 a owl:Class ;
+    rdfs:label "position limit detection function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001325 ;
+    rdfs:comment "Detecting the end of travel is not preventing the travel. The bearer is to be reviewed: a limit switch detects."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000189 a owl:Class ;
+    rdfs:label "vibration transmission function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001077 ;
+    rdfs:comment "The successor is the class of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000191 a owl:Class ;
+    rdfs:label "gas movement function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001229 ;
+    rdfs:comment "Moving gas from low to high pressure (compression) is not delivering or exhausting volumes of gas."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000192 a owl:Class ;
+    rdfs:label "power transmission function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: TransmittingFunction ×3; RotationalPowerTransmissionFunction ×1; RotationalMotionTransmissionFunction ×1; MechanicalEnergyImportFunction ×1; MechanicalEnergyExportFunction ×1; SupportFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000194 a owl:Class ;
+    rdfs:label "filtration function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: SolidsRemovalFunction ×3; ParticleCollectingFunction ×1; CompressionSeparationFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000195 a owl:Class ;
+    rdfs:label "separation function (deprecated)"@en ;
+    dcterms:isReplacedBy copi:COPI_0001021 ;
+    rdfs:comment "Exact substitute in copi-core v2 (separating function, COPI_0001021), in the pattern of the functions merged into the core. The stripping column positions of the tep3 dataset (E050) point to it until dataset release 1.3."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000196 a owl:Class ;
+    rdfs:label "coalescence function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001291 ;
+    rdfs:comment "Coalescence is the mechanism; the new function names the separation."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000197 a owl:Class ;
+    rdfs:label "storage function (deprecated)"@en ;
+    dcterms:isReplacedBy copi:COPI_0001033 ;
+    rdfs:comment "The old function only restated the verb of the Functional Basis; exact substitute, in the pattern of the functions merged into the core."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000199 a owl:Class ;
+    rdfs:label "electrical power transformation function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: ElectricalPowerTransmittingFunction ×1; (no function of its own) ×1; MeasurementAndProtectionCircuitSupplyingFunction ×1; ElectricToElectricEnergyConversionFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000201 a owl:Class ;
+    rdfs:label "temperature sensor protection function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: TemperatureSensingElementReceivingFunction ×1; ThermocoupleHousingFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000381 a owl:Class ;
+    rdfs:label "pressure containment function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001033 ;
+    rdfs:comment "The successor is the class of the Functional Basis; the qualifier (pressure boundary) is lost."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000404 a owl:Class ;
+    rdfs:label "absorption process (deprecated)"@en ;
+    rdfs:comment "COPI_0000069 (gas absorption function) points to collecting function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000405 a owl:Class ;
+    rdfs:label "accumulation function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001033 ;
+    rdfs:comment "The successor is the class of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000406 a owl:Class ;
+    rdfs:label "accumulation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000405 (accumulation function) points to storing function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000407 a owl:Class ;
+    rdfs:label "actuation function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: KineticEnergyConversionFunction ×5; HydraulicToKineticEnergyConversionFunction ×1; RotaryMotionConversionFunction ×1; ElectricToMechanicalEnergyConversionFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000408 a owl:Class ;
+    rdfs:label "actuation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000407 (actuation function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000409 a owl:Class ;
+    rdfs:label "agitation function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001028 ;
+    rdfs:comment "The successor is the class of the Functional Basis; agitating is narrower than mixing."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000410 a owl:Class ;
+    rdfs:label "agitation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000409 (agitation function) points to mixing function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000411 a owl:Class ;
+    rdfs:label "anode function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001024 ;
+    rdfs:comment "The successor is the class of the Functional Basis. An anode bearing Export is a doubtful reading: the bearer is to be reviewed."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000412 a owl:Class ;
+    rdfs:label "axial displacement measuring probe (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000416 a owl:Class ;
+    rdfs:label "binary flow control process (deprecated)"@en ;
+    rdfs:comment "COPI_0000162 (binary flow control function) is alive and has 0 processes now."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000417 a owl:Class ;
+    rdfs:label "boiling function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000190 ;
+    rdfs:comment "Vaporising is not heating."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000418 a owl:Class ;
+    rdfs:label "boiling process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000548 ;
+    rdfs:comment "Process of heating function, the function COPI_0000417 (boiling function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000419 a owl:Class ;
+    rdfs:label "bottom hole drilling function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000828 ;
+    rdfs:comment "Cutting the rock is not supplying force to the bit."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000420 a owl:Class ;
+    rdfs:label "bottom hole drilling process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000829 ;
+    rdfs:comment "Process of bit force supplying function, the function COPI_0000419 (bottom hole drilling function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000421 a owl:Class ;
+    rdfs:label "braided conductor (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000424 a owl:Class ;
+    rdfs:label "branch port (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000427 a owl:Class ;
+    rdfs:label "cathodic protection function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: (no function of its own) ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000428 a owl:Class ;
+    rdfs:label "cathodic protection process (deprecated)"@en ;
+    rdfs:comment "COPI_0000427 (cathodic protection function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000431 a owl:Class ;
+    rdfs:label "chromatographic analysis process (deprecated)"@en ;
+    rdfs:comment "COPI_0000430 (chromatographic analysis function) is alive and has 0 processes now."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000432 a owl:Class ;
+    rdfs:label "coalescence process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001292 ;
+    rdfs:comment "Process of liquid liquid separation function, the function COPI_0000196 (coalescence function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000443 a owl:Class ;
+    rdfs:label "containment process (deprecated)"@en ;
+    rdfs:comment "No function of the release is realized in it."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000446 a owl:Class ;
+    rdfs:label "control indicator (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000449 a owl:Class ;
+    rdfs:label "cooling process (deprecated)"@en ;
+    rdfs:comment "COPI_0000448 (cooling function) is alive and has 0 processes now."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000451 a owl:Class ;
+    rdfs:label "damping function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001086 ;
+    rdfs:comment "The successor is the class of the Functional Basis: damper was redone in the final wave and bears Decrement (row 1760)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000452 a owl:Class ;
+    rdfs:label "damping process (deprecated)"@en ;
+    rdfs:comment "COPI_0000451 (damping function) points to decrementing function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000455 a owl:Class ;
+    rdfs:label "degassing function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001237 ;
+    rdfs:comment "The new function is narrower: drilling fluid only."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000456 a owl:Class ;
+    rdfs:label "degassing process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001238 ;
+    rdfs:comment "Process of gas removal function, the function COPI_0000455 (degassing function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000465 a owl:Class ;
+    rdfs:label "detection function (deprecated)"@en ;
+    dcterms:isReplacedBy copi:COPI_0001093 ;
+    rdfs:comment "The old function only restated the verb of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000466 a owl:Class ;
+    rdfs:label "detection process (deprecated)"@en ;
+    rdfs:comment "COPI_0000465 (detection function) points to detecting function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000471 a owl:Class ;
+    rdfs:label "differential pressure switching function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001094 ;
+    rdfs:comment "The successor is the class of the Functional Basis; switching at a threshold is not measuring."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000472 a owl:Class ;
+    rdfs:label "differential pressure switching process (deprecated)"@en ;
+    rdfs:comment "COPI_0000471 (differential pressure switching function) points to measuring function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000473 a owl:Class ;
+    rdfs:label "discharge port (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000476 a owl:Class ;
+    rdfs:label "diverging channel (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000481 a owl:Class ;
+    rdfs:label "drilling fluid conduction function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000927 ;
+    rdfs:comment "The new function is narrower: the return only."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000482 a owl:Class ;
+    rdfs:label "drilling fluid conduction process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000928 ;
+    rdfs:comment "Process of drilling fluid return channelling function, the function COPI_0000481 (drilling fluid conduction function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000483 a owl:Class ;
+    rdfs:label "drilling tool (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000490 a owl:Class ;
+    rdfs:label "electrical circuit control function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000853 ;
+    rdfs:comment "Switching, routing and regulating is not only connecting circuits."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000491 a owl:Class ;
+    rdfs:label "electrical circuit control process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000854 ;
+    rdfs:comment "Process of circuit connecting function, the function COPI_0000490 (electrical circuit control function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000492 a owl:Class ;
+    rdfs:label "electrical conduction function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: (term not in the export) ×1; (no function of its own) ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000493 a owl:Class ;
+    rdfs:label "electrical conduction process (deprecated)"@en ;
+    rdfs:comment "COPI_0000492 (electrical conduction function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000497 a owl:Class ;
+    rdfs:label "electrical power transformation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000199 (electrical power transformation function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000498 a owl:Class ;
+    rdfs:label "electrochemical oxidation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000411 (anode function) points to exporting function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000499 a owl:Class ;
+    rdfs:label "emergency shut down process (deprecated)"@en ;
+    rdfs:comment "COPI_0000165 (emergency shut down function) points to regulating function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000501 a owl:Class ;
+    rdfs:label "enclosure process (deprecated)"@en ;
+    rdfs:comment "COPI_0000500 (enclosure function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000502 a owl:Class ;
+    rdfs:label "energy diffusion function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001277 ;
+    rdfs:comment "The old definition read 'diffuser' as dispersion of energy; the new one is the conversion the diffuser makes."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000503 a owl:Class ;
+    rdfs:label "energy diffusion process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001278 ;
+    rdfs:comment "Process of kinetic to pressure energy conversion function, the function COPI_0000502 (energy diffusion function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000508 a owl:Class ;
+    rdfs:label "equipment support function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001020 ;
+    rdfs:comment "The successor is the class of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000509 a owl:Class ;
+    rdfs:label "equipment support process (deprecated)"@en ;
+    rdfs:comment "COPI_0000508 (equipment support function) points to support function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000510 a owl:Class ;
+    rdfs:label "filtration process (deprecated)"@en ;
+    rdfs:comment "COPI_0000718 (selective permeability function) points to separating function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000511 a owl:Class ;
+    rdfs:label "fired heating function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000433 ;
+    rdfs:comment "Transferring the heat of combustion is not the combustion reaction."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000512 a owl:Class ;
+    rdfs:label "fired heating process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000434 ;
+    rdfs:comment "Process of combustion function, the function COPI_0000511 (fired heating function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000519 a owl:Class ;
+    rdfs:label "flexible diaphragm (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000520 a owl:Class ;
+    rdfs:label "flow control process (deprecated)"@en ;
+    rdfs:comment "No function of the release is realized in it."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000523 a owl:Class ;
+    rdfs:label "flow modification function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001031 ;
+    rdfs:comment "The successor is the class of the Functional Basis: flow modification accessory was redone in the final wave and bears Change (row 1761); the function named in the author's table (FluidFlowCharacteristicModificationFunction, row 1395) has no live bearer left."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000524 a owl:Class ;
+    rdfs:label "flow modification process (deprecated)"@en ;
+    rdfs:comment "COPI_0000523 (flow modification function) points to changing function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000525 a owl:Class ;
+    rdfs:label "flow restriction process (deprecated)"@en ;
+    rdfs:comment "COPI_0000163 (flow restriction function) points to magnitude control function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000531 a owl:Class ;
+    rdfs:label "fluid direction function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001026 ;
+    rdfs:comment "The successor is the class of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000532 a owl:Class ;
+    rdfs:label "fluid direction process (deprecated)"@en ;
+    rdfs:comment "COPI_0000531 (fluid direction function) points to guiding function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000538 a owl:Class ;
+    rdfs:label "fluid transport process (deprecated)"@en ;
+    rdfs:comment "COPI_0000537 (fluid transport function) is alive and has 0 processes now."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000543 a owl:Class ;
+    rdfs:label "gas detection function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: GasDetectingFunction ×1; GasConcentrationSensingFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000544 a owl:Class ;
+    rdfs:label "gas detection process (deprecated)"@en ;
+    rdfs:comment "COPI_0000543 (gas detection function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000545 a owl:Class ;
+    rdfs:label "gas movement process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001230 ;
+    rdfs:comment "Process of gas delivery and exhaust function, the function COPI_0000191 (gas movement function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000552 a owl:Class ;
+    rdfs:label "indication process (deprecated)"@en ;
+    rdfs:comment "No function of the release is realized in it."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000554 a owl:Class ;
+    rdfs:label "information display function (deprecated)"@en ;
+    dcterms:isReplacedBy copi:COPI_0001096 ;
+    rdfs:comment "The old function only restated the verb of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000555 a owl:Class ;
+    rdfs:label "information display process (deprecated)"@en ;
+    rdfs:comment "COPI_0000554 (information display function) points to displaying function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000563 a owl:Class ;
+    rdfs:label "level detection process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001496 ;
+    rdfs:comment "Process of variable to signal conversion function, the function COPI_0000176 (level detection function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000564 a owl:Class ;
+    rdfs:label "level indication process (deprecated)"@en ;
+    rdfs:comment "COPI_0000172 (level indication function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000565 a owl:Class ;
+    rdfs:label "level measurement and transmission process (deprecated)"@en ;
+    rdfs:comment "COPI_0000187 (level measurement and transmission function) is alive and has 0 processes now."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000566 a owl:Class ;
+    rdfs:label "level switching function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001287 ;
+    rdfs:comment "Switching at a threshold is not measuring the level. The bearer is to be reviewed."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000567 a owl:Class ;
+    rdfs:label "level switching process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001288 ;
+    rdfs:comment "Process of liquid level measuring function, the function COPI_0000566 (level switching function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000569 a owl:Class ;
+    rdfs:label "material processing function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001075 ;
+    rdfs:comment "The successor is the class of the Functional Basis, and its relation to the old function is weak."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000570 a owl:Class ;
+    rdfs:label "material processing process (deprecated)"@en ;
+    rdfs:comment "COPI_0000569 (material processing function) points to removing function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000574 a owl:Class ;
+    rdfs:label "mechanical energy generation function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: LinearToRotatingMotionConversionFunction ×2; EnergyToMechanicalForceAndMotionConversionFunction ×1; HydraulicToRotationEnergyConversionFunction ×1; EnergyConversionFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000575 a owl:Class ;
+    rdfs:label "mechanical energy generation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000574 (mechanical energy generation function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000583 a owl:Class ;
+    rdfs:label "moving vane (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000584 a owl:Class ;
+    rdfs:label "multi service transmission function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001487 ;
+    rdfs:comment "The old definition read the umbilical as a transmitter of several variables; the new one describes what it does."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000585 a owl:Class ;
+    rdfs:label "multi service transmission process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001488 ;
+    rdfs:comment "Process of umbilical service function, the function COPI_0000584 (multi service transmission function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000598 a owl:Class ;
+    rdfs:label "pipeline pig (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000601 a owl:Class ;
+    rdfs:label "position limit detection process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001326 ;
+    rdfs:comment "Process of object travel prevention function, the function COPI_0000183 (position limit detection function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000604 a owl:Class ;
+    rdfs:label "power transmission process (deprecated)"@en ;
+    rdfs:comment "COPI_0000192 (power transmission function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000605 a owl:Class ;
+    rdfs:label "pressure containment process (deprecated)"@en ;
+    rdfs:comment "COPI_0000381 (pressure containment function) points to storing function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000606 a owl:Class ;
+    rdfs:label "pressure indicating and transmission function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001368 ;
+    rdfs:comment "The old function joined measuring, indicating and transmitting; the new one only indicates."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000607 a owl:Class ;
+    rdfs:label "pressure indicating and transmission process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001369 ;
+    rdfs:comment "Process of pressure indicating function, the function COPI_0000606 (pressure indicating and transmission function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000612 a owl:Class ;
+    rdfs:label "pressure sensor (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000613 a owl:Class ;
+    rdfs:label "pressure signal transmission process (deprecated)"@en ;
+    rdfs:comment "No function of the release is realized in it."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000614 a owl:Class ;
+    rdfs:label "pressure transmission process (deprecated)"@en ;
+    rdfs:comment "No function of the release is realized in it."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000615 a owl:Class ;
+    rdfs:label "pump chamber (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000619 a owl:Class ;
+    rdfs:label "reactive heating function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000190 ;
+    rdfs:comment "The old function was narrower: heat of an exothermic reaction."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000620 a owl:Class ;
+    rdfs:label "reactive heating process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000548 ;
+    rdfs:comment "Process of heating function, the function COPI_0000619 (reactive heating function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000624 a owl:Class ;
+    rdfs:label "rotating vanes (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000625 a owl:Class ;
+    rdfs:label "rotational energy transfer function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001079 ;
+    rdfs:comment "The successor is the class of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000626 a owl:Class ;
+    rdfs:label "rotational energy transfer process (deprecated)"@en ;
+    rdfs:comment "COPI_0000625 (rotational energy transfer function) points to rotating function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000630 a owl:Class ;
+    rdfs:label "sealing function (deprecated)"@en ;
+    rdfs:comment "Its former bearers bear now: FluidPassagePreventionFunction ×1; (row merged into another class) ×1; StoppingFunction ×1."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000631 a owl:Class ;
+    rdfs:label "sealing process (deprecated)"@en ;
+    rdfs:comment "COPI_0000630 (sealing function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000634 a owl:Class ;
+    rdfs:label "separate vapour space (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000635 a owl:Class ;
+    rdfs:label "separation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000195 (separation function) points to separating function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000636 a owl:Class ;
+    rdfs:label "shaking function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000924 ;
+    rdfs:comment "The old function named the mechanism (vibrating the screen); the new one, the result."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000637 a owl:Class ;
+    rdfs:label "shaking process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000925 ;
+    rdfs:comment "Process of drilled solids removal function, the function COPI_0000636 (shaking function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000638 a owl:Class ;
+    rdfs:label "shearing blade (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000639 a owl:Class ;
+    rdfs:label "side outlet (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000640 a owl:Class ;
+    rdfs:label "signal relay function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000855 ;
+    rdfs:comment "The old definition read the relay as a signal repeater; the new one describes the relay."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000641 a owl:Class ;
+    rdfs:label "signal relay process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000856 ;
+    rdfs:comment "Process of circuit opening and closing function, the function COPI_0000640 (signal relay function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000648 a owl:Class ;
+    rdfs:label "stationary machine component function (deprecated)"@en ;
+    rdfs:comment "The bearer no longer has a function of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000649 a owl:Class ;
+    rdfs:label "stationary machine component process (deprecated)"@en ;
+    rdfs:comment "COPI_0000648 (stationary machine component function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000651 a owl:Class ;
+    rdfs:label "storage process (deprecated)"@en ;
+    rdfs:comment "COPI_0000197 (storage function) points to storing function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000652 a owl:Class ;
+    rdfs:label "structural support function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000873 ;
+    rdfs:comment "Not the same function, and the new one ('being used for construction purposes') is weak. To be reviewed."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000653 a owl:Class ;
+    rdfs:label "structural support process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000874 ;
+    rdfs:comment "Process of construction use function, the function COPI_0000652 (structural support function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000657 a owl:Class ;
+    rdfs:label "subsurface safety process (deprecated)"@en ;
+    rdfs:comment "COPI_0000170 (subsurface safety function) points to magnitude control function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000658 a owl:Class ;
+    rdfs:label "suction port (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000660 a owl:Class ;
+    rdfs:label "supporting process (deprecated)"@en ;
+    rdfs:comment "COPI_0000659 (support function) points to positioning function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000667 a owl:Class ;
+    rdfs:label "temperature sensor protection process (deprecated)"@en ;
+    rdfs:comment "COPI_0000201 (temperature sensor protection function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000668 a owl:Class ;
+    rdfs:label "thermal expansion accommodation function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001081 ;
+    rdfs:comment "The successor is the class of the Functional Basis; an expansion joint bearing Join loses what distinguishes it. The bearer is to be reviewed."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000669 a owl:Class ;
+    rdfs:label "thermal expansion accommodation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000668 (thermal expansion accommodation function) points to joining function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000674 a owl:Class ;
+    rdfs:label "tubing string (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000675 a owl:Class ;
+    rdfs:label "tubing support and connection function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001481 ;
+    rdfs:comment "Supporting and connecting the string is not supporting the hanger."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000676 a owl:Class ;
+    rdfs:label "tubing support and connection process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001482 ;
+    rdfs:comment "Process of tubing hanger support function, the function COPI_0000675 (tubing support and connection function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000684 a owl:Class ;
+    rdfs:label "vacuum reference chamber (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000685 a owl:Class ;
+    rdfs:label "vibration measurement and transmission process (deprecated)"@en ;
+    rdfs:comment "COPI_0000189 (vibration transmission function) points to transmitting function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000690 a owl:Class ;
+    rdfs:label "waste gas burning process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000434 ;
+    rdfs:comment "Process of combustion function, the function COPI_0000691 (waste gas disposal function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000691 a owl:Class ;
+    rdfs:label "waste gas disposal function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000433 ;
+    rdfs:comment "Disposing of gas by burning, venting or reinjection is wider than combustion."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000692 a owl:Class ;
+    rdfs:label "waste gas disposal process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000434 ;
+    rdfs:comment "Process of combustion function, the function COPI_0000691 (waste gas disposal function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000693 a owl:Class ;
+    rdfs:label "well fluid control function (deprecated)"@en ;
+    rdfs:comment "The bearer no longer has a function of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000694 a owl:Class ;
+    rdfs:label "well fluid control process (deprecated)"@en ;
+    rdfs:comment "COPI_0000693 (well fluid control function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000695 a owl:Class ;
+    rdfs:label "well surface control function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0000999 ;
+    rdfs:comment "Controlling the well from the surface is not giving the mounting position of the equipment."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000696 a owl:Class ;
+    rdfs:label "well surface control process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001200 ;
+    rdfs:comment "Process of flow control equipment mounting function, the function COPI_0000695 (well surface control function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000697 a owl:Class ;
+    rdfs:label "wellhead spool (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000698 a owl:Class ;
+    rdfs:label "wireline logging function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001510 ;
+    rdfs:comment "Acquiring data with a wireline tool is not only transmitting them."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000699 a owl:Class ;
+    rdfs:label "wireline logging process (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001511 ;
+    rdfs:comment "Process of wellbore condition data transmitting function, the function COPI_0000698 (wireline logging function) points to (consider)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000700 a owl:Class ;
+    rdfs:label "cable bundle (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000701 a owl:Class ;
+    rdfs:label "surface sealing process (deprecated)"@en ;
+    rdfs:comment "COPI_0000630 (sealing function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000702 a owl:Class ;
+    rdfs:label "extended surface heat transfer function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001076 ;
+    rdfs:comment "The successor is the class of the Functional Basis. A finned tube bearing Transport, with no heat exchange: the bearer is to be reviewed."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000703 a owl:Class ;
+    rdfs:label "extended surface heat transfer process (deprecated)"@en ;
+    rdfs:comment "COPI_0000702 (extended surface heat transfer function) points to transporting function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000713 a owl:Class ;
+    rdfs:label "property measurement process (deprecated)"@en ;
+    rdfs:comment "COPI_0000712 (property measurement function) is alive and has 0 processes now."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000718 a owl:Class ;
+    rdfs:label "selective permeability function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001021 ;
+    rdfs:comment "The successor is the class of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000743 a owl:Class ;
+    rdfs:label "bimetallic coil (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000747 a owl:Class ;
+    rdfs:label "carrier gas cylinder (deprecated)"@en ;
+    rdfs:comment "A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000763 a owl:Class ;
+    rdfs:label "pipe end closure function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001032 ;
+    rdfs:comment "The successor is the class of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000764 a owl:Class ;
+    rdfs:label "pipe end closure process (deprecated)"@en ;
+    rdfs:comment "COPI_0000763 (pipe end closure function) points to stopping function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000774 a owl:Class ;
+    rdfs:label "rapid actuation function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001030 ;
+    rdfs:comment "The successor is the class of the Functional Basis."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000775 a owl:Class ;
+    rdfs:label "rapid actuation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000774 (rapid actuation function) points to regulating function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000791 a owl:Class ;
+    rdfs:label "electromagnetic field generation function (deprecated)"@en ;
+    rdfs:comment "The bearer no longer has a function of its own."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000792 a owl:Class ;
+    rdfs:label "electromagnetic field generation process (deprecated)"@en ;
+    rdfs:comment "COPI_0000791 (electromagnetic field generation function) is obsolete with no pointer."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000799 a owl:Class ;
+    rdfs:label "sample cooling function (deprecated)"@en ;
+    oboInOwl:consider copi:COPI_0001055 ;
+    rdfs:comment "The successor is the core class (heat transfer function)."@en ;
+    owl:deprecated true .
+
+copi:COPI_0000800 a owl:Class ;
+    rdfs:label "sample cooling process (deprecated)"@en ;
+    rdfs:comment "COPI_0000799 (sample cooling function) points to heat transfer function, which has 0 processes of its own."@en ;
+    owl:deprecated true .
+
+copi:copi-obsolete a owl:Ontology ;
+    dcterms:description "Classes of COPI release v2026-10-03 that the corpus of copi-core v2 no longer has. Each one is kept on its IRI as an owl:deprecated class, with dcterms:isReplacedBy when another class replaces it exactly, oboInOwl:consider when there is a class to look at that is not an exact substitute, and no pointer otherwise. Generated by COPIeditor (eval/round-odr027-2026-12-01/obsolescence_module.py) from the author's function identity table; never edited by hand."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "COPI — obsolete classes"@en ;
+    owl:versionInfo "0.1.0-rc.1" .
+
