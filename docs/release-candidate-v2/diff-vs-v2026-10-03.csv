@@ -1,0 +1,1321 @@
+iri,status,label_en_release,label_en_candidate,label_pt_release,label_pt_candidate,parents_release,parents_candidate
+COPI_0000001,kept,operation,operation,operação,operação,PlannedProcess,PlannedProcess
+COPI_0000002,kept,functionally participates in,functionally participates in,participa funcionalmente em,participa funcionalmente em,,
+COPI_0000003,kept: parents changed,momentum transfer,momentum transfer,transferência de quantidade de movimento,transferência de quantidade de movimento,operation,BFO_0000015; operation
+COPI_0000004,kept: parents changed,heat transfer,heat transfer,transferência de calor,transferência de calor,operation,BFO_0000015; operation
+COPI_0000005,kept: parents changed,mass transfer,mass transfer,transferência de massa,transferência de massa,operation,BFO_0000015; operation
+COPI_0000006,kept: parents changed,mechanical separation,mechanical separation,separação mecânica,separação mecânica,operation,BFO_0000015; operation
+COPI_0000007,kept: parents changed,chemical reaction,chemical reaction,reação química,reação química,operation,BFO_0000015; operation
+COPI_0000008,kept: parents changed,phase change,phase change,mudança de fase,mudança de fase,operation,BFO_0000015; operation
+COPI_0000009,kept: parents changed,material containment,material containment,contenção de material,contenção de material,operation,BFO_0000015; operation
+COPI_0000010,kept: parents changed,flow control,flow control,controle de fluxo,controle de fluxo,operation,BFO_0000015; operation
+COPI_0000011,kept,liquid pressure increase,liquid pressure increase,aumento de pressão de líquido,aumento de pressão de líquido,momentum transfer,momentum transfer
+COPI_0000012,kept,gas pressure increase,gas pressure increase,aumento de pressão de gás,aumento de pressão de gás,momentum transfer,momentum transfer
+COPI_0000013,kept,gas absorption,gas absorption,absorção de gás,absorção de gás,mass transfer,mass transfer
+COPI_0000014,kept,vaporization,vaporization,vaporização,vaporização,phase change,phase change
+COPI_0000015,kept,loss of containment,loss of containment,perda de contenção,perda de contenção,BFO_0000015,BFO_0000015
+COPI_0000016,kept,momentum-transfer device,momentum-transfer device,dispositivo de transferência de quantidade de movimento,dispositivo de transferência de quantidade de movimento,MaterialArtifact,MaterialArtifact
+COPI_0000017,kept,heat-transfer device,heat-transfer device,dispositivo de transferência de calor,dispositivo de transferência de calor,MaterialArtifact,MaterialArtifact
+COPI_0000018,kept,mass-transfer device,mass-transfer device,dispositivo de transferência de massa,dispositivo de transferência de massa,MaterialArtifact,MaterialArtifact
+COPI_0000019,kept,mechanical-separation device,mechanical-separation device,dispositivo de separação mecânica,dispositivo de separação mecânica,MaterialArtifact,MaterialArtifact
+COPI_0000020,kept,chemical reactor,chemical reactor,reator químico,reator químico,MaterialArtifact,MaterialArtifact
+COPI_0000021,kept,phase-change device,phase-change device,dispositivo de mudança de fase,dispositivo de mudança de fase,MaterialArtifact,MaterialArtifact
+COPI_0000022,kept,containment device,containment device,dispositivo de contenção,dispositivo de contenção,MaterialArtifact,MaterialArtifact
+COPI_0000023,kept,flow-control device,flow-control device,dispositivo de controle de fluxo,dispositivo de controle de fluxo,MaterialArtifact,MaterialArtifact
+COPI_0000024,kept: parents changed,measurement instrument,measurement instrument,instrumento de medição,instrumento de medição,MaterialArtifact,MaterialArtifact; instrument
+COPI_0000025,"kept: label en changed, pt-br label changed, parents changed",containment function,material storing function,função de contenção,função de armazenamento de material,DesignedFunction,DesignedFunction; storing function
+COPI_0000026,kept: parents changed,flow control function,flow control function,função de controle de fluxo,função de controle de fluxo,DesignedFunction,DesignedFunction; magnitude control function
+COPI_0000027,kept,process-controlled flow function,process-controlled flow function,função de fluxo controlado por processo,função de fluxo controlado por processo,flow control function,flow control function
+COPI_0000028,kept: parents changed,indication function,indication function,função de indicação,função de indicação,DesignedFunction,DesignedFunction; indicating function
+COPI_0000029,kept: parents changed,instrumentation function,instrumentation function,função de instrumentação,função de instrumentação,DesignedFunction,DesignedFunction; sensing function
+COPI_0000030,kept: parents changed,signal transmission function,signal transmission function,função de transmissão de sinal,função de transmissão de sinal,instrumentation function,DesignedFunction; processing function
+COPI_0000031,kept,pressure transmission function,pressure transmission function,função de transmissão de pressão,função de transmissão de pressão,signal transmission function,signal transmission function
+COPI_0000032,kept: parents changed,safety relief function,safety relief function,função de alívio de segurança,função de alívio de segurança,DesignedFunction,DesignedFunction; regulating function
+COPI_0000033,kept,process-controlled flow process,process-controlled flow process,processo de fluxo controlado por processo,processo de fluxo controlado por processo,flow control,flow control
+COPI_0000034,kept,safety relief process,safety relief process,processo de alívio de segurança,processo de alívio de segurança,flow control,flow control
+COPI_0000035,kept: parents changed,signal transmission process,signal transmission process,processo de transmissão de sinal,processo de transmissão de sinal,MeasurementProcess,BFO_0000015
+COPI_0000036,kept: parents changed,pressure measurement and transmission process,pressure measurement and transmission process,processo de medição e transmissão de pressão,processo de medição e transmissão de pressão,MeasurementProcess,BFO_0000015; signal transmission process
+COPI_0000037,kept,portion of fluid,portion of fluid,porção de fluido,porção de fluido,BFO_0000040,BFO_0000040
+COPI_0000038,kept,portion of liquid,portion of liquid,porção de líquido,porção de líquido,portion of fluid,portion of fluid
+COPI_0000039,kept,portion of gas,portion of gas,porção de gás,porção de gás,portion of fluid,portion of fluid
+COPI_0000040,kept,portion of solid,portion of solid,porção de sólido,porção de sólido,BFO_0000040,BFO_0000040
+COPI_0000041,kept,absorbent phase,absorbent phase,fase absorvente,fase absorvente,portion of liquid,portion of liquid
+COPI_0000042,kept,rich absorbent,rich absorbent,absorvente rico,absorvente rico,absorbent phase,absorbent phase
+COPI_0000043,kept,depleted fluid,depleted fluid,fluido esgotado,fluido esgotado,portion of fluid,portion of fluid
+COPI_0000044,"kept: label en changed, pt-br label changed, parents changed",fluid mixture,portion of fluid mixture,mistura fluida,porção de mistura fluida,portion of fluid,portion of fluid; portion of mixture
+COPI_0000045,kept,control signal,control signal,sinal de controle,sinal de controle,InformationContentEntity,InformationContentEntity
+COPI_0000046,kept,visual indication,visual indication,indicação visual,indicação visual,InformationContentEntity,InformationContentEntity
+COPI_0000047,kept,temperature measurement result,temperature measurement result,resultado de medição de temperatura,resultado de medição de temperatura,MeasurementInformationContentEntity,MeasurementInformationContentEntity
+COPI_0000048,kept,pressure measurement result,pressure measurement result,resultado de medição de pressão,resultado de medição de pressão,MeasurementInformationContentEntity,MeasurementInformationContentEntity
+COPI_0000049,kept,flow measurement result,flow measurement result,resultado de medição de vazão,resultado de medição de vazão,MeasurementInformationContentEntity,MeasurementInformationContentEntity
+COPI_0000050,kept,level measurement result,level measurement result,resultado de medição de nível,resultado de medição de nível,MeasurementInformationContentEntity,MeasurementInformationContentEntity
+COPI_0000051,kept,composition measurement result,composition measurement result,resultado de medição de composição,resultado de medição de composição,MeasurementInformationContentEntity,MeasurementInformationContentEntity
+COPI_0000052,kept,temperature,temperature,temperatura,temperatura,BFO_0000019,BFO_0000019
+COPI_0000053,kept,pressure,pressure,pressão,pressão,BFO_0000019,BFO_0000019
+COPI_0000054,kept,flow rate,flow rate,taxa de vazão,taxa de vazão,BFO_0000019,BFO_0000019
+COPI_0000055,kept,level,level,nível,nível,BFO_0000019,BFO_0000019
+COPI_0000056,kept,composition,composition,composição,composição,BFO_0000019,BFO_0000019
+COPI_0000057,kept,vibration,vibration,vibração,vibração,BFO_0000019,BFO_0000019
+COPI_0000058,kept,electrical power,electrical power,potência elétrica,potência elétrica,BFO_0000019,BFO_0000019
+COPI_0000059,kept,mechanical power,mechanical power,potência mecânica,potência mecânica,BFO_0000019,BFO_0000019
+COPI_0000060,kept,rotational speed,rotational speed,velocidade de rotação,velocidade de rotação,BFO_0000019,BFO_0000019
+COPI_0000061,kept,iso15926Reference,iso15926Reference,referência ISO 15926,referência ISO 15926,,
+COPI_0000062,kept,iso14224Reference,iso14224Reference,referência ISO 14224,referência ISO 14224,,
+COPI_0000063,kept,cfihosReference,cfihosReference,referência CFIHOS,referência CFIHOS,,
+COPI_0000064,kept,dexpiReference,dexpiReference,referência DEXPI,referência DEXPI,,
+COPI_0000065,kept,poscCaesarReference,poscCaesarReference,referência POSC Caesar,referência POSC Caesar,,
+COPI_0000066,kept: parents changed,pumping function,pumping function,função de bombeamento,função de bombeamento,DesignedFunction,magnitude control function
+COPI_0000067,kept: parents changed,compression function,compression function,função de compressão,função de compressão,DesignedFunction,increasing function
+COPI_0000068,obsolete,heat transfer function,"heat transfer function (deprecated, merged into copi-core v2)",função de transferência de calor,,DesignedFunction,heat transfer function
+COPI_0000069,obsolete,gas absorption function,gas absorption function (deprecated),função de absorção de gás,,DesignedFunction,
+COPI_0000070,kept: parents changed,temperature sensing function,temperature sensing function,função de sensoriamento de temperatura,função de sensoriamento de temperatura,DesignedFunction,sensing function
+COPI_0000072,"kept: pt-br label lost, parents changed",pump,pump,bomba,,Assembly,machine
+COPI_0000073,kept: parents changed,compressor,compressor,compressor,compressor,Assembly,MaterialArtifact
+COPI_0000074,"kept: pt-br label lost, parents changed",shell and tube heat exchanger,shell and tube heat exchanger,trocador de calor de casco e tubos,,heat exchanger,tubular heat exchanger
+COPI_0000075,"kept: pt-br label lost, parents changed",absorber,absorber,absorvedor,,pressure vessel,MaterialArtifact
+COPI_0000076,"kept: pt-br label lost, parents changed",temperature element,temperature element,elemento de temperatura,,instrument,detecting element
+COPI_0000077,kept: parents changed,valve,valve,válvula,válvula,MaterialArtifact,MaterialArtifact; fluid regulator
+COPI_0000078,"kept: pt-br label lost, parents changed",valve body,valve body,corpo de válvula,,MaterialArtifact,containment device
+COPI_0000081,kept: pt-br label lost,filter,filter,filtro,,separator,separator
+COPI_0000083,"kept: pt-br label lost, parents changed",flow modification accessory,flow modification accessory,MaterialArtifact que possui uma FlowModificationFunction e,,MaterialArtifact,modifier
+COPI_0000084,kept: pt-br label lost,separator,separator,separador,,vessel,vessel
+COPI_0000085,"kept: pt-br label lost, parents changed",sight glass,sight glass,visor,,instrument,MaterialArtifact
+COPI_0000086,"kept: pt-br label lost, parents changed",transformer,transformer,transformador,,Assembly,electric to electric energy converter
+COPI_0000087,kept: pt-br label lost,control valve,control valve,válvula de controle,,Assembly; valve,Assembly; valve
+COPI_0000089,kept: pt-br label changed,heat exchange,heat exchange,troca de calor,troca de calor|troca térmica,heat transfer,heat transfer
+COPI_0000090,kept: pt-br label lost,pressure vessel,pressure vessel,vaso de pressão,,vessel,vessel
+COPI_0000091,kept,instrument,instrument,instrumento,instrumento,MaterialArtifact,MaterialArtifact
+COPI_0000092,"kept: pt-br label lost, parents changed",heat exchanger,heat exchanger,trocador de calor,,pressure vessel,exchanger
+COPI_0000093,kept: pt-br label lost,angle valve,angle valve,válvula angular,,valve,valve
+COPI_0000094,"kept: pt-br label lost, parents changed",ball control valve,ball control valve,válvula de controle esférica,,control valve,ball valve; control valve
+COPI_0000095,kept: parents changed,ball valve,ball valve,válvula esfera,válvula esfera,valve,rotary valve; valve
+COPI_0000096,"kept: pt-br label lost, parents changed",block and bleed valve,block and bleed valve,válvula de bloqueio e sangria,,valve,block valve
+COPI_0000097,kept: pt-br label lost,blow down valve,blow down valve,válvula de blow down,,valve,valve
+COPI_0000098,"kept: pt-br label lost, parents changed",blower,blower,soprador,,compressor,MaterialArtifact
+COPI_0000099,"kept: pt-br label lost, parents changed",butterfly control valve,butterfly control valve,válvula borboleta de controle,,control valve,butterfly valve; control valve
+COPI_0000100,"kept: pt-br label lost, parents changed",butterfly valve,butterfly valve,válvula borboleta,,valve,rotary valve
+COPI_0000101,kept: pt-br label lost,centrifugal compressor,centrifugal compressor,compressor centrífugo,,compressor,compressor
+COPI_0000102,kept: pt-br label lost,centrifugal pump,centrifugal pump,bomba centrífuga,,pump,pump
+COPI_0000103,kept: pt-br label lost,check valve,check valve,válvula de retenção,,valve,valve
+COPI_0000104,"kept: pt-br label lost, parents changed",choke control valve,choke control valve,válvula de controle de choke,,control valve,choke valve
+COPI_0000105,kept: pt-br label lost,choke valve,choke valve,válvula choke,,valve,valve
+COPI_0000106,"kept: pt-br label lost, parents changed",circuit breaker,circuit breaker,disjuntor,,MaterialArtifact,switching device
+COPI_0000107,"kept: pt-br label lost, parents changed",coalescer,coalescer,coalescedor,,separator,gravity separator
+COPI_0000108,"kept: pt-br label lost, parents changed",diaphragm valve,diaphragm valve,válvula de diafragma,,valve,membrane valve
+COPI_0000109,kept: pt-br label lost,differential pressure gauge,differential pressure gauge,manômetro de pressão diferencial,,pressure gauge,pressure gauge
+COPI_0000110,kept: pt-br label lost,differential pressure transmitter,differential pressure transmitter,transmissor de pressão diferencial,,pressure transmitter,pressure transmitter
+COPI_0000111,"kept: pt-br label lost, parents changed",double block and bleed valve,double block and bleed valve,válvula de bloqueio duplo e sangria,,valve,block and bleed valve
+COPI_0000112,kept: pt-br label lost,down hole safety valve,down hole safety valve,válvula de segurança de fundo de poço,,safety valve,safety valve
+COPI_0000113,"kept: pt-br label lost, parents changed",electric motor,electric motor,motor elétrico,,Assembly,electric rotating machine
+COPI_0000114,"kept: pt-br label lost, parents changed",emergency shut down valve,emergency shut down valve,válvula de parada de emergência,,valve,actuated valve
+COPI_0000115,"kept: pt-br label lost, parents changed",fan,fan,ventilador,,Assembly,MaterialArtifact
+COPI_0000116,kept: parents changed,flow element,flow element,elemento de vazão,elemento de vazão,MaterialArtifact; instrument,instrument
+COPI_0000117,"kept: pt-br label lost, parents changed",flow indicator,flow indicator,indicador de fluxo,,indicator,flow measuring instrument
+COPI_0000118,"kept: pt-br label lost, parents changed",flow transmitter,flow transmitter,transmissor de fluxo,,transmitter,process variable transmitter
+COPI_0000119,"kept: pt-br label lost, parents changed",gate control valve,gate control valve,válvula de controle tipo gaveta,,control valve,control valve; gate valve
+COPI_0000120,kept: pt-br label lost,gate valve,gate valve,válvula gaveta,,valve,valve
+COPI_0000121,"kept: pt-br label lost, parents changed",gearbox,gearbox,caixa de engrenagens,,Assembly,transmitter force
+COPI_0000122,"kept: pt-br label lost, parents changed",globe control valve,globe control valve,válvula de controle globo,,control valve,control valve; globe valve
+COPI_0000123,kept: pt-br label lost,globe valve,globe valve,válvula globo,,valve,valve
+COPI_0000124,"kept: pt-br label lost, parents changed",heater,heater,aquecedor,,Assembly,MaterialArtifact
+COPI_0000125,"kept: pt-br label lost, parents changed",humidity analyser,humidity analyser,analisador de umidade,,instrument,analysing instrument
+COPI_0000126,kept: pt-br label lost,in line filter,in line filter,filtro em linha,,filter,filter
+COPI_0000127,kept: parents changed,indicator,indicator,indicador,indicador,instrument,MaterialArtifact
+COPI_0000128,"kept: pt-br label lost, parents changed",level element,level element,elemento de nível,,instrument,detecting element
+COPI_0000129,"kept: pt-br label lost, parents changed",level indicator,level indicator,indicador de nível,,indicator,instrument
+COPI_0000130,kept: pt-br label lost,level sight glass,level sight glass,visor de nível,,sight glass,sight glass
+COPI_0000131,"kept: pt-br label lost, parents changed",level transmitter,level transmitter,transmissor de nível,,transmitter,process variable transmitter
+COPI_0000132,"kept: pt-br label lost, parents changed",limit switch,limit switch,limit switch,,instrument,position switch
+COPI_0000133,kept: pt-br label lost,manual valve,manual valve,válvula manual,,valve,valve
+COPI_0000134,"kept: pt-br label lost, parents changed",needle valve,needle valve,válvula agulha,,valve,globe valve
+COPI_0000135,kept: pt-br label lost,on off control valve,on off control valve,válvula de controle liga-desliga,,control valve,control valve
+COPI_0000136,"kept: pt-br label lost, parents changed",orifice plate,orifice plate,placa de orifício,,flow element,MaterialArtifact
+COPI_0000137,"kept: pt-br label lost, parents changed",phase sequence meter,phase sequence meter,medidor de sequência de fases,,instrument,electric variable measuring instrument
+COPI_0000138,"kept: pt-br label lost, parents changed",piston check valve,piston check valve,válvula de retenção tipo pistão,,check valve,lift check valve
+COPI_0000139,"kept: pt-br label lost, parents changed",plate heat exchanger,plate heat exchanger,trocador de calor de placas,,heat exchanger,non tubular heat exchanger
+COPI_0000140,"kept: pt-br label lost, parents changed",plug valve,plug valve,válvula plug,,valve,rotary valve
+COPI_0000141,kept: pt-br label lost,power transformer,power transformer,transformador de potência,,transformer,transformer
+COPI_0000142,kept,pressure element,pressure element,elemento de pressão,elemento de pressão,instrument,instrument
+COPI_0000143,"kept: pt-br label lost, parents changed",pressure gauge,pressure gauge,manômetro,,indicator,process gauge
+COPI_0000144,"kept: pt-br label lost, parents changed",pressure transmitter,pressure transmitter,transmissor de pressão,,transmitter,process variable transmitter
+COPI_0000145,"kept: pt-br label lost, parents changed",relief valve,relief valve,válvula de alívio,,valve,pressure relief device
+COPI_0000146,kept: pt-br label lost,restriction orifice,restriction orifice,orifício de restrição,,flow modification accessory,flow modification accessory
+COPI_0000147,"kept: pt-br label lost, parents changed",safety relief valve,safety relief valve,válvula de segurança e alívio,,valve,safety valve
+COPI_0000148,"kept: pt-br label lost, parents changed",safety valve,safety valve,válvula de segurança,,valve,pressure relief device
+COPI_0000149,kept: pt-br label lost,self operating valve,self operating valve,válvula auto-operante,,valve,valve
+COPI_0000150,"kept: pt-br label lost, parents changed",solenoid valve,solenoid valve,válvula solenoide,,valve,actuated valve
+COPI_0000151,"kept: pt-br label lost, parents changed",storage tank,storage tank,tanque de armazenamento,,vessel,tank
+COPI_0000152,"kept: pt-br label lost, parents changed",strainer,strainer,filtro grosso,,MaterialArtifact,filter
+COPI_0000153,kept: pt-br label lost,swing check valve,swing check valve,válvula de retenção basculante,,check valve,check valve
+COPI_0000154,"kept: pt-br label lost, parents changed",temperature indicator,temperature indicator,indicador de temperatura,,indicator,instrument
+COPI_0000155,"kept: pt-br label lost, parents changed",temperature transmitter,temperature transmitter,transmissor de temperatura,,transmitter,process variable transmitter
+COPI_0000156,"kept: pt-br label lost, parents changed",thermowell,thermowell,poço termométrico,,instrument,MaterialArtifact
+COPI_0000157,"kept: pt-br label lost, parents changed",transmitter,transmitter,transmissor,,instrument,instrument equipment
+COPI_0000158,"kept: pt-br label lost, parents changed",vessel,vessel,vaso,,Assembly,containment device
+COPI_0000159,"kept: pt-br label lost, parents changed",vibration transmitter,vibration transmitter,transmissor de vibração,,transmitter,process variable transmitter
+COPI_0000160,"kept: pt-br label lost, parents changed",wafer check valve,wafer check valve,válvula de retenção wafer,,check valve,check valve; wafer pattern valve
+COPI_0000161,kept: parents changed,backflow prevention function,backflow prevention function,função de prevenção de refluxo,função de prevenção de refluxo,DesignedFunction; flow control function,preventing function; stopping function
+COPI_0000162,kept: parents changed,binary flow control function,binary flow control function,função de controle binário de fluxo,função de controle binário de fluxo,process-controlled flow function,magnitude control function
+COPI_0000163,obsolete,flow restriction function,flow restriction function (deprecated),função de restrição de fluxo,,DesignedFunction,
+COPI_0000164,kept: parents changed,pressure reduction function,pressure reduction function,função de redução de pressão,função de redução de pressão,DesignedFunction,regulating function
+COPI_0000165,obsolete,emergency shut down function,emergency shut down function (deprecated),função de parada de emergência,,DesignedFunction,
+COPI_0000166,kept: parents changed,rapid depressurization function,rapid depressurization function,função de despressurização rápida,função de despressurização rápida,DesignedFunction,magnitude control function
+COPI_0000168,obsolete,safety venting function,safety venting function (deprecated),função de ventilação de segurança,,DesignedFunction,
+COPI_0000169,kept: parents changed,pressure relief function,pressure relief function,função de alívio de pressão,função de alívio de pressão,DesignedFunction,magnitude control function
+COPI_0000170,obsolete,subsurface safety function,subsurface safety function (deprecated),função de segurança subsuperficial,,safety relief function,
+COPI_0000171,kept: parents changed,flow indication function,flow indication function,função de indicação de fluxo,função de indicação de fluxo,indication function,indicating function
+COPI_0000172,obsolete,level indication function,level indication function (deprecated),função de indicação de nível,,indication function,
+COPI_0000173,kept,temperature indication function,temperature indication function,função de indicação de temperatura,função de indicação de temperatura,indication function,indication function
+COPI_0000174,kept: parents changed,flow measurement function,flow measurement function,função de medição de fluxo,função de medição de fluxo,DesignedFunction,measuring function; sensing function
+COPI_0000176,obsolete,level detection function,level detection function (deprecated),função de detecção de nível,,DesignedFunction,
+COPI_0000177,kept: parents changed,pressure sensing function,pressure sensing function,função de sensoriamento de pressão,função de sensoriamento de pressão,DesignedFunction,instrumentation function
+COPI_0000178,kept: parents changed,pressure measurement function,pressure measurement function,função de medição de pressão,função de medição de pressão,indication function,measuring function
+COPI_0000179,kept: parents changed,differential pressure measurement function,differential pressure measurement function,função de medição de pressão diferencial,função de medição de pressão diferencial,DesignedFunction; pressure sensing function,measuring function; pressure measurement function
+COPI_0000180,kept: parents changed,humidity measurement function,humidity measurement function,função de medição de umidade,função de medição de umidade,DesignedFunction,measuring function
+COPI_0000181,kept: parents changed,phase sequence measurement function,phase sequence measurement function,função de medição de sequência de fases,função de medição de sequência de fases,DesignedFunction,indicating function
+COPI_0000182,new,,vibration measurement function,,,,measuring function
+COPI_0000183,obsolete,position limit detection function,position limit detection function (deprecated),função de detecção de limite de posição,,DesignedFunction,
+COPI_0000185,kept: parents changed,flow signal transmission function,flow signal transmission function,função de transmissão de sinal de fluxo,função de transmissão de sinal de fluxo,signal transmission function,transmitting function
+COPI_0000186,kept: parents changed,differential pressure transmission function,differential pressure transmission function,função de transmissão de pressão diferencial,função de transmissão de pressão diferencial,pressure transmission function,transmitting function
+COPI_0000187,kept: parents changed,level measurement and transmission function,level measurement and transmission function,função de medição e transmissão de nível,função de medição e transmissão de nível,DesignedFunction,measuring function
+COPI_0000188,kept: parents changed,temperature measurement and transmission function,temperature measurement and transmission function,função de medição e transmissão de temperatura,função de medição e transmissão de temperatura,DesignedFunction,transmitting function
+COPI_0000189,obsolete,vibration transmission function,vibration transmission function (deprecated),função de transmissão de vibração,,DesignedFunction,
+COPI_0000190,kept: parents changed,heating function,heating function,função de aquecimento,função de aquecimento,DesignedFunction,heat transfer function
+COPI_0000191,obsolete,gas movement function,gas movement function (deprecated),função de movimentação de gás,,DesignedFunction,
+COPI_0000192,obsolete,power transmission function,power transmission function (deprecated),função de transmissão de potência,,DesignedFunction,
+COPI_0000193,kept: parents changed,electric to mechanical conversion function,electric to mechanical conversion function,função de conversão elétrico-mecânica,função de conversão elétrico-mecânica,DesignedFunction,energy conversion function
+COPI_0000194,obsolete,filtration function,filtration function (deprecated),função de filtração,,DesignedFunction,
+COPI_0000195,obsolete,separation function,separation function (deprecated),função de separação,,DesignedFunction,
+COPI_0000196,obsolete,coalescence function,coalescence function (deprecated),função de coalescência,,DesignedFunction,
+COPI_0000197,obsolete,storage function,storage function (deprecated),função de armazenamento,,containment function,
+COPI_0000199,obsolete,electrical power transformation function,electrical power transformation function (deprecated),função de transformação de energia elétrica,,DesignedFunction,
+COPI_0000200,kept: parents changed,electrical current interruption function,electrical current interruption function,função de interrupção de corrente elétrica,função de interrupção de corrente elétrica,DesignedFunction,stopping function
+COPI_0000201,obsolete,temperature sensor protection function,temperature sensor protection function (deprecated),função de proteção de sensor de temperatura,,DesignedFunction,
+COPI_0000205,kept: pt-br label lost,absolute pressure transmitter,absolute pressure transmitter,transmissor de pressão absoluta,,pressure transmitter,pressure transmitter
+COPI_0000206,"kept: pt-br label lost, parents changed",accumulator,accumulator,acumulador,,vessel,MaterialArtifact
+COPI_0000207,kept: parents changed,actuator,actuator,atuador,atuador,Assembly,MaterialArtifact; transducer
+COPI_0000208,"kept: pt-br label lost, parents changed",agitator,agitator,agitador,,mixer,dynamic mixer
+COPI_0000209,"kept: pt-br label lost, parents changed",air cooled heat exchanger,air cooled heat exchanger,trocador de calor resfriado a ar,,heat exchanger,cooler
+COPI_0000210,kept,analogue temperature indicator,analogue temperature indicator,indicador analógico de temperatura,indicador analógico de temperatura,instrument,instrument
+COPI_0000211,"kept: pt-br label lost, parents changed",angle valve body,angle valve body,corpo de válvula angular,,MaterialArtifact; valve body,valve body
+COPI_0000212,kept: parents changed,anode,anode,ânodo,ânodo,Assembly; MaterialArtifact,MaterialArtifact; electrical device
+COPI_0000213,"kept: pt-br label lost, parents changed",axial displacement transmitter,axial displacement transmitter,transmissor de deslocamento axial,,transmitter,displacement transmitter
+COPI_0000214,"kept: pt-br label lost, parents changed",basin,basin,bacia,,vessel,containment device
+COPI_0000215,"kept: pt-br label lost, parents changed",bearing,bearing,mancal,,MaterialArtifact,support device
+COPI_0000216,"kept: pt-br label lost, parents changed",bell nipple,bell nipple,bell nipple,,pipe,piping network segment
+COPI_0000217,kept: pt-br label lost,boiler,boiler,caldeira,,heater,heater
+COPI_0000218,"kept: pt-br label lost, parents changed",bottom hole assembly,bottom hole assembly,conjunto de fundo de poço,,Assembly,drilling component
+COPI_0000219,"kept: pt-br label lost, parents changed",brake,brake,freio,,Assembly,MaterialArtifact
+COPI_0000220,"kept: pt-br label lost, parents changed",burner,burner,queimador,,heater,MaterialArtifact
+COPI_0000221,"kept: pt-br label lost, parents changed",cable tray,cable tray,bandeja de cabos,,Assembly,MaterialArtifact
+COPI_0000222,kept: parents changed,casing,casing,casing,casing,Assembly,MaterialArtifact; enclosure
+COPI_0000223,"kept: pt-br label lost, parents changed",cathodic protection system,cathodic protection system,sistema de proteção catódica,,EngineeredSystem,corrosion protection system
+COPI_0000224,"kept: pt-br label lost, parents changed",centrifugal compressor casing,centrifugal compressor casing,invólucro,,Assembly; casing,compressor casing
+COPI_0000225,kept: pt-br label lost,centrifuge,centrifuge,centrífuga,,separator,separator
+COPI_0000226,kept: pt-br label lost,check valve body,check valve body,corpo de válvula de retenção,,valve body,valve body
+COPI_0000227,"kept: pt-br label lost, parents changed",check valve closure member,check valve closure member,membro de fechamento de válvula de retenção,,MaterialArtifact,valve closure member
+COPI_0000228,"kept: pt-br label lost, parents changed",christmas tree,christmas tree,árvore de natal,,Assembly,piping system
+COPI_0000229,"kept: pt-br label lost, parents changed",chromatograph,chromatograph,cromatógrafo,,instrument,process analyser
+COPI_0000230,kept: pt-br label lost,compensator,compensator,compensador,,MaterialArtifact,MaterialArtifact
+COPI_0000231,kept: pt-br label lost,compressor casing,compressor casing,Invólucro,,casing,casing
+COPI_0000232,"kept: pt-br label lost, parents changed",condenser,condenser,condensador,,heat exchanger,cooler
+COPI_0000233,"kept: pt-br label lost, parents changed",conductivity transmitter,conductivity transmitter,transmissor de condutividade,,transmitter,conductivity meter
+COPI_0000234,"kept: pt-br label lost, parents changed",controller,controller,controlador,,instrument,regulator
+COPI_0000235,kept: pt-br label lost,cooler,cooler,resfriador,,heat exchanger,heat exchanger
+COPI_0000236,"kept: pt-br label lost, parents changed",cooling tower,cooling tower,torre de resfriamento,,cooler,air cooled heat exchanger
+COPI_0000237,kept: pt-br label lost,coriolis mass flow meter,coriolis mass flow meter,medidor de vazão Coriolis,,flow meter,flow meter
+COPI_0000238,kept,coupling,coupling,acoplamento,acoplamento,MaterialArtifact,MaterialArtifact
+COPI_0000239,"kept: pt-br label lost, parents changed",damper,damper,amortecedor,,Assembly,MaterialArtifact
+COPI_0000240,kept: pt-br label lost,deaerator,deaerator,desaerador,,separator,separator
+COPI_0000241,"kept: pt-br label lost, parents changed",degasser,degasser,degaseificador,,separator,flash separator
+COPI_0000242,"kept: pt-br label lost, parents changed",dehumidifier,dehumidifier,desumidificador,,Assembly,MaterialArtifact
+COPI_0000243,"kept: pt-br label lost, parents changed",dehydrator,dehydrator,desidratador,,separator,vessel
+COPI_0000244,"kept: pt-br label lost, parents changed",demister,demister,demister,,separator,MaterialArtifact
+COPI_0000245,"kept: pt-br label lost, parents changed",densitometer,densitometer,densitômetro,,instrument,measuring instrument
+COPI_0000246,kept: pt-br label lost,detector,detector,detector,,instrument,instrument
+COPI_0000247,"kept: pt-br label lost, parents changed",dew point analyser,dew point analyser,analisador de ponto de orvalho,,instrument,process analyser
+COPI_0000248,"kept: pt-br label lost, parents changed",diaphragm actuator,diaphragm actuator,atuador de diafragma,,actuator,controlled actuator
+COPI_0000249,kept: pt-br label lost,diaphragm pump,diaphragm pump,bomba de diafragma,,reciprocating pump,reciprocating pump
+COPI_0000250,"kept: pt-br label lost, parents changed",diesel engine,diesel engine,motor diesel,,engine,reciprocating piston engine
+COPI_0000251,"kept: pt-br label lost, parents changed",differential pressure measuring element,differential pressure measuring element,elemento medidor de pressão diferencial,,MaterialArtifact; pressure element,pressure measuring element
+COPI_0000252,"kept: pt-br label lost, parents changed",differential pressure switch,differential pressure switch,interruptor de pressão diferencial,,instrument,pressure switch
+COPI_0000253,"kept: pt-br label lost, parents changed",diffuser,diffuser,difusor,,Assembly,MaterialArtifact
+COPI_0000254,"kept: pt-br label lost, parents changed",display,display,display,,instrument,MaterialArtifact
+COPI_0000255,"kept: pt-br label lost, parents changed",distillation column,distillation column,coluna de destilação,,separator,process column
+COPI_0000256,kept: pt-br label lost,diverter,diverter,diverter,,MaterialArtifact,MaterialArtifact
+COPI_0000257,"kept: pt-br label lost, parents changed",drive shaft,drive shaft,eixo de transmissão,,Assembly; MaterialArtifact,energy transferrer
+COPI_0000258,"kept: pt-br label lost, parents changed",dryer,dryer,secador,,Assembly,MaterialArtifact
+COPI_0000259,kept: pt-br label lost,eductor,eductor,edutor,,pump,pump
+COPI_0000260,"kept: pt-br label lost, parents changed",electric actuator,electric actuator,atuador elétrico,,actuator,controlled actuator
+COPI_0000261,"kept: pt-br label lost, parents changed",electric generator,electric generator,gerador elétrico,,Assembly,generator
+COPI_0000263,kept: pt-br label lost,electrical connector,electrical connector,conector elétrico,,MaterialArtifact,MaterialArtifact
+COPI_0000264,kept: pt-br label lost,engine,engine,motor,,motor,motor
+COPI_0000265,"kept: pt-br label lost, parents changed",expansion joint,expansion joint,junta de expansão,,MaterialArtifact,joint
+COPI_0000266,"kept: pt-br label lost, parents changed",filter cartridge,filter cartridge,cartucho de filtro,,filter,filter element
+COPI_0000267,kept: pt-br label lost,filter element,filter element,elemento filtrante,,filter,filter
+COPI_0000268,kept: pt-br label lost,filter press,filter press,prensa filtrante,,filter,filter
+COPI_0000269,"kept: pt-br label lost, parents changed",finned tube heat exchanger,finned tube heat exchanger,trocador de calor de tubos aletados,,heat exchanger,indirect contact heat exchanger
+COPI_0000270,kept: pt-br label lost,fired heater,fired heater,aquecedor a combustão,,heater,heater
+COPI_0000271,"kept: pt-br label lost, parents changed",flame arrestor,flame arrestor,arrestador de chama,,MaterialArtifact,arrestor
+COPI_0000272,kept: pt-br label lost,flame detector,flame detector,detector de chama,,detector,detector
+COPI_0000273,"kept: pt-br label lost, parents changed",flange,flange,flange,,coupling,MaterialArtifact
+COPI_0000274,kept: pt-br label lost,flare,flare,flare,,burner,burner
+COPI_0000275,kept: pt-br label lost,flare tip,flare tip,queimador de flare,,burner,burner
+COPI_0000276,"kept: pt-br label lost, parents changed",flash drum,flash drum,tambor de flash,,drum,vessel
+COPI_0000277,kept: pt-br label lost,flexible riser,flexible riser,riser flexível,,riser,riser
+COPI_0000278,"kept: pt-br label lost, parents changed",flow meter,flow meter,medidor de vazão,,instrument,instrument equipment
+COPI_0000279,"kept: pt-br label lost, parents changed",flow switch,flow switch,interruptor de fluxo,,instrument,process switch
+COPI_0000280,kept: pt-br label lost,flowline,flowline,linha de fluxo,,pipeline,pipeline
+COPI_0000281,kept: pt-br label lost,furnace,furnace,forno,,heater,heater
+COPI_0000282,"kept: pt-br label lost, parents changed",fuse,fuse,fusível,,Assembly,electrical element
+COPI_0000283,kept: pt-br label lost,gas cyclone separator,gas cyclone separator,separador ciclônico de gás,,separator,separator
+COPI_0000284,kept: pt-br label lost,gas detector,gas detector,detector de gás,,detector,detector
+COPI_0000285,"kept: pt-br label lost, parents changed",gas engine,gas engine,motor a gás,,engine,reciprocating piston engine
+COPI_0000286,kept: pt-br label lost,gas turbine,gas turbine,turbina a gás,,turbine,turbine
+COPI_0000287,"kept: pt-br label lost, parents changed",gasket,gasket,junta,,MaterialArtifact,seal
+COPI_0000288,kept: parents changed,gear casing,gear casing,carcaça de caixa de engrenagens,carcaça de caixa de engrenagens,MaterialArtifact; casing,MaterialArtifact; housing
+COPI_0000289,"kept: pt-br label lost, parents changed",gear pump,gear pump,bomba de engrenagem,,pump,rotary pump
+COPI_0000290,kept: parents changed,gear wheel,gear wheel,roda dentada,roda dentada,MaterialArtifact; gearbox,MaterialArtifact; transmitter force
+COPI_0000291,kept: pt-br label lost,globe valve body,globe valve body,corpo de válvula globo,,valve body,valve body
+COPI_0000292,"kept: pt-br label lost, parents changed",gravity separator,gravity separator,separador gravitacional,,separator,fluid separator
+COPI_0000293,"kept: pt-br label lost, parents changed",header,header,header,,manifold,piping network segment
+COPI_0000294,kept: parents changed,heat transfer plate,heat transfer plate,MaterialArtifact que possui uma HeatTransferFunction e,MaterialArtifact que possui uma HeatTransferFunction e,MaterialArtifact,MaterialArtifact; plate
+COPI_0000295,"kept: pt-br label lost, parents changed",hopper,hopper,hopper,,vessel,containment device
+COPI_0000296,"kept: pt-br label lost, parents changed",hose,hose,mangueira,,pipe,tubular
+COPI_0000297,kept: parents changed,housing,housing,carcaça,carcaça,Assembly,enclosure
+COPI_0000298,"kept: pt-br label lost, parents changed",hydraulic actuator,hydraulic actuator,atuador hidráulico,,actuator,controlled actuator
+COPI_0000299,kept: pt-br label lost,hydraulic motor,hydraulic motor,motor hidráulico,,motor,motor
+COPI_0000300,kept: pt-br label lost,hydraulic pump,hydraulic pump,bomba hidráulica,,positive displacement pump,positive displacement pump
+COPI_0000301,"kept: pt-br label lost, parents changed",hydrocyclone,hydrocyclone,hidrociclone,,separator,cyclone
+COPI_0000302,kept: parents changed,impeller,impeller,impulsor,impulsor,Assembly; MaterialArtifact,MaterialArtifact; mechanical to mechanical energy converter
+COPI_0000303,kept: pt-br label lost,incinerator,incinerator,incinerador,,furnace,furnace
+COPI_0000304,"kept: pt-br label lost, parents changed",injection pump,injection pump,bomba de injeção,,pump,positive displacement pump
+COPI_0000305,kept: pt-br label lost,injection well,injection well,poço de injeção,,well,well
+COPI_0000306,"kept: pt-br label lost, parents changed",input shaft,input shaft,eixo de entrada,,MaterialArtifact; shaft,shaft
+COPI_0000307,"kept: pt-br label lost, parents changed",kettle reboiler,kettle reboiler,refervedor tipo kettle,,heat exchanger,reboiler
+COPI_0000308,kept: pt-br label lost,knock out drum,knock out drum,vaso separador de condensado,,drum,drum
+COPI_0000309,"kept: pt-br label lost, parents changed",level switch,level switch,interruptor de nível,,instrument,level measuring instrument
+COPI_0000310,"kept: pt-br label lost, parents changed",load cell,load cell,célula de carga,,instrument,transducer
+COPI_0000311,kept,manifold,manifold,manifold,manifold,Assembly,Assembly
+COPI_0000312,kept: pt-br label lost,manual actuator,manual actuator,atuador manual,,actuator,actuator
+COPI_0000313,"kept: pt-br label lost, parents changed",mill,mill,moinho,,Assembly,tool
+COPI_0000314,"kept: pt-br label lost, parents changed",mixer,mixer,misturador,,Assembly,MaterialArtifact
+COPI_0000315,"kept: pt-br label lost, parents changed",motor,motor,motor,,Assembly,driver function
+COPI_0000316,kept: parents changed,nozzle,nozzle,bocal,bocal,MaterialArtifact,MaterialArtifact; fluid port
+COPI_0000317,"kept: pt-br label lost, parents changed",output shaft,output shaft,eixo de saída,,MaterialArtifact; shaft,shaft
+COPI_0000318,kept: parents changed,pig launcher,pig launcher,lançador de pig,lançador de pig,MaterialArtifact; vessel,MaterialArtifact; pressure vessel
+COPI_0000319,kept: parents changed,pig receiver,pig receiver,recebedor de pig,recebedor de pig,MaterialArtifact; vessel,MaterialArtifact; receiver
+COPI_0000320,"kept: pt-br label lost, parents changed",pig trap,pig trap,armadilha de pig,,Assembly,tool
+COPI_0000321,kept: parents changed,pipe,pipe,tubo,tubo,MaterialArtifact,MaterialArtifact; fluid conductor
+COPI_0000322,"kept: pt-br label lost, parents changed",pipe bend,pipe bend,curva de tubo,,pipe,MaterialArtifact
+COPI_0000323,"kept: pt-br label lost, parents changed",pipe elbow,pipe elbow,cotovelo de tubulação,,pipe,elbow
+COPI_0000324,"kept: pt-br label lost, parents changed",pipe reducer,pipe reducer,redutor de tubulação,,pipe,reducer
+COPI_0000325,"kept: pt-br label lost, parents changed",pipe tee,pipe tee,tê de tubulação,,pipe,MaterialArtifact
+COPI_0000326,kept: pt-br label lost,pipeline,pipeline,pipeline,,EngineeredSystem,EngineeredSystem
+COPI_0000327,"kept: pt-br label lost, parents changed",pneumatic actuator,pneumatic actuator,atuador pneumático,,actuator,controlled actuator
+COPI_0000328,"kept: pt-br label lost, parents changed",pneumatic motor,pneumatic motor,motor pneumático,,motor,air motor
+COPI_0000329,kept: pt-br label lost,port,port,MaterialArtifact que possui uma InterfacingFunction e,,MaterialArtifact,MaterialArtifact
+COPI_0000330,"kept: pt-br label lost, parents changed",position transmitter,position transmitter,transmissor de posição,,transmitter,process variable transmitter
+COPI_0000331,kept: pt-br label lost,positive displacement pump,positive displacement pump,bomba de deslocamento positivo,,pump,pump
+COPI_0000332,"kept: pt-br label lost, parents changed",power transformer primary winding,power transformer primary winding,enrolamento de transformador,,MaterialArtifact,transformer primary winding
+COPI_0000333,"kept: pt-br label lost, parents changed",power transformer secondary winding,power transformer secondary winding,enrolamento secundário de transformador de potência,,MaterialArtifact,transformer secondary winding
+COPI_0000334,"kept: pt-br label lost, parents changed",pressure indicating transmitter,pressure indicating transmitter,transmissor indicador de pressão,,transmitter,MaterialArtifact
+COPI_0000335,"kept: pt-br label lost, parents changed",pump casing,pump casing,carcaça de bomba,,MaterialArtifact; casing,casing
+COPI_0000336,"kept: pt-br label lost, parents changed",pump shaft,pump shaft,eixo de bomba,,MaterialArtifact,shaft
+COPI_0000337,"kept: pt-br label lost, parents changed",reciprocating pump,reciprocating pump,bomba alternativa,,pump,positive displacement pump
+COPI_0000338,"kept: pt-br label lost, parents changed",relay,relay,relé,,MaterialArtifact,switching device
+COPI_0000339,kept: pt-br label lost,riser,riser,riser,,pipe,pipe
+COPI_0000340,kept: pt-br label lost,rotary actuator,rotary actuator,atuador rotativo,,actuator,actuator
+COPI_0000341,kept: pt-br label lost,rotary pump,rotary pump,bomba rotativa,,positive displacement pump,positive displacement pump
+COPI_0000342,"kept: pt-br label lost, parents changed",rotor,rotor,rotor,,Assembly,MaterialArtifact
+COPI_0000343,"kept: pt-br label lost, parents changed",rupture disc,rupture disc,disco de ruptura,,instrument,overpressure protector
+COPI_0000344,kept: pt-br label lost,scraper,scraper,raspador,,MaterialArtifact,MaterialArtifact
+COPI_0000345,kept: pt-br label lost,scrubber,scrubber,lavador de gases,,separator,separator
+COPI_0000346,"kept: pt-br label lost, parents changed",shaft,shaft,eixo,,Assembly,MaterialArtifact
+COPI_0000347,"kept: pt-br label lost, parents changed",shaker,shaker,agitador,,Assembly,MaterialArtifact
+COPI_0000348,"kept: pt-br label lost, parents changed",shear ram,shear ram,aríete de corte,,Assembly,ram
+COPI_0000349,"kept: pt-br label lost, parents changed",sheave,sheave,polia,,MaterialArtifact,wheel
+COPI_0000350,"kept: pt-br label lost, parents changed",silencer,silencer,silenciador,,Assembly,MaterialArtifact
+COPI_0000351,"kept: pt-br label lost, parents changed",silo,silo,silo,,vessel,containment device
+COPI_0000352,"kept: pt-br label lost, parents changed",skid,skid,skid,,Assembly,support device
+COPI_0000353,"kept: pt-br label lost, parents changed",solenoid actuator,solenoid actuator,atuador solenoide,,actuator; electric actuator,electric actuator
+COPI_0000354,kept: pt-br label lost,spacer,spacer,espaçador,,MaterialArtifact,MaterialArtifact
+COPI_0000355,kept: pt-br label lost,stator,stator,MaterialArtifact que possui uma StationaryMachineComponentFunction e,,MaterialArtifact,MaterialArtifact
+COPI_0000356,"kept: pt-br label lost, parents changed",switch contact,switch contact,contato de chave,,MaterialArtifact,electrical contact
+COPI_0000357,"kept: pt-br label lost, parents changed",switchboard,switchboard,quadro de distribuição,,Assembly,switching device
+COPI_0000359,"kept: pt-br label changed, parents changed",thermowell stem,thermowell stem,termowell stem,haste de termopoço,MaterialArtifact,MaterialArtifact; enclosure
+COPI_0000360,"kept: pt-br label lost, parents changed",thin plate,thin plate,Placa que possui geometria de espessura fina e,,MaterialArtifact,plate
+COPI_0000361,"kept: pt-br label lost, parents changed",three phase separator,three phase separator,separador trifásico,,separator,fluid separator
+COPI_0000362,"kept: pt-br label lost, parents changed",transducer,transducer,transdutor,,instrument,energy converter
+COPI_0000363,"kept: pt-br label lost, parents changed",transmitter housing,transmitter housing,invólucro de transmissor,,Assembly,instrument housing
+COPI_0000364,"kept: pt-br label lost, parents changed",tubing hanger,tubing hanger,suporte de coluna de produção,,Assembly,well string hanger
+COPI_0000365,"kept: pt-br label lost, parents changed",tubing head,tubing head,cabeça de coluna,,Assembly,drilling component
+COPI_0000366,"kept: pt-br label lost, parents changed",turbine,turbine,turbina,,Assembly,driver function
+COPI_0000367,"kept: pt-br label lost, parents changed",umbilical,umbilical,umbilical,,Assembly,drilling component
+COPI_0000368,"kept: pt-br label lost, parents changed",ups unit,ups unit,unidade UPS,,Assembly,ac electric power supply unit
+COPI_0000369,kept: pt-br label lost,vacuum column,vacuum column,coluna de vácuo,,distillation column,distillation column
+COPI_0000370,kept: parents changed,valve closure member,valve closure member,membro de fechamento de válvula,membro de fechamento de válvula,MaterialArtifact,MaterialArtifact; closure
+COPI_0000371,"kept: label en changed, pt-br label changed",valve seat,seat|valve seat,assento de válvula,assento|assento de válvula,MaterialArtifact,MaterialArtifact
+COPI_0000372,"kept: pt-br label lost, parents changed",valve stem,valve stem,haste de válvula,,Assembly,transmitter force
+COPI_0000373,kept: pt-br label lost,vessel head,vessel head,tampo de vaso,,MaterialArtifact,MaterialArtifact
+COPI_0000374,"kept: pt-br label lost, parents changed",vessel shell,vessel shell,parte de objeto por fiat,,MaterialArtifact,shell structure
+COPI_0000375,kept: pt-br label lost,well,well,poço,,EngineeredSystem,EngineeredSystem
+COPI_0000376,kept,wellbore,wellbore,poço perfurado,poço perfurado,BFO_0000029,BFO_0000029
+COPI_0000377,"kept: pt-br label lost, parents changed",wellhead,wellhead,cabeçal de poço,,Assembly,MaterialArtifact
+COPI_0000378,"kept: pt-br label lost, parents changed",wireline,wireline,wireline,,MaterialArtifact,electrical cable
+COPI_0000381,obsolete,pressure containment function,pressure containment function (deprecated),função de contenção de pressão,,containment function,
+COPI_0000383,kept,electrical current,electrical current,corrente elétrica,corrente elétrica,BFO_0000019,BFO_0000019
+COPI_0000384,kept,mechanical force,mechanical force,força mecânica,força mecânica,BFO_0000019,BFO_0000019
+COPI_0000385,kept,mechanical load,mechanical load,carga mecânica,carga mecânica,BFO_0000019,BFO_0000019
+COPI_0000386,kept,portion of air,portion of air,porção de ar,porção de ar,portion of gas,portion of gas
+COPI_0000387,kept,portion of water,portion of water,porção de água,porção de água,portion of fluid,portion of fluid
+COPI_0000388,kept,portion of oil,portion of oil,porção de óleo,porção de óleo,portion of fluid,portion of fluid
+COPI_0000389,kept,hydrocarbon fluid,hydrocarbon fluid,fluido de hidrocarboneto,fluido de hidrocarboneto,portion of fluid,portion of fluid
+COPI_0000390,kept,formation fluid,formation fluid,fluido de formação,fluido de formação,portion of fluid,portion of fluid
+COPI_0000391,kept,drilling fluid,drilling fluid,fluido de perfuração,fluido de perfuração,portion of fluid,portion of fluid
+COPI_0000392,kept,hydraulic fluid,hydraulic fluid,fluido hidráulico,fluido hidráulico,portion of liquid,portion of liquid
+COPI_0000393,kept: label en changed,fuel portion,portion of fuel,porção de combustível,porção de combustível,portion of fluid,portion of fluid
+COPI_0000394,kept,exhaust gas,exhaust gas,gás de exaustão,gás de exaustão,portion of gas,portion of gas
+COPI_0000395,kept,combustion product,combustion product,produto de combustão,produto de combustão,portion of fluid,portion of fluid
+COPI_0000396,kept,waste material,waste material,material residual,material residual,BFO_0000040,BFO_0000040
+COPI_0000397,kept,heat transfer medium,heat transfer medium,meio de transferência de calor,meio de transferência de calor,portion of fluid,portion of fluid
+COPI_0000398,kept,carrier fluid,carrier fluid,fluido de arraste,fluido de arraste,portion of fluid,portion of fluid
+COPI_0000399,kept,rock cuttings,rock cuttings,cascalhos de perfuração,cascalhos de perfuração,portion of solid,portion of solid
+COPI_0000400,kept,removed material,removed material,material removido,material removido,BFO_0000040,BFO_0000040
+COPI_0000401,kept,vibration measurement result,vibration measurement result,resultado de medição de vibração,resultado de medição de vibração,MeasurementInformationContentEntity,MeasurementInformationContentEntity
+COPI_0000402,kept,position measurement result,position measurement result,resultado de medição de posição,resultado de medição de posição,MeasurementInformationContentEntity,MeasurementInformationContentEntity
+COPI_0000403,kept,position,position,posição,posição,BFO_0000019,BFO_0000019
+COPI_0000404,obsolete,absorption process,absorption process (deprecated),processo de absorção,,mass transfer,
+COPI_0000405,obsolete,accumulation function,accumulation function (deprecated),função de acumulação,,DesignedFunction,
+COPI_0000406,obsolete,accumulation process,accumulation process (deprecated),processo de acumulação,,material containment,
+COPI_0000407,obsolete,actuation function,actuation function (deprecated),função de atuação,,DesignedFunction,
+COPI_0000408,obsolete,actuation process,actuation process (deprecated),processo de atuação,,PlannedProcess,
+COPI_0000409,obsolete,agitation function,agitation function (deprecated),função de agitação,,DesignedFunction,
+COPI_0000410,obsolete,agitation process,agitation process (deprecated),processo de agitação,,momentum transfer,
+COPI_0000411,obsolete,anode function,anode function (deprecated),função de proteção anódica,,DesignedFunction,
+COPI_0000412,obsolete,axial displacement measuring probe,axial displacement measuring probe (deprecated),sonda axial de deslocamento de medição,,MaterialArtifact,
+COPI_0000413,kept: parents changed,axial displacement transmission function,axial displacement transmission function,função de transmissão de deslocamento axial,função de transmissão de deslocamento axial,DesignedFunction,measuring function
+COPI_0000414,kept: parents changed,axial displacement transmission process,axial displacement transmission process,processo de transmissão de deslocamento axial,processo de transmissão de deslocamento axial,MeasurementProcess,PlannedProcess
+COPI_0000415,kept,backflow prevention process,backflow prevention process,processo de prevenção de refluxo,processo de prevenção de refluxo,flow control,flow control
+COPI_0000416,obsolete,binary flow control process,binary flow control process (deprecated),processo de controle binário de fluxo,,process-controlled flow process,
+COPI_0000417,obsolete,boiling function,boiling function (deprecated),função de ebulição,,DesignedFunction,
+COPI_0000418,obsolete,boiling process,boiling process (deprecated),processo de ebulição,,phase change,
+COPI_0000419,obsolete,bottom hole drilling function,bottom hole drilling function (deprecated),função de perfuração de fundo de poço,,DesignedFunction,
+COPI_0000420,obsolete,bottom hole drilling process,bottom hole drilling process (deprecated),processo de perfuração de fundo de poço,,PlannedProcess,
+COPI_0000421,obsolete,braided conductor,braided conductor (deprecated),condutor de trançado,,MaterialArtifact,
+COPI_0000422,kept: parents changed,braking function,braking function,função de frenagem,função de frenagem,DesignedFunction,stopping function
+COPI_0000423,kept,braking process,braking process,processo de frenagem,processo de frenagem,PlannedProcess,PlannedProcess
+COPI_0000424,obsolete,branch port,branch port (deprecated),bocal de ramal,,fluid port,
+COPI_0000425,kept: parents changed,cable support function,cable support function,função de suporte de cabos,função de suporte de cabos,DesignedFunction,support function
+COPI_0000426,kept,cable support process,cable support process,processo de suporte de cabos,processo de suporte de cabos,PlannedProcess,PlannedProcess
+COPI_0000427,obsolete,cathodic protection function,cathodic protection function (deprecated),função de proteção catódica,,DesignedFunction,
+COPI_0000428,obsolete,cathodic protection process,cathodic protection process (deprecated),processo de proteção catódica,,PlannedProcess,
+COPI_0000430,kept: parents changed,chromatographic analysis function,chromatographic analysis function,função de análise cromatográfica,função de análise cromatográfica,DesignedFunction,measuring function
+COPI_0000431,obsolete,chromatographic analysis process,chromatographic analysis process (deprecated),processo de análise cromatográfica,,MeasurementProcess,
+COPI_0000432,obsolete,coalescence process,coalescence process (deprecated),processo de coalescência,,mechanical separation,
+COPI_0000433,kept: parents changed,combustion function,combustion function,função de combustão,função de combustão,DesignedFunction,conversion function
+COPI_0000434,kept,combustion process,combustion process,processo de combustão,processo de combustão,chemical reaction,chemical reaction
+COPI_0000435,kept: parents changed,compression process,compression process,processo de compressão,processo de compressão,momentum transfer,gas pressure increase
+COPI_0000437,kept: parents changed,condensation function,condensation function,função de condensação,função de condensação,DesignedFunction,phase change function
+COPI_0000438,kept,condensation process,condensation process,processo de condensação,processo de condensação,phase change,phase change
+COPI_0000439,kept: parents changed,conductivity transmission function,conductivity transmission function,função de transmissão de condutividade,função de transmissão de condutividade,signal transmission function,measuring function
+COPI_0000440,kept: parents changed,conductivity transmission process,conductivity transmission process,processo de transmissão de condutividade,processo de transmissão de condutividade,signal transmission process,PlannedProcess
+COPI_0000441,kept,connection function,connection function,função de conexão,função de conexão,DesignedFunction,DesignedFunction
+COPI_0000442,kept,connection process,connection process,processo de conexão,processo de conexão,PlannedProcess,PlannedProcess
+COPI_0000443,obsolete,containment process,containment process (deprecated),processo de contenção,,material containment,
+COPI_0000444,kept: parents changed,continuous base,continuous base,base contínuo,base contínuo,MaterialArtifact,BFO_0000024
+COPI_0000445,kept: parents changed,control function,control function,função de controle,função de controle,DesignedFunction,regulating function
+COPI_0000446,obsolete,control indicator,control indicator (deprecated),indicador de controle,,MaterialArtifact,
+COPI_0000447,kept,control process,control process,processo de controle,processo de controle,PlannedProcess,PlannedProcess
+COPI_0000448,kept: parents changed,cooling function,cooling function,função de resfriamento,função de resfriamento,DesignedFunction,heat transfer function
+COPI_0000449,obsolete,cooling process,cooling process (deprecated),processo de resfriamento,,heat transfer,
+COPI_0000450,kept,current interruption by fusing,current interruption by fusing,interrupção de corrente por fusível,interrupção de corrente por fusível,PlannedProcess,PlannedProcess
+COPI_0000451,obsolete,damping function,damping function (deprecated),função de amortecimento,,DesignedFunction,
+COPI_0000452,obsolete,damping process,damping process (deprecated),processo de amortecimento,,PlannedProcess,
+COPI_0000453,kept: parents changed,deaeration function,deaeration function,função de desaeração,função de desaeração,DesignedFunction,separating function
+COPI_0000454,kept: parents changed,deaeration process,deaeration process,processo de desaeração,processo de desaeração,mass transfer,PlannedProcess
+COPI_0000455,obsolete,degassing function,degassing function (deprecated),função de degaseificação,,DesignedFunction,
+COPI_0000456,obsolete,degassing process,degassing process (deprecated),processo de degaseificação,,mass transfer,
+COPI_0000457,kept: parents changed,dehumidification function,dehumidification function,função de desumidificação,função de desumidificação,DesignedFunction,removing function
+COPI_0000458,kept: parents changed,dehumidification process,dehumidification process,processo de desumidificação,processo de desumidificação,mass transfer,PlannedProcess
+COPI_0000459,kept: parents changed,dehydration function,dehydration function,função de desidratação,função de desidratação,DesignedFunction,removing function
+COPI_0000460,kept,dehydration process,dehydration process,processo de desidratação,processo de desidratação,mass transfer,mass transfer
+COPI_0000461,kept: parents changed,demisting function,demisting function,função de separação de névoa,função de separação de névoa,DesignedFunction,removing function
+COPI_0000462,kept,demisting process,demisting process,processo de separação de névoa,processo de separação de névoa,mechanical separation,mechanical separation
+COPI_0000463,kept: parents changed,density measurement function,density measurement function,função de medição de densidade,função de medição de densidade,DesignedFunction,measuring function
+COPI_0000464,kept: parents changed,density measurement process,density measurement process,processo de medição de densidade,processo de medição de densidade,MeasurementProcess,PlannedProcess
+COPI_0000465,obsolete,detection function,detection function (deprecated),função de detecção,,DesignedFunction,
+COPI_0000466,obsolete,detection process,detection process (deprecated),processo de detecção,,MeasurementProcess,
+COPI_0000467,kept: parents changed,dew point measurement function,dew point measurement function,função de medição de ponto de orvalho,função de medição de ponto de orvalho,DesignedFunction,signalling function
+COPI_0000468,kept: parents changed,dew point measurement process,dew point measurement process,processo de medição de ponto de orvalho,processo de medição de ponto de orvalho,MeasurementProcess,PlannedProcess
+COPI_0000469,kept: parents changed,differential pressure measurement and transmission process,differential pressure measurement and transmission process,processo de medição e transmissão de pressão diferencial,processo de medição e transmissão de pressão diferencial,pressure measurement and transmission process,PlannedProcess
+COPI_0000470,kept: parents changed,differential pressure measurement process,differential pressure measurement process,processo de medição de pressão diferencial,processo de medição de pressão diferencial,MeasurementProcess,PlannedProcess
+COPI_0000471,obsolete,differential pressure switching function,differential pressure switching function (deprecated),função de chaveamento por pressão diferencial,,DesignedFunction,
+COPI_0000472,obsolete,differential pressure switching process,differential pressure switching process (deprecated),processo de chaveamento por pressão diferencial,,MeasurementProcess,
+COPI_0000473,obsolete,discharge port,discharge port (deprecated),bocal de descarga,,fluid port,
+COPI_0000474,kept: parents changed,distillation function,distillation function,função de destilação,função de destilação,DesignedFunction,separating function
+COPI_0000475,kept: parents changed,distillation process,distillation process,processo de destilação,processo de destilação,mass transfer,PlannedProcess
+COPI_0000476,obsolete,diverging channel,diverging channel (deprecated),canal divergente,,MaterialArtifact,
+COPI_0000477,kept,diverting function,diverting function,função de desvio de fluxo,função de desvio de fluxo,DesignedFunction,DesignedFunction
+COPI_0000478,kept: parents changed,diverting process,diverting process,processo de desvio de fluxo,processo de desvio de fluxo,flow control,PlannedProcess
+COPI_0000480,"kept: pt-br label lost, parents changed",drill string,drill string,coluna de perfuração,,Assembly,drilling component
+COPI_0000481,obsolete,drilling fluid conduction function,drilling fluid conduction function (deprecated),função de condução de fluido de perfuração,,DesignedFunction,
+COPI_0000482,obsolete,drilling fluid conduction process,drilling fluid conduction process (deprecated),processo de condução de fluido de perfuração,,PlannedProcess,
+COPI_0000483,obsolete,drilling tool,drilling tool (deprecated),ferramenta de perfuração,,BFO_0000030,
+COPI_0000484,kept: parents changed,drying function,drying function,função de secagem,função de secagem,DesignedFunction,removing function
+COPI_0000485,kept: parents changed,drying process,drying process,processo de secagem,processo de secagem,mass transfer,PlannedProcess
+COPI_0000486,kept: parents changed,electric energy generation function,electric energy generation function,função de geração de energia elétrica,função de geração de energia elétrica,DesignedFunction,conversion function
+COPI_0000487,kept,electric energy generation process,electric energy generation process,processo de geração de energia elétrica,processo de geração de energia elétrica,PlannedProcess,PlannedProcess
+COPI_0000488,kept,electric to mechanical conversion process,electric to mechanical conversion process,processo de conversão elétrico-mecânica,processo de conversão elétrico-mecânica,PlannedProcess,PlannedProcess
+COPI_0000489,"kept: pt-br label lost, parents changed",electrical cable,electrical cable,cabo elétrico,,MaterialArtifact,electrical conductor
+COPI_0000490,obsolete,electrical circuit control function,electrical circuit control function (deprecated),função de controle de circuito elétrico,,DesignedFunction,
+COPI_0000491,obsolete,electrical circuit control process,electrical circuit control process (deprecated),processo de controle de circuito elétrico,,PlannedProcess,
+COPI_0000492,obsolete,electrical conduction function,electrical conduction function (deprecated),função de condução elétrica,,DesignedFunction,
+COPI_0000493,obsolete,electrical conduction process,electrical conduction process (deprecated),processo de condução elétrica,,PlannedProcess,
+COPI_0000494,kept: parents changed,electrical connection function,electrical connection function,função de conexão elétrica,função de conexão elétrica,connection function,connecting function
+COPI_0000495,kept,electrical connection process,electrical connection process,processo de conexão elétrica,processo de conexão elétrica,PlannedProcess,PlannedProcess
+COPI_0000496,kept,electrical current interruption process,electrical current interruption process,processo de interrupção de corrente elétrica,processo de interrupção de corrente elétrica,PlannedProcess,PlannedProcess
+COPI_0000497,obsolete,electrical power transformation process,electrical power transformation process (deprecated),processo de transformação de energia elétrica,,PlannedProcess,
+COPI_0000498,obsolete,electrochemical oxidation process,electrochemical oxidation process (deprecated),processo de oxidação eletroquímica,,chemical reaction,
+COPI_0000499,obsolete,emergency shut down process,emergency shut down process (deprecated),processo de parada de emergência,,flow control,
+COPI_0000500,obsolete,enclosure function,"enclosure function (deprecated, retired)",função de proteção e invólucro,,DesignedFunction,DesignedFunction
+COPI_0000501,obsolete,enclosure process,enclosure process (deprecated),processo de proteção e invólucro,,PlannedProcess; material containment,
+COPI_0000502,obsolete,energy diffusion function,energy diffusion function (deprecated),função de difusão de energia,,DesignedFunction,
+COPI_0000503,obsolete,energy diffusion process,energy diffusion process (deprecated),processo de difusão de energia,,momentum transfer,
+COPI_0000504,kept: parents changed,energy extraction function,energy extraction function,função de extração de energia,função de extração de energia,DesignedFunction,energy conversion function
+COPI_0000505,kept,energy extraction process,energy extraction process,processo de extração de energia,processo de extração de energia,PlannedProcess,PlannedProcess
+COPI_0000506,kept: parents changed,energy transfer function,energy transfer function,função de transferência de energia,função de transferência de energia,DesignedFunction,transferring function
+COPI_0000507,kept: parents changed,energy transfer process,energy transfer process,processo de transferência de energia,processo de transferência de energia,momentum transfer,PlannedProcess
+COPI_0000508,obsolete,equipment support function,equipment support function (deprecated),função de suporte de equipamento,,DesignedFunction,
+COPI_0000509,obsolete,equipment support process,equipment support process (deprecated),processo de suporte de equipamento,,PlannedProcess,
+COPI_0000510,obsolete,filtration process,filtration process (deprecated),processo de filtração,,mechanical separation,
+COPI_0000511,obsolete,fired heating function,fired heating function (deprecated),função de aquecimento a combustão,,heating function,
+COPI_0000512,obsolete,fired heating process,fired heating process (deprecated),processo de aquecimento a combustão,,heating process,
+COPI_0000513,kept: parents changed,flame arrest function,flame arrest function,função de contenção de chama,função de contenção de chama,DesignedFunction,preventing function
+COPI_0000514,kept,flame arrest process,flame arrest process,processo de contenção de chama,processo de contenção de chama,PlannedProcess,PlannedProcess
+COPI_0000515,kept: parents changed,flame detection function,flame detection function,função de detecção de chama,função de detecção de chama,detection function,detecting function
+COPI_0000516,kept: parents changed,flame detection process,flame detection process,processo de detecção de chama,processo de detecção de chama,detection process,PlannedProcess
+COPI_0000517,kept: parents changed,flash vaporization function,flash vaporization function,função de vaporização flash,função de vaporização flash,gas disengagement function,phase change function
+COPI_0000518,kept: parents changed,flash vaporization process,flash vaporization process,processo de vaporização flash,processo de vaporização flash,phase change,vaporization
+COPI_0000519,obsolete,flexible diaphragm,flexible diaphragm (deprecated),diafragma flexível,,MaterialArtifact,
+COPI_0000520,obsolete,flow control process,flow control process (deprecated),processo de controle de fluxo,,flow control,
+COPI_0000521,kept,flow indication process,flow indication process,processo de indicação de fluxo,processo de indicação de fluxo,PlannedProcess,PlannedProcess
+COPI_0000522,kept,flow measurement process,flow measurement process,processo de medição de fluxo,processo de medição de fluxo,PlannedProcess,PlannedProcess
+COPI_0000523,obsolete,flow modification function,flow modification function (deprecated),função de modificação de fluxo,,flow control function,
+COPI_0000524,obsolete,flow modification process,flow modification process (deprecated),processo de modificação de fluxo,,flow control,
+COPI_0000525,obsolete,flow restriction process,flow restriction process (deprecated),processo de restrição de fluxo,,flow control,
+COPI_0000526,kept: parents changed,flow signal transmission process,flow signal transmission process,processo de transmissão de sinal de fluxo,processo de transmissão de sinal de fluxo,signal transmission process,PlannedProcess
+COPI_0000527,kept: parents changed,flow switching function,flow switching function,função de chaveamento de fluxo,função de chaveamento de fluxo,DesignedFunction,signalling function
+COPI_0000528,kept: parents changed,flow switching process,flow switching process,processo de chaveamento de fluxo,processo de chaveamento de fluxo,MeasurementProcess,PlannedProcess
+COPI_0000529,kept: parents changed,fluid conduction function,fluid conduction function,função de condução de fluido,função de condução de fluido,DesignedFunction,channelling function
+COPI_0000530,kept: parents changed,fluid conduction process,fluid conduction process,processo de condução de fluido,processo de condução de fluido,PlannedProcess; momentum transfer,PlannedProcess
+COPI_0000531,obsolete,fluid direction function,fluid direction function (deprecated),função de direcionamento de fluido,,DesignedFunction,
+COPI_0000532,obsolete,fluid direction process,fluid direction process (deprecated),processo de direcionamento de fluido,,momentum transfer,
+COPI_0000533,kept: parents changed,fluid distribution function,fluid distribution function,função de distribuição de fluido,função de distribuição de fluido,DesignedFunction,distributing function
+COPI_0000534,kept: parents changed,fluid distribution process,fluid distribution process,processo de distribuição de fluido,processo de distribuição de fluido,momentum transfer,BFO_0000015
+COPI_0000535,kept,fluid opening,fluid opening,abertura de fluido,abertura de fluido,MaterialArtifact,MaterialArtifact
+COPI_0000536,kept: pt-br label lost,fluid port,fluid port,porta de fluido,,port,port
+COPI_0000537,kept: parents changed,fluid transport function,fluid transport function,função de transporte de fluido,função de transporte de fluido,DesignedFunction,transporting function
+COPI_0000538,obsolete,fluid transport process,fluid transport process (deprecated),processo de transporte de fluido,,momentum transfer,
+COPI_0000539,kept: parents changed,force to electrical transduction function,force to electrical transduction function,função de transdução força-elétrica,função de transdução força-elétrica,DesignedFunction,conversion function
+COPI_0000540,kept: parents changed,force to electrical transduction process,force to electrical transduction process,processo de transdução força-elétrica,processo de transdução força-elétrica,MeasurementProcess,PlannedProcess
+COPI_0000541,kept: parents changed,force transmission function,force transmission function,função de transmissão de força,função de transmissão de força,DesignedFunction,transmitting function
+COPI_0000542,kept,force transmission process,force transmission process,processo de transmissão de força,processo de transmissão de força,PlannedProcess,PlannedProcess
+COPI_0000543,obsolete,gas detection function,gas detection function (deprecated),função de detecção de gás,,DesignedFunction; detection function,
+COPI_0000544,obsolete,gas detection process,gas detection process (deprecated),processo de detecção de gás,,MeasurementProcess; detection process,
+COPI_0000545,obsolete,gas movement process,gas movement process (deprecated),processo de movimentação de gás,,momentum transfer,
+COPI_0000546,kept: parents changed,gravity separation function,gravity separation function,função de separação gravitacional,função de separação gravitacional,separation function,separating function
+COPI_0000547,kept: parents changed,gravity separation process,gravity separation process,processo de separação gravitacional,processo de separação gravitacional,separation process,mechanical separation
+COPI_0000548,kept,heating process,heating process,processo de aquecimento,processo de aquecimento,heat transfer,heat transfer
+COPI_0000549,kept: parents changed,humidity measurement process,humidity measurement process,processo de medição de umidade,processo de medição de umidade,MeasurementProcess,PlannedProcess
+COPI_0000550,kept: parents changed,hydraulic pumping function,hydraulic pumping function,função de bombeamento hidráulico,função de bombeamento hidráulico,pumping function,conversion function
+COPI_0000551,kept: parents changed,hydraulic pumping process,hydraulic pumping process,processo de bombeamento hidráulico,processo de bombeamento hidráulico,pumping process,PlannedProcess
+COPI_0000552,obsolete,indication process,indication process (deprecated),processo de indicação,,MeasurementProcess,
+COPI_0000554,obsolete,information display function,information display function (deprecated),função de exibição de informação,,DesignedFunction,
+COPI_0000555,obsolete,information display process,information display process (deprecated),processo de exibição de informação,,MeasurementProcess,
+COPI_0000556,kept: parents changed,injection function,injection function,função de injeção,função de injeção,DesignedFunction,subsurface resource interaction function
+COPI_0000557,kept: parents changed,injection process,injection process,processo de injeção,processo de injeção,momentum transfer,PlannedProcess
+COPI_0000558,kept: parents changed,instrumentation process,instrumentation process,processo de instrumentação,processo de instrumentação,MeasurementProcess,PlannedProcess
+COPI_0000559,kept,interfacing function,interfacing function,função de interfaceamento,função de interfaceamento,DesignedFunction,DesignedFunction
+COPI_0000560,kept,interfacing process,interfacing process,processo de interfaceamento,processo de interfaceamento,PlannedProcess,PlannedProcess
+COPI_0000561,kept: parents changed,knock out separation function,knock out separation function,função de separação knock-out,função de separação knock-out,gas disengagement function,separating function
+COPI_0000562,kept: parents changed,knock out separation process,knock out separation process,processo de separação knock-out,processo de separação knock-out,separation process,mechanical separation
+COPI_0000563,obsolete,level detection process,level detection process (deprecated),processo de detecção de nível,,MeasurementProcess,
+COPI_0000564,obsolete,level indication process,level indication process (deprecated),processo de indicação de nível,,MeasurementProcess,
+COPI_0000565,obsolete,level measurement and transmission process,level measurement and transmission process (deprecated),processo de medição e transmissão de nível,,MeasurementProcess,
+COPI_0000566,obsolete,level switching function,level switching function (deprecated),função de chaveamento de nível,,DesignedFunction,
+COPI_0000567,obsolete,level switching process,level switching process (deprecated),processo de chaveamento de nível,,MeasurementProcess,
+COPI_0000569,obsolete,material processing function,material processing function (deprecated),função de processamento de material,,DesignedFunction,
+COPI_0000570,obsolete,material processing process,material processing process (deprecated),processo de processamento de material,,PlannedProcess,
+COPI_0000573,"kept: pt-br label lost, parents changed",measuring element,measuring element,elemento de medição,,instrument,MaterialArtifact
+COPI_0000574,obsolete,mechanical energy generation function,mechanical energy generation function (deprecated),função de geração de energia mecânica,,DesignedFunction,
+COPI_0000575,obsolete,mechanical energy generation process,mechanical energy generation process (deprecated),processo de geração de energia mecânica,,PlannedProcess,
+COPI_0000578,obsolete,mixing function,"mixing function (deprecated, merged into copi-core v2)",função de mistura,,DesignedFunction,mixing function
+COPI_0000579,kept: parents changed,mixing process,mixing process,processo de mistura,processo de mistura,momentum transfer,PlannedProcess
+COPI_0000580,kept,movement compensation function,movement compensation function,função de compensação de movimentação,função de compensação de movimentação,DesignedFunction,DesignedFunction
+COPI_0000581,kept,movement compensation process,movement compensation process,processo de compensação de movimentação,processo de compensação de movimentação,PlannedProcess,PlannedProcess
+COPI_0000583,obsolete,moving vane,moving vane (deprecated),palheta móvel,,MaterialArtifact,
+COPI_0000584,obsolete,multi service transmission function,multi service transmission function (deprecated),função de transmissão de múltiplos serviços,,DesignedFunction,
+COPI_0000585,obsolete,multi service transmission process,multi service transmission process (deprecated),processo de transmissão de múltiplos serviços,,PlannedProcess,
+COPI_0000586,kept,noise silencing function,noise silencing function,função de silenciamento de ruído,função de silenciamento de ruído,DesignedFunction,DesignedFunction
+COPI_0000587,kept,noise silencing process,noise silencing process,processo de silenciamento de ruído,processo de silenciamento de ruído,PlannedProcess,PlannedProcess
+COPI_0000588,kept: parents changed,overcurrent protection by fusing function,overcurrent protection by fusing function,função de proteção contra sobrecorrente por fusível,função de proteção contra sobrecorrente por fusível,DesignedFunction,stopping function
+COPI_0000589,kept: parents changed,phase sequence measurement process,phase sequence measurement process,processo de medição de sequência de fases,processo de medição de sequência de fases,MeasurementProcess,PlannedProcess
+COPI_0000590,kept: parents changed,pig launching and receiving function,pig launching and receiving function,função de lançamento e recebimento de pig,função de lançamento e recebimento de pig,DesignedFunction,channelling function
+COPI_0000591,kept,pig launching and receiving process,pig launching and receiving process,processo de lançamento e recebimento de pig,processo de lançamento e recebimento de pig,PlannedProcess,PlannedProcess
+COPI_0000592,kept: parents changed,pig launching function,pig launching function,função de lançamento de pig,função de lançamento de pig,DesignedFunction,channelling function
+COPI_0000593,kept,pig launching process,pig launching process,processo de lançamento de pig,processo de lançamento de pig,PlannedProcess,PlannedProcess
+COPI_0000594,kept: parents changed,pig receiving function,pig receiving function,função de recebimento de pig,função de recebimento de pig,DesignedFunction,channelling function
+COPI_0000595,kept,pig receiving process,pig receiving process,processo de recebimento de pig,processo de recebimento de pig,PlannedProcess,PlannedProcess
+COPI_0000596,kept: parents changed,pipe shearing function,pipe shearing function,função de corte de tubulação,função de corte de tubulação,DesignedFunction,separating function
+COPI_0000597,kept: parents changed,pipe shearing process,pipe shearing process,processo de corte de tubulação,processo de corte de tubulação,flow control,PlannedProcess
+COPI_0000598,obsolete,pipeline pig,pipeline pig (deprecated),pig de pipeline,,BFO_0000030,
+COPI_0000599,kept,pneumatic energy conversion process,pneumatic energy conversion process,processo de conversão de energia pneumática,processo de conversão de energia pneumática,PlannedProcess,PlannedProcess
+COPI_0000600,kept: parents changed,pneumatic motor function,pneumatic motor function,função de acionamento pneumático,função de acionamento pneumático,DesignedFunction,pneumatic to rotation energy conversion function
+COPI_0000601,obsolete,position limit detection process,position limit detection process (deprecated),processo de detecção de limite de posição,,MeasurementProcess,
+COPI_0000602,kept: parents changed,position measurement and transmission process,position measurement and transmission process,processo de medição e transmissão de posição,processo de medição e transmissão de posição,MeasurementProcess,PlannedProcess
+COPI_0000603,kept: parents changed,position transmission function,position transmission function,função de transmissão de posição,função de transmissão de posição,signal transmission function,transmitting function
+COPI_0000604,obsolete,power transmission process,power transmission process (deprecated),processo de transmissão de potência,,PlannedProcess,
+COPI_0000605,obsolete,pressure containment process,pressure containment process (deprecated),processo de contenção de pressão,,material containment,
+COPI_0000606,obsolete,pressure indicating and transmission function,pressure indicating and transmission function (deprecated),função de indicação e transmissão de pressão,,DesignedFunction,
+COPI_0000607,obsolete,pressure indicating and transmission process,pressure indicating and transmission process (deprecated),processo de indicação e transmissão de pressão,,MeasurementProcess,
+COPI_0000608,kept: parents changed,pressure measurement process,pressure measurement process,processo de medição de pressão,processo de medição de pressão,MeasurementProcess,PlannedProcess
+COPI_0000609,kept,pressure reduction process,pressure reduction process,processo de redução de pressão,processo de redução de pressão,flow control,flow control
+COPI_0000610,kept: parents changed,pressure relief process,pressure relief process,processo de alívio de pressão,processo de alívio de pressão,flow control,safety relief process
+COPI_0000611,kept,pressure sensing process,pressure sensing process,processo de sensoriamento de pressão,processo de sensoriamento de pressão,MeasurementProcess,MeasurementProcess
+COPI_0000612,obsolete,pressure sensor,pressure sensor (deprecated),sensor de pressão,,Assembly,
+COPI_0000613,obsolete,pressure signal transmission process,pressure signal transmission process (deprecated),processo de transmissão de sinal de pressão,,signal transmission process,
+COPI_0000614,obsolete,pressure transmission process,pressure transmission process (deprecated),processo de transmissão de pressão,,MeasurementProcess,
+COPI_0000615,obsolete,pump chamber,pump chamber (deprecated),câmara de bomba,,MaterialArtifact,
+COPI_0000616,kept: parents changed,pumping process,pumping process,processo de bombeamento,processo de bombeamento,momentum transfer,BFO_0000015
+COPI_0000617,kept: parents changed,raised edge,raised edge,borda saliente,borda saliente,MaterialArtifact,BFO_0000024
+COPI_0000618,kept,rapid depressurization process,rapid depressurization process,processo de despressurização rápida,processo de despressurização rápida,flow control,flow control
+COPI_0000619,obsolete,reactive heating function,reactive heating function (deprecated),função de aquecimento reativo,,heating function,
+COPI_0000620,obsolete,reactive heating process,reactive heating process (deprecated),processo de aquecimento reativo,,heating process,
+COPI_0000621,kept: parents changed,reboiling function,reboiling function,função de refervimento,função de refervimento,DesignedFunction,phase change function
+COPI_0000622,kept: parents changed,reboiling process,reboiling process,processo de refervimento,processo de refervimento,phase change,phase change; vaporization
+COPI_0000624,obsolete,rotating vanes,rotating vanes (deprecated),palhetas rotativo,,MaterialArtifact,
+COPI_0000625,obsolete,rotational energy transfer function,rotational energy transfer function (deprecated),função de transferência de energia rotacional,,DesignedFunction,
+COPI_0000626,obsolete,rotational energy transfer process,rotational energy transfer process (deprecated),processo de transferência de energia rotacional,,momentum transfer,
+COPI_0000627,kept: parents changed,scraping function,scraping function,função de raspagem,função de raspagem,DesignedFunction,removing function
+COPI_0000628,kept: parents changed,scraping process,scraping process,processo de raspagem,processo de raspagem,PlannedProcess,mechanical separation
+COPI_0000630,obsolete,sealing function,sealing function (deprecated),função de vedação,,DesignedFunction,
+COPI_0000631,obsolete,sealing process,sealing process (deprecated),processo de vedação,,PlannedProcess,
+COPI_0000632,kept,sealing system,sealing system,sistema de vedação,sistema de vedação,MaterialArtifact,MaterialArtifact
+COPI_0000633,kept,sensing element,sensing element,elemento de sensoriamento,elemento de sensoriamento,MaterialArtifact,MaterialArtifact
+COPI_0000634,obsolete,separate vapour space,separate vapour space (deprecated),espaço separado de vapor,,MaterialArtifact,
+COPI_0000635,obsolete,separation process,separation process (deprecated),processo de separação,,mechanical separation,
+COPI_0000636,obsolete,shaking function,shaking function (deprecated),função de agitação mecânica,,DesignedFunction,
+COPI_0000637,obsolete,shaking process,shaking process (deprecated),processo de agitação mecânica,,mechanical separation,
+COPI_0000638,obsolete,shearing blade,shearing blade (deprecated),lâmina de cisalhamento,,MaterialArtifact,
+COPI_0000639,obsolete,side outlet,side outlet (deprecated),saída lateral,,MaterialArtifact,
+COPI_0000640,obsolete,signal relay function,signal relay function (deprecated),função de retransmissão de sinal,,DesignedFunction,
+COPI_0000641,obsolete,signal relay process,signal relay process (deprecated),processo de retransmissão de sinal,,PlannedProcess,
+COPI_0000642,kept: parents changed,solid bulk storage function,solid bulk storage function,função de armazenamento de sólidos a granel,função de armazenamento de sólidos a granel,DesignedFunction,storing function
+COPI_0000643,kept,solid bulk storage process,solid bulk storage process,processo de armazenamento de sólidos a granel,processo de armazenamento de sólidos a granel,material containment,material containment
+COPI_0000644,kept: parents changed,solid storage and dispensing function,solid storage and dispensing function,função de armazenamento e distribuição de sólidos,função de armazenamento e distribuição de sólidos,DesignedFunction,storing function
+COPI_0000645,kept,solid storage and dispensing process,solid storage and dispensing process,processo de armazenamento e distribuição de sólidos,processo de armazenamento e distribuição de sólidos,material containment,material containment
+COPI_0000646,kept,spacing function,spacing function,função de espaçamento,função de espaçamento,DesignedFunction,DesignedFunction
+COPI_0000647,kept,spacing process,spacing process,processo de espaçamento,processo de espaçamento,PlannedProcess,PlannedProcess
+COPI_0000648,obsolete,stationary machine component function,stationary machine component function (deprecated),função de componente estacionário de máquina,,DesignedFunction,
+COPI_0000649,obsolete,stationary machine component process,stationary machine component process (deprecated),processo de componente estacionário de máquina,,PlannedProcess,
+COPI_0000651,obsolete,storage process,storage process (deprecated),processo de armazenamento,,material containment,
+COPI_0000652,obsolete,structural support function,structural support function (deprecated),função de suporte estrutural,,DesignedFunction,
+COPI_0000653,obsolete,structural support process,structural support process (deprecated),processo de suporte estrutural,,PlannedProcess,
+COPI_0000654,kept,subsurface access process,subsurface access process,processo de acesso subsuperficial,processo de acesso subsuperficial,PlannedProcess,PlannedProcess
+COPI_0000655,kept,subsurface resource interaction function,subsurface resource interaction function,função de interação com recursos subsuperficiais,função de interação com recursos subsuperficiais,DesignedFunction,DesignedFunction
+COPI_0000656,kept,subsurface resource interaction process,subsurface resource interaction process,processo de interação com recursos subsuperficiais,processo de interação com recursos subsuperficiais,PlannedProcess,PlannedProcess
+COPI_0000657,obsolete,subsurface safety process,subsurface safety process (deprecated),processo de segurança subsuperficial,,safety relief process,
+COPI_0000658,obsolete,suction port,suction port (deprecated),porta de sucção,,MaterialArtifact; fluid port,
+COPI_0000659,obsolete,support function,"support function (deprecated, merged into copi-core v2)",função de suporte,,DesignedFunction,positioning function
+COPI_0000660,obsolete,supporting process,supporting process (deprecated),processo de suporte,,PlannedProcess,
+COPI_0000662,kept,temperature indication process,temperature indication process,processo de indicação de temperatura,processo de indicação de temperatura,MeasurementProcess,MeasurementProcess
+COPI_0000663,kept: parents changed,temperature measurement and transmission process,temperature measurement and transmission process,processo de medição e transmissão de temperatura,processo de medição e transmissão de temperatura,MeasurementProcess,PlannedProcess
+COPI_0000666,kept: parents changed,temperature sensing process,temperature sensing process,processo de sensoriamento de temperatura,processo de sensoriamento de temperatura,MeasurementProcess,PlannedProcess
+COPI_0000667,obsolete,temperature sensor protection process,temperature sensor protection process (deprecated),processo de proteção de sensor de temperatura,,PlannedProcess,
+COPI_0000668,obsolete,thermal expansion accommodation function,thermal expansion accommodation function (deprecated),função de acomodação de expansão térmica,,DesignedFunction,
+COPI_0000669,obsolete,thermal expansion accommodation process,thermal expansion accommodation process (deprecated),processo de acomodação de expansão térmica,,PlannedProcess,
+COPI_0000670,kept: parents changed,three phase separation function,three phase separation function,função de separação trifásica,função de separação trifásica,separation function,fluid phase separation function; mechanical separation function
+COPI_0000671,kept: parents changed,three phase separation process,three phase separation process,processo de separação trifásica,processo de separação trifásica,separation process,mechanical separation
+COPI_0000672,kept: parents changed,transduction function,transduction function,função de transdução,função de transdução,DesignedFunction,energy conversion function
+COPI_0000673,kept: parents changed,transduction process,transduction process,processo de transdução,processo de transdução,MeasurementProcess,PlannedProcess
+COPI_0000674,obsolete,tubing string,tubing string (deprecated),coluna de coluna de produção,,BFO_0000030,
+COPI_0000675,obsolete,tubing support and connection function,tubing support and connection function (deprecated),função de suporte e conexão de coluna de produção,,DesignedFunction,
+COPI_0000676,obsolete,tubing support and connection process,tubing support and connection process (deprecated),processo de suporte e conexão de coluna de produção,,PlannedProcess,
+COPI_0000677,kept: parents changed,tubing support function,tubing support function,função de suporte de coluna de produção,função de suporte de coluna de produção,DesignedFunction,support function
+COPI_0000678,kept,tubing support process,tubing support process,processo de suporte de coluna de produção,processo de suporte de coluna de produção,PlannedProcess,PlannedProcess
+COPI_0000679,kept: parents changed,turbine section,turbine section,seção de turbina,seção de turbina,Assembly,MaterialArtifact
+COPI_0000680,kept: parents changed,turbomachinery power generation function,turbomachinery power generation function,função de geração de energia por turbomáquina,função de geração de energia por turbomáquina,DesignedFunction,conversion function
+COPI_0000681,kept,turbomachinery power generation process,turbomachinery power generation process,processo de geração de energia por turbomáquina,processo de geração de energia por turbomáquina,PlannedProcess,PlannedProcess
+COPI_0000682,kept: parents changed,uninterrupted power supply function,uninterrupted power supply function,função de fornecimento ininterrupto de energia,função de fornecimento ininterrupto de energia,DesignedFunction,electric power supplying function
+COPI_0000683,kept,uninterrupted power supply process,uninterrupted power supply process,processo de fornecimento ininterrupto de energia,processo de fornecimento ininterrupto de energia,PlannedProcess,PlannedProcess
+COPI_0000684,obsolete,vacuum reference chamber,vacuum reference chamber (deprecated),câmara de vácuo de referência,,MaterialArtifact,
+COPI_0000685,obsolete,vibration measurement and transmission process,vibration measurement and transmission process (deprecated),processo de medição e transmissão de vibração,,MeasurementProcess,
+COPI_0000686,kept: parents changed,visual inspection function,visual inspection function,função de inspeção visual,função de inspeção visual,instrumentation function,DesignedFunction
+COPI_0000687,kept,visual inspection process,visual inspection process,processo de inspeção visual,processo de inspeção visual,PlannedProcess,PlannedProcess
+COPI_0000688,kept: parents changed,waste combustion function,waste combustion function,função de combustão de resíduos,função de combustão de resíduos,DesignedFunction,conversion function
+COPI_0000689,kept,waste combustion process,waste combustion process,processo de combustão de resíduos,processo de combustão de resíduos,chemical reaction,chemical reaction
+COPI_0000690,obsolete,waste gas burning process,waste gas burning process (deprecated),processo de queima de gás residual,,chemical reaction,
+COPI_0000691,obsolete,waste gas disposal function,waste gas disposal function (deprecated),função de descarte de gás residual,,DesignedFunction,
+COPI_0000692,obsolete,waste gas disposal process,waste gas disposal process (deprecated),processo de descarte de gás residual,,chemical reaction,
+COPI_0000693,obsolete,well fluid control function,well fluid control function (deprecated),função de controle de fluido de poço,,DesignedFunction,
+COPI_0000694,obsolete,well fluid control process,well fluid control process (deprecated),processo de controle de fluido de poço,,flow control,
+COPI_0000695,obsolete,well surface control function,well surface control function (deprecated),função de controle de superfície do poço,,DesignedFunction,
+COPI_0000696,obsolete,well surface control process,well surface control process (deprecated),processo de controle de superfície do poço,,flow control,
+COPI_0000697,obsolete,wellhead spool,wellhead spool (deprecated),spool de cabeçal de poço,,MaterialArtifact,
+COPI_0000698,obsolete,wireline logging function,wireline logging function (deprecated),função de perfilagem por wireline,,DesignedFunction,
+COPI_0000699,obsolete,wireline logging process,wireline logging process (deprecated),processo de perfilagem por wireline,,MeasurementProcess,
+COPI_0000700,obsolete,cable bundle,cable bundle (deprecated),feixe de cabo,,Assembly,
+COPI_0000701,obsolete,surface sealing process,surface sealing process (deprecated),processo de vedação por superfície,,flow control,
+COPI_0000702,obsolete,extended surface heat transfer function,extended surface heat transfer function (deprecated),função de transferência de calor por superfície estendida,,DesignedFunction,
+COPI_0000703,obsolete,extended surface heat transfer process,extended surface heat transfer process (deprecated),processo de transferência de calor por superfície estendida,,heat transfer,
+COPI_0000704,kept: parents changed,flowline isolation function,flowline isolation function,função de isolamento da linha de produção,função de isolamento da linha de produção,DesignedFunction,stopping function
+COPI_0000705,kept,flowline isolation process,flowline isolation process,processo de isolamento da linha de produção,processo de isolamento da linha de produção,flow control,flow control
+COPI_0000706,kept: parents changed,instrument mounting function,instrument mounting function,função de montagem de instrumentos,função de montagem de instrumentos,DesignedFunction,support function
+COPI_0000707,kept,instrument mounting process,instrument mounting process,processo de montagem de instrumentos,processo de montagem de instrumentos,PlannedProcess,PlannedProcess
+COPI_0000708,kept: parents changed,multipath fluid conveyance function,multipath fluid conveyance function,função de condução de fluido por múltiplos caminhos,função de condução de fluido por múltiplos caminhos,DesignedFunction,bundling function
+COPI_0000709,kept: parents changed,multipath fluid conveyance process,multipath fluid conveyance process,processo de condução de fluido por múltiplos caminhos,processo de condução de fluido por múltiplos caminhos,momentum transfer,PlannedProcess
+COPI_0000710,kept: parents changed,primary well isolation function,primary well isolation function,função de isolamento primário do poço,função de isolamento primário do poço,DesignedFunction,magnitude control function
+COPI_0000711,kept,primary well isolation process,primary well isolation process,processo de isolamento primário do poço,processo de isolamento primário do poço,flow control,flow control
+COPI_0000712,kept: parents changed,property measurement function,property measurement function,função de medição de propriedade,função de medição de propriedade,instrumentation function,sensing function
+COPI_0000713,obsolete,property measurement process,property measurement process (deprecated),processo de medição de propriedade,,MeasurementProcess,
+COPI_0000714,kept: parents changed,reciprocating displacement function,reciprocating displacement function,função de deslocamento alternativo,função de deslocamento alternativo,DesignedFunction,displacing function
+COPI_0000715,kept,reciprocating displacement process,reciprocating displacement process,processo de deslocamento alternativo,processo de deslocamento alternativo,momentum transfer,momentum transfer
+COPI_0000716,kept: parents changed,rock cutting function,rock cutting function,função de corte de rocha,função de corte de rocha,DesignedFunction,separating function
+COPI_0000717,kept,rock cutting process,rock cutting process,processo de corte de rocha,processo de corte de rocha,PlannedProcess,PlannedProcess
+COPI_0000718,obsolete,selective permeability function,selective permeability function (deprecated),função de permeabilidade seletiva,,DesignedFunction,
+COPI_0000719,kept: parents changed,tube,tube,tubo de equipamento,tubo de equipamento,MaterialArtifact,MaterialArtifact; pipe
+COPI_0000720,kept,tubing hanger seating function,tubing hanger seating function,função de assentamento do suspensor de coluna,função de assentamento do suspensor de coluna,DesignedFunction,DesignedFunction
+COPI_0000721,kept,tubing hanger seating process,tubing hanger seating process,processo de assentamento do suspensor de coluna,processo de assentamento do suspensor de coluna,PlannedProcess,PlannedProcess
+COPI_0000722,kept: parents changed,chamber,chamber,câmara,câmara,MaterialArtifact,MaterialArtifact; enclosure
+COPI_0000723,kept: pt-br label lost,drill bit,drill bit,broca,,MaterialArtifact,MaterialArtifact
+COPI_0000724,"kept: pt-br label lost, parents changed",electrical switch,electrical switch,chave elétrica,,MaterialArtifact,switching device
+COPI_0000725,kept,filter medium,filter medium,meio filtrante,meio filtrante,MaterialArtifact,MaterialArtifact
+COPI_0000726,kept: parents changed,finned tube,finned tube,tubo aletado,tubo aletado,MaterialArtifact,MaterialArtifact; tube
+COPI_0000727,kept: pt-br label lost,gas detecting measuring element,gas detecting measuring element,elemento de medição de detecção de gás,,measuring element,measuring element
+COPI_0000728,kept: pt-br label lost,master valve,master valve,válvula mestra,,valve,valve
+COPI_0000729,kept: parents changed,panel,panel,painel,painel,MaterialArtifact,MaterialArtifact; support device
+COPI_0000730,kept: parents changed,piston,piston,pistão,pistão,MaterialArtifact,MaterialArtifact; displacer
+COPI_0000731,kept: parents changed,stator winding,stator winding,enrolamento do estator,enrolamento do estator,MaterialArtifact,MaterialArtifact; winding
+COPI_0000732,"kept: pt-br label lost, parents changed",tube bundle,tube bundle,feixe tubular,,Assembly,bundle petro
+COPI_0000733,kept,tubing bowl,tubing bowl,alojamento da coluna de produção,alojamento da coluna de produção,MaterialArtifact,MaterialArtifact
+COPI_0000734,kept: pt-br label lost,wing valve,wing valve,válvula lateral,,valve,valve
+COPI_0000735,kept: parents changed,ball valve closure member,ball valve closure member,elemento de fechamento de válvula esfera,elemento de fechamento de válvula esfera,MaterialArtifact,valve closure member
+COPI_0000736,kept: parents changed,butterfly valve closure member,butterfly valve closure member,elemento de fechamento de válvula borboleta,elemento de fechamento de válvula borboleta,MaterialArtifact,MaterialArtifact; valve closure member
+COPI_0000737,"kept: pt-br label lost, parents changed",globe valve closure member,globe valve closure member,elemento de fechamento de válvula globo,,MaterialArtifact,valve closure member
+COPI_0000738,kept: parents changed,suction nozzle,suction nozzle,bocal de sucção,bocal de sucção,MaterialArtifact,MaterialArtifact; nozzle
+COPI_0000739,kept: parents changed,wafer check valve body,wafer check valve body,corpo de válvula de retenção tipo wafer,corpo de válvula de retenção tipo wafer,MaterialArtifact,check valve body; valve body wafer end
+COPI_0000740,"kept: pt-br label lost, parents changed",swing check valve body,swing check valve body,corpo de válvula de retenção portinhola,,MaterialArtifact,check valve body
+COPI_0000741,kept: pt-br label lost,volute,volute,voluta,,MaterialArtifact,MaterialArtifact
+COPI_0000742,"kept: pt-br label lost, parents changed",plug,plug,obturador,,MaterialArtifact,blocker
+COPI_0000743,obsolete,bimetallic coil,bimetallic coil (deprecated),espiral bimetálica,,MaterialArtifact,
+COPI_0000744,"kept: pt-br label lost, parents changed",blanking cap pipe union,blanking cap pipe union,tampão cego com união,,cap,Assembly
+COPI_0000745,"kept: pt-br label lost, parents changed",blind flange,blind flange,flange cego,,flange,pipe flange
+COPI_0000746,kept,cap,cap,tampa,tampa,MaterialArtifact,MaterialArtifact
+COPI_0000747,obsolete,carrier gas cylinder,carrier gas cylinder (deprecated),cilindro de portador de gás,,MaterialArtifact,
+COPI_0000748,kept: parents changed,closure function,closure function,função de fechamento,função de fechamento,DesignedFunction,stopping function
+COPI_0000749,kept: parents changed,closure process,closure process,processo de fechamento,processo de fechamento,material containment,BFO_0000015
+COPI_0000750,"kept: pt-br label lost, parents changed",coalescent filter,coalescent filter,filtro coalescedor,,filter,gas filter
+COPI_0000751,kept: parents changed,digital display,digital display,mostrador digital,mostrador digital,MaterialArtifact,MaterialArtifact; display
+COPI_0000752,kept,female union sub,female union sub,luva de união fêmea,luva de união fêmea,MaterialArtifact,MaterialArtifact
+COPI_0000753,kept: pt-br label lost,gas chromatograph,gas chromatograph,cromatógrafo a gás,,chromatograph,chromatograph
+COPI_0000754,kept: parents changed,gravity collection function,gravity collection function,função de coleta por gravidade,função de coleta por gravidade,containment function,collecting function
+COPI_0000755,kept,gravity collection process,gravity collection process,processo de coleta por gravidade,processo de coleta por gravidade,material containment,material containment
+COPI_0000758,kept: parents changed,moisture measurement function,moisture measurement function,função de medição de teor de umidade,função de medição de teor de umidade,DesignedFunction,measuring function
+COPI_0000759,kept: parents changed,moisture measurement process,moisture measurement process,processo de medição de teor de umidade,processo de medição de teor de umidade,MeasurementProcess,PlannedProcess
+COPI_0000760,"kept: pt-br label lost, parents changed",moisture meter,moisture meter,medidor de umidade,,instrument,measuring instrument
+COPI_0000761,kept: parents changed,moisture sensing element,moisture sensing element,elemento de umidade de sensoriamento,elemento de umidade de sensoriamento,MaterialArtifact,MaterialArtifact; measuring element
+COPI_0000762,"kept: pt-br label lost, parents changed",pipe cap,pipe cap,tampão de tubo,,cap,MaterialArtifact
+COPI_0000763,obsolete,pipe end closure function,pipe end closure function (deprecated),função de fechamento de extremidade de tubo,,DesignedFunction,
+COPI_0000764,obsolete,pipe end closure process,pipe end closure process (deprecated),processo de fechamento de extremidade de tubo,,material containment,
+COPI_0000765,kept: pt-br label lost,pipe reducer concentric,pipe reducer concentric,redução concêntrica,,pipe reducer,pipe reducer
+COPI_0000766,"kept: pt-br label lost, parents changed",probe,probe,sonda,,instrument,MaterialArtifact
+COPI_0000767,kept,probing function,probing function,função de sondagem,função de sondagem,DesignedFunction,DesignedFunction
+COPI_0000768,kept: parents changed,probing process,probing process,processo de sondagem,processo de sondagem,MeasurementProcess,PlannedProcess
+COPI_0000769,kept: pt-br label lost,process variable transmitter,process variable transmitter,transmissor de variável de processo,,transmitter,transmitter
+COPI_0000770,kept: pt-br label lost,quick acting valve,quick acting valve,válvula de ação rápida,,valve,valve
+COPI_0000771,kept: parents changed,quick connection function,quick connection function,função de conexão rápida,função de conexão rápida,connection function,connecting function
+COPI_0000772,kept,quick connection process,quick connection process,processo de conexão rápida,processo de conexão rápida,PlannedProcess,PlannedProcess
+COPI_0000773,"kept: pt-br label lost, parents changed",quick connector,quick connector,conector rápido,,MaterialArtifact,physical connector
+COPI_0000774,obsolete,rapid actuation function,rapid actuation function (deprecated),função de atuação rápida,,flow control function,
+COPI_0000775,obsolete,rapid actuation process,rapid actuation process (deprecated),processo de atuação rápida,,flow control,
+COPI_0000776,"kept: pt-br label lost, parents changed",sample bomb,sample bomb,cilindro de amostragem,,sample vessel,cylinder
+COPI_0000777,kept: parents changed,sample collection function,sample collection function,função de coleta de amostra,função de coleta de amostra,containment function,collecting function
+COPI_0000778,kept,sample collection process,sample collection process,processo de coleta de amostra,processo de coleta de amostra,material containment,material containment
+COPI_0000779,kept: pt-br label lost,sample cooler,sample cooler,resfriador de amostra,,cooler,cooler
+COPI_0000781,kept,sample vessel,sample vessel,vaso de amostragem,vaso de amostragem,vessel,vessel
+COPI_0000782,"kept: pt-br label lost, parents changed",siphon,siphon,sifão,,pipe,fluid conductor
+COPI_0000783,kept,siphonic transfer function,siphonic transfer function,função de transferência por sifão,função de transferência por sifão,fluid conduction function,fluid conduction function
+COPI_0000784,kept,siphonic transfer process,siphonic transfer process,processo de transferência por sifão,processo de transferência por sifão,PlannedProcess,PlannedProcess
+COPI_0000785,"kept: pt-br label lost, parents changed",sump,sump,poço coletor,,vessel,reservoir
+COPI_0000786,"kept: pt-br label lost, parents changed",temperature measuring instrument bimetal,temperature measuring instrument bimetal,termômetro bimetálico,,analogue temperature indicator,temperature measuring instrument
+COPI_0000787,kept: pt-br label lost,threaded pipe cap,threaded pipe cap,tampão rosqueado de tubo,,pipe cap,pipe cap
+COPI_0000788,"kept: pt-br label lost, parents changed",three way valve,three way valve,válvula de três vias,,valve,multi way valve
+COPI_0000789,kept: parents changed,electrical switching function,electrical switching function,função de chaveamento elétrico,função de chaveamento elétrico,DesignedFunction,magnitude control function
+COPI_0000790,kept,electrical switching process,electrical switching process,processo de chaveamento elétrico,processo de chaveamento elétrico,PlannedProcess,PlannedProcess
+COPI_0000791,obsolete,electromagnetic field generation function,electromagnetic field generation function (deprecated),função de geração de campo eletromagnético,,DesignedFunction,
+COPI_0000792,obsolete,electromagnetic field generation process,electromagnetic field generation process (deprecated),processo de geração de campo eletromagnético,,PlannedProcess,
+COPI_0000793,"kept: pt-br label lost, parents changed",double ball valve,double ball valve,válvula de esfera dupla,,ball valve,valve
+COPI_0000794,"kept: pt-br label lost, parents changed",drum,drum,tambor,,separator,containment device
+COPI_0000795,kept: pt-br label lost,eccentric butterfly valve,eccentric butterfly valve,válvula borboleta excêntrica,,butterfly valve,butterfly valve
+COPI_0000796,kept: parents changed,gas disengagement function,gas disengagement function,função de liberação de gás,função de liberação de gás,separation function,separating function
+COPI_0000797,kept,gas disengagement process,gas disengagement process,processo de liberação de gás,processo de liberação de gás,mechanical separation,mechanical separation
+COPI_0000798,kept: pt-br label lost,offset valve disc,offset valve disc,disco excêntrico de válvula,,butterfly valve closure member,butterfly valve closure member
+COPI_0000799,obsolete,sample cooling function,sample cooling function (deprecated),função de resfriamento de amostra,,cooling function,
+COPI_0000800,obsolete,sample cooling process,sample cooling process (deprecated),processo de resfriamento de amostra,,heat transfer,
+COPI_0000801,kept: parents changed,coalescing filtration function,coalescing filtration function,função de filtração por coalescência,função de filtração por coalescência,filtration function,removing function
+COPI_0000802,kept,coalescing filtration process,coalescing filtration process,processo de filtração por coalescência,processo de filtração por coalescência,mechanical separation,mechanical separation
+COPI_0000803,kept: parents changed,gas sample collection function,gas sample collection function,função de coleta de amostra de gás,função de coleta de amostra de gás,sample collection function,collecting function
+COPI_0000804,kept,gas sample collection process,gas sample collection process,processo de coleta de amostra de gás,processo de coleta de amostra de gás,material containment,material containment
+COPI_0000805,new,,has functional participant,,tem participante funcional,,
+COPI_0000806,new,,differential pressure,,pressão diferencial,,BFO_0000019
+COPI_0000807,new,,moisture,,umidade,,BFO_0000019
+COPI_0000808,new,,portion of mixture,,porção de mistura,,BFO_0000040
+COPI_0000809,new,,absolute pressure measuring function,,,,pressure measurement function
+COPI_0000810,new,,absolute pressure measuring instrument,,,,pressure measuring instrument
+COPI_0000811,new,,absolute pressure measuring process,,,,PlannedProcess
+COPI_0000813,new,,ac electric power supply unit,,,,electric power supply unit
+COPI_0000814,new,,ac power supply,,,,electric power supply
+COPI_0000816,new,,actuated valve,,,,operated valve
+COPI_0000817,new,,actuating system,,sistema de atuação,,MaterialArtifact
+COPI_0000818,new,,air cooled object,,,,cooled object
+COPI_0000821,new,,air motor,,,,pneumatic to rotation energy converter
+COPI_0000822,new,,alternating current supplying function,,,,supplying function
+COPI_0000823,new,,alternating current supplying process,,,,PlannedProcess
+COPI_0000824,new,,analysing instrument,,,,instrument equipment
+COPI_0000825,new,,arrestor,,,,MaterialArtifact
+COPI_0000827,new,,bit,,broca,,MaterialArtifact
+COPI_0000828,new,,bit force supplying function,,,,supplying function
+COPI_0000829,new,,bit force supplying process,,,,PlannedProcess
+COPI_0000830,new,,blade,,lâmina,,MaterialArtifact
+COPI_0000831,new,,bleed valve,,,,valve
+COPI_0000832,new,,bleeder line,,,,MaterialArtifact
+COPI_0000833,new,,bleeder valve,,,,valve
+COPI_0000834,new,,block valve,,,,valve
+COPI_0000835,new,,blocker,,,,MaterialArtifact
+COPI_0000836,new,,blocking function,,,,DesignedFunction
+COPI_0000837,new,,blocking process,,,,PlannedProcess
+COPI_0000839,new,,building structure,,,,structure mechanical
+COPI_0000841,new,,bundle,,,,MaterialArtifact
+COPI_0000842,new,,bundle petro,,,,bundle
+COPI_0000843,new,,bundling function,,,,DesignedFunction
+COPI_0000844,new,,bundling process,,,,PlannedProcess
+COPI_0000845,new,,cable connector,,conector de cabo,,MaterialArtifact
+COPI_0000846,new,,centrifugal force to pressure conversion function,,,,conversion function
+COPI_0000847,new,,centrifugal force to pressure conversion process,,,,PlannedProcess
+COPI_0000848,new,,centrifugal separation function,,,,separating function
+COPI_0000849,new,,centrifugal separation process,,,,mechanical separation
+COPI_0000850,new,,centrifugal separator,,,,centrifuge
+COPI_0000851,new,,changing process,,,,PlannedProcess; flow control
+COPI_0000852,new,,channelling process,,,,PlannedProcess
+COPI_0000853,new,,circuit connecting function,,,,connecting function
+COPI_0000854,new,,circuit connecting process,,,,PlannedProcess
+COPI_0000855,new,,circuit opening and closing function,,,,regulating function
+COPI_0000856,new,,circuit opening and closing process,,,,PlannedProcess
+COPI_0000857,new,,closed containment transporting function,,,,transporting function
+COPI_0000858,new,,closed containment transporting process,,,,PlannedProcess
+COPI_0000859,new,,closed fluid transporter,,,,closed transporter
+COPI_0000860,new,,closed transporter,,,,transporter
+COPI_0000861,new,,closure,,,,MaterialArtifact
+COPI_0000862,new,,collecting process,,,,PlannedProcess
+COPI_0000863,new,,combustion engine,,,,engine
+COPI_0000864,new,,compressed gas supply function,,,,supplying function
+COPI_0000865,new,,compressed gas supply process,,,,PlannedProcess
+COPI_0000866,new,,compression separation function,,,,separating function
+COPI_0000867,new,,compression separation process,,,,mechanical separation
+COPI_0000869,new,,conductivity meter,,,,measuring instrument
+COPI_0000870,new,,conductor,,,,MaterialArtifact
+COPI_0000871,new,,connecting process,,,,PlannedProcess
+COPI_0000872,new,,construction material,,,,MaterialArtifact
+COPI_0000873,new,,construction use function,,,,DesignedFunction
+COPI_0000874,new,,construction use process,,,,PlannedProcess
+COPI_0000875,new,,containing process,,,,material containment
+COPI_0000876,new,,continous fluid transporter,,,,MaterialArtifact
+COPI_0000878,new,,continuous fluid transporting function,,,,transporting function
+COPI_0000879,new,,continuous fluid transporting process,,,,PlannedProcess
+COPI_0000880,new,,control switch,,interruptor de controle,,MaterialArtifact
+COPI_0000881,new,,controlled actuator,,,,actuator
+COPI_0000883,new,,conversion process,,processo de conversão,,PlannedProcess
+COPI_0000884,new,,converter,,,,MaterialArtifact
+COPI_0000885,new,,cooled object,,,,MaterialArtifact
+COPI_0000886,new,,corrosion protection function,,,,DesignedFunction
+COPI_0000887,new,,corrosion protection process,,,,PlannedProcess
+COPI_0000888,new,,corrosion protection system,,,,protection system
+COPI_0000889,new,,crankshaft,,,,shaft
+COPI_0000890,new,,cyclone,,,,centrifugal separator
+COPI_0000891,new,,cylinder,,,,MaterialArtifact
+COPI_0000892,new,,cylindrical shell,,casco cilíndrico,,MaterialArtifact
+COPI_0000893,new,,cylindrical vessel,,,,vessel
+COPI_0000894,new,,decreasing process,,,,flow control
+COPI_0000895,new,,decrementing process,,,,PlannedProcess
+COPI_0000896,new,,detecting element,,,,instrument equipment
+COPI_0000897,new,,detecting process,,,,PlannedProcess
+COPI_0000899,new,,diaphragm,,diafragma,,MaterialArtifact
+COPI_0000900,new,,diaphragm valve closure member,,membro de diafragma de válvula de fechamento,,valve closure member
+COPI_0000901,new,,different size pipe connecting function,,,,connecting function
+COPI_0000902,new,,different size pipe connecting process,,,,PlannedProcess
+COPI_0000903,new,,differential pressure measuring instrument,,,,pressure measuring instrument
+COPI_0000906,new,,direction change function,,,,DesignedFunction
+COPI_0000907,new,,direction change process,,,,PlannedProcess
+COPI_0000908,new,,disc,,,,MaterialArtifact
+COPI_0000909,new,,discharge nozzle,,bocal de descarga,,MaterialArtifact
+COPI_0000910,new,,displacement measurement function,,,,measuring function
+COPI_0000911,new,,displacement measurement process,,,,PlannedProcess
+COPI_0000912,new,,displacement measuring instrument,,,,measuring instrument
+COPI_0000913,new,,displacement transmitter,,,,process variable transmitter
+COPI_0000914,new,,displacer,,,,MaterialArtifact
+COPI_0000915,new,,displacing element,,,,MaterialArtifact
+COPI_0000916,new,,displacing function,,,,DesignedFunction
+COPI_0000917,new,,displacing process,,,,PlannedProcess
+COPI_0000918,new,,displaying process,,,,PlannedProcess
+COPI_0000920,new,,distillation separator,,,,fluid separator
+COPI_0000921,new,,diverging channel shaped chamber,,câmara divergente de canal de perfilado,,MaterialArtifact
+COPI_0000922,new,,double block valve,,,,block valve
+COPI_0000923,new,,drill pipe,,tubo de perfuração,,MaterialArtifact
+COPI_0000924,new,,drilled solids removal function,,,,removing function
+COPI_0000925,new,,drilled solids removal process,,,,mechanical separation
+COPI_0000926,new,,drilling component,,,,MaterialArtifact
+COPI_0000927,new,,drilling fluid return channelling function,,,,channelling function
+COPI_0000928,new,,drilling fluid return channelling process,,,,PlannedProcess
+COPI_0000929,new,,drilling function,,,,removing function
+COPI_0000930,new,,drilling process,,,,PlannedProcess
+COPI_0000931,new,,driver function,,,,energy converter
+COPI_0000932,new,,dynamic mixer,,,,mixer
+COPI_0000933,new,,elbow,,,,fitting
+COPI_0000934,new,,electric machine,,,,electric to mechanical energy converter
+COPI_0000935,new,,electric power converter,,,,electric to electric energy converter
+COPI_0000936,new,,electric power supply,,,,power supply
+COPI_0000937,new,,electric power supply unit,,,,electric power supply
+COPI_0000938,new,,electric power supplying function,,,,energy supplying function
+COPI_0000939,new,,electric power supplying process,,,,PlannedProcess
+COPI_0000940,new,,electric rotating machine,,,,electric machine
+COPI_0000941,new,,electric to electric energy conversion function,,,,energy conversion function
+COPI_0000942,new,,electric to electric energy conversion process,,,,PlannedProcess
+COPI_0000943,new,,electric to electric energy converter,,,,energy converter
+COPI_0000945,new,,electric to mechanical energy converter,,,,energy converter
+COPI_0000946,new,,electric variable measuring function,,,,measuring function
+COPI_0000947,new,,electric variable measuring instrument,,,,measuring instrument
+COPI_0000948,new,,electric variable measuring process,,,,PlannedProcess
+COPI_0000949,new,,electrical apparatus,,,,electrical device
+COPI_0000950,new,,electrical component,,,,MaterialArtifact
+COPI_0000951,new,,electrical conductor,,,,conductor
+COPI_0000953,new,,electrical contact,,,,electrical conductor
+COPI_0000956,new,,electrical device,,,,MaterialArtifact
+COPI_0000957,new,,electrical distribution function,,,,distributing function
+COPI_0000958,new,,electrical distribution process,,,,PlannedProcess
+COPI_0000959,new,,electrical element,,,,electrical device
+COPI_0000960,new,,electrical energy utilization function,,,,DesignedFunction
+COPI_0000961,new,,electrical energy utilization process,,,,PlannedProcess
+COPI_0000962,new,,electrical network quantity affecting function,,,,DesignedFunction
+COPI_0000963,new,,electrical network quantity affecting process,,,,PlannedProcess
+COPI_0000964,new,,electrical power transmitting function,,,,transmitting function
+COPI_0000965,new,,electrical power transmitting process,,,,PlannedProcess
+COPI_0000966,new,,electrical system participation function,,,,DesignedFunction
+COPI_0000967,new,,electrical system participation process,,,,PlannedProcess
+COPI_0000968,new,,electromechanical device,,,,MaterialArtifact
+COPI_0000969,new,,electronic equipment power conversion function,,,,conversion function
+COPI_0000970,new,,electronic equipment power conversion process,,,,PlannedProcess
+COPI_0000971,new,,enclosing function,,,,DesignedFunction
+COPI_0000972,new,,enclosure,,,,MaterialArtifact
+COPI_0000973,new,,energy conversion function,,,,conversion function
+COPI_0000974,new,,energy conversion process,,,,PlannedProcess
+COPI_0000975,new,,energy converter,,,,converter
+COPI_0000976,new,,energy supply,,,,supplier function
+COPI_0000977,new,,energy supplying function,,,,supplying function
+COPI_0000978,new,,energy supplying process,,,,PlannedProcess
+COPI_0000979,new,,energy to mechanical force and motion conversion function,,,,conversion function
+COPI_0000980,new,,energy to mechanical force and motion conversion process,,,,PlannedProcess
+COPI_0000981,new,,energy transferrer,,,,MaterialArtifact
+COPI_0000982,new,,engine cylinder,,,,MaterialArtifact
+COPI_0000983,new,,exchanger,,,,MaterialArtifact
+COPI_0000984,new,,exchanging function,,,,DesignedFunction
+COPI_0000985,new,,exchanging process,,,,PlannedProcess
+COPI_0000986,new,,exporting process,,,,PlannedProcess
+COPI_0000987,new,,facility,,,,EngineeredSystem
+COPI_0000988,new,,fan impeller,,,,MaterialArtifact
+COPI_0000989,new,,fin,,aleta,,MaterialArtifact
+COPI_0000990,new,,fired heater tube,,,,pipe
+COPI_0000991,new,,fitting,,,,MaterialArtifact
+COPI_0000992,new,,flame detecting instrument,,,,measuring instrument
+COPI_0000995,new,,flash separation function,,,,separating function
+COPI_0000996,new,,flash separation process,,,,mechanical separation
+COPI_0000997,new,,flash separator,,,,separator
+COPI_0000998,new,,flexible membrane,,,,MaterialArtifact
+COPI_0000999,new,,flow control equipment mounting function,,,,support function
+COPI_0001000,new,,flow,,fluxo,,BFO_0000015
+COPI_0001001,new,,material flow,,fluxo de material,,flow
+COPI_0001002,new,,energy flow,,fluxo de energia,,flow
+COPI_0001003,new,,signal flow,,fluxo de sinal,,flow
+COPI_0001004,new,,has inflow,,tem fluxo de entrada,,
+COPI_0001005,new,,has outflow,,tem fluxo de saída,,
+COPI_0001006,new,,has inflow participant,,tem participante de fluxo de entrada,,
+COPI_0001007,new,,has outflow participant,,tem participante de fluxo de saída,,
+COPI_0001008,new,,energy,,energia,,BFO_0000019
+COPI_0001009,new,,energy decrease,,decréscimo de energia,,BFO_0000015
+COPI_0001010,new,,energy increase,,acréscimo de energia,,BFO_0000015
+COPI_0001011,new,,signal bearer,,portador de sinal,,BFO_0000040
+COPI_0001012,new,,flow-operating function,,função sobre fluxo,,DesignedFunction
+COPI_0001013,new,,branching function,,função de ramificação,,flow-operating function
+COPI_0001014,new,,channelling function,,função de canalização,,flow-operating function
+COPI_0001015,new,,connecting function,,função de conexão,,flow-operating function
+COPI_0001016,new,,magnitude control function,,função de controle de magnitude,,flow-operating function
+COPI_0001017,new,,conversion function,,função de conversão,,flow-operating function
+COPI_0001018,new,,provision function,,função de provisão,,flow-operating function
+COPI_0001019,new,,signalling function,,função de sinalização,,flow-operating function
+COPI_0001020,new,,support function,,função de suporte,,flow-operating function
+COPI_0001021,new,,separating function,,função de separação,,branching function
+COPI_0001022,new,,distributing function,,função de distribuição,,branching function
+COPI_0001023,new,,importing function,,função de importação,,channelling function
+COPI_0001024,new,,exporting function,,função de exportação,,channelling function
+COPI_0001025,new,,transferring function,,função de transferência,,channelling function
+COPI_0001026,new,,guiding function,,função de guia,,channelling function
+COPI_0001027,new,,coupling function,,função de acoplamento,,connecting function
+COPI_0001028,new,,mixing function,,função de mistura,,connecting function
+COPI_0001029,new,,actuating function,,função de atuação,,magnitude control function
+COPI_0001030,new,,regulating function,,função de regulação,,magnitude control function
+COPI_0001031,new,,changing function,,função de mudança,,magnitude control function
+COPI_0001032,new,,stopping function,,função de interrupção,,magnitude control function
+COPI_0001033,new,,storing function,,função de armazenamento,,provision function
+COPI_0001034,new,,supplying function,,função de suprimento,,provision function
+COPI_0001035,new,,sensing function,,função de sensoriamento,,signalling function
+COPI_0001036,new,,indicating function,,função de indicação,,signalling function
+COPI_0001037,new,,processing function,,função de processamento de sinal,,signalling function
+COPI_0001038,new,,stabilizing function,,função de estabilização,,support function
+COPI_0001039,new,,securing function,,função de fixação,,support function
+COPI_0001040,new,,positioning function,,função de posicionamento,,support function
+COPI_0001041,new,,transformation,,transformação,,BFO_0000015
+COPI_0001042,new,,mechanical energy,,energia mecânica,,energy
+COPI_0001043,new,,hydraulic energy,,energia hidráulica,,energy
+COPI_0001044,new,,pneumatic energy,,energia pneumática,,energy
+COPI_0001045,new,,thermal energy,,energia térmica,,energy
+COPI_0001046,new,,electrical energy,,energia elétrica,,energy
+COPI_0001047,new,,chemical energy,,energia química,,energy
+COPI_0001048,new,,electromagnetic energy,,energia eletromagnética,,energy
+COPI_0001049,new,,energy transformation,,transformação de energia,,transformation
+COPI_0001050,new,,material transformation,,transformação de material,,transformation
+COPI_0001051,new,,measurement content,,conteúdo de medição,,DescriptiveInformationContentEntity
+COPI_0001052,new,,control content,,conteúdo de controle,,DirectiveInformationContentEntity
+COPI_0001053,new,,status content,,conteúdo de estado,,DescriptiveInformationContentEntity
+COPI_0001054,new,,fluid machine function,,função de máquina de fluxo,,conversion function
+COPI_0001055,new,,heat transfer function,,função de transferência de calor,,transferring function
+COPI_0001056,new,,mass transfer function,,função de transferência de massa,,separating function
+COPI_0001057,new,,mechanical separation function,,função de separação mecânica,,separating function
+COPI_0001058,new,,chemical reaction function,,função de reação química,,conversion function
+COPI_0001059,new,,phase change function,,função de mudança de fase,,conversion function
+COPI_0001060,new,,branching operation,,operação de ramificação,,BFO_0000015
+COPI_0001061,new,,channelling operation,,operação de canalização,,BFO_0000015
+COPI_0001062,new,,connecting operation,,operação de conexão,,BFO_0000015
+COPI_0001063,new,,magnitude control operation,,operação de controle de magnitude,,BFO_0000015
+COPI_0001064,new,,conversion operation,,operação de conversão,,BFO_0000015
+COPI_0001065,new,,provision operation,,operação de provisão,,BFO_0000015
+COPI_0001066,new,,signalling operation,,operação de sinalização,,BFO_0000015
+COPI_0001067,new,,support operation,,operação de suporte,,BFO_0000015
+COPI_0001068,new,,signature,,assinatura,,
+COPI_0001069,new,,primary function,,função primária,,
+COPI_0001070,new,,identity function,,função de identidade,,
+COPI_0001071,new,,constructive type,,tipo construtivo,,
+COPI_0001072,new,,Functional Basis term,,termo da Functional Basis,,
+COPI_0001073,new,,dividing function,,função de divisão,,separating function
+COPI_0001074,new,,extracting function,,função de extração,,separating function
+COPI_0001075,new,,removing function,,função de remoção,,separating function
+COPI_0001076,new,,transporting function,,função de transporte,,transferring function
+COPI_0001077,new,,transmitting function,,função de transmissão,,transferring function
+COPI_0001078,new,,translating function,,função de translação,,guiding function
+COPI_0001079,new,,rotating function,,função de rotação,,guiding function
+COPI_0001080,new,,allowing degree of freedom function,,função de permissão de grau de liberdade,,guiding function
+COPI_0001081,new,,joining function,,função de união,,coupling function
+COPI_0001082,new,,linking function,,função de ligação,,coupling function
+COPI_0001083,new,,increasing function,,função de aumento,,regulating function
+COPI_0001084,new,,decreasing function,,função de diminuição,,regulating function
+COPI_0001085,new,,incrementing function,,função de incremento,,changing function
+COPI_0001086,new,,decrementing function,,função de decremento,,changing function
+COPI_0001087,new,,shaping function,,função de conformação,,changing function
+COPI_0001088,new,,conditioning function,,função de condicionamento,,changing function
+COPI_0001089,new,,preventing function,,função de impedimento,,stopping function
+COPI_0001090,new,,inhibiting function,,função de inibição,,stopping function
+COPI_0001091,new,,containing function,,função de contenção,,storing function
+COPI_0001092,new,,collecting function,,função de coleta,,storing function
+COPI_0001093,new,,detecting function,,função de detecção,,sensing function
+COPI_0001094,new,,measuring function,,função de medição,,sensing function
+COPI_0001095,new,,tracking function,,função de rastreamento,,indicating function
+COPI_0001096,new,,displaying function,,função de exibição,,indicating function
+COPI_0001097,new,,definition defect,,defeito de definição,,
+COPI_0001200,new,,flow control equipment mounting process,,,,PlannedProcess
+COPI_0001201,new,,flow measuring instrument,,,,measuring instrument
+COPI_0001202,new,,fluid conductor,,,,MaterialArtifact
+COPI_0001203,new,,fluid conveying function,,,,DesignedFunction
+COPI_0001205,new,,fluid entry exit function,,,,channelling function
+COPI_0001206,new,,fluid entry exit process,,,,PlannedProcess
+COPI_0001207,new,,fluid filter,,,,filter
+COPI_0001208,new,,fluid flow closure function,,,,closure function
+COPI_0001209,new,,fluid flow closure process,,,,PlannedProcess
+COPI_0001210,new,,fluid handling function,,,,DesignedFunction
+COPI_0001211,new,,fluid handling process,,,,PlannedProcess
+COPI_0001212,new,,fluid passage prevention function,,,,preventing function; stopping function
+COPI_0001213,new,,fluid passage prevention process,,,,flow control
+COPI_0001214,new,,fluid phase separation function,,,,separating function
+COPI_0001215,new,,fluid phase separation process,,,,mechanical separation
+COPI_0001216,new,,fluid regulator,,,,MaterialArtifact
+COPI_0001217,new,,fluid separator,,,,separator
+COPI_0001218,new,,fluid system,,,,EngineeredSystem
+COPI_0001220,new,,force measurement function,,,,measuring function
+COPI_0001221,new,,force measurement process,,,,PlannedProcess
+COPI_0001222,new,,force measuring element,,,,measuring element
+COPI_0001224,new,,fuse link,,,,electrical component
+COPI_0001225,new,,gas concentration sensing function,,,,sensing function
+COPI_0001226,new,,gas concentration sensing process,,,,PlannedProcess
+COPI_0001227,new,,gas contaminant removal function,,,,removing function
+COPI_0001228,new,,gas contaminant removal process,,,,PlannedProcess
+COPI_0001229,new,,gas delivery and exhaust function,,,,channelling function
+COPI_0001230,new,,gas delivery and exhaust process,,,,PlannedProcess
+COPI_0001231,new,,gas detecting function,,,,detecting function
+COPI_0001232,new,,gas detecting instrument,,,,measuring instrument
+COPI_0001233,new,,gas detecting process,,,,PlannedProcess
+COPI_0001234,new,,gas filter,,,,fluid filter
+COPI_0001237,new,,gas removal function,,,,removing function
+COPI_0001238,new,,gas removal process,,,,PlannedProcess
+COPI_0001239,new,,gate valve closure member,,,,MaterialArtifact
+COPI_0001240,new,,gauge,,,,instrument
+COPI_0001241,new,,gear teeth,,,,MaterialArtifact
+COPI_0001242,new,,generator,,,,MaterialArtifact
+COPI_0001243,new,,guiding process,,,,PlannedProcess
+COPI_0001244,new,,hanger,,,,support device
+COPI_0001245,new,,heat exchanger media separation function,,,,separating function
+COPI_0001246,new,,heat exchanger media separation process,,,,PlannedProcess
+COPI_0001247,new,,heat exchanger shell,,casco de calor de trocador,,MaterialArtifact
+COPI_0001249,new,,hinge,,,,MaterialArtifact
+COPI_0001250,new,,hole blocking function,,,,blocking function
+COPI_0001251,new,,hole blocking process,,,,PlannedProcess
+COPI_0001252,new,,hydraulic force separation function,,,,separating function
+COPI_0001253,new,,hydraulic force separation process,,,,mechanical separation
+COPI_0001254,new,,hydraulic to kinetic energy conversion function,,,,kinetic energy conversion function
+COPI_0001255,new,,hydraulic to kinetic energy conversion process,,,,PlannedProcess
+COPI_0001256,new,,hydraulic to mechanical energy conversion function,,,,energy conversion function
+COPI_0001257,new,,hydraulic to mechanical energy conversion process,,,,PlannedProcess
+COPI_0001258,new,,hydraulic to mechanical energy converter,,,,energy converter
+COPI_0001259,new,,hydraulic to rotation energy conversion function,,,,hydraulic to mechanical energy conversion function
+COPI_0001260,new,,hydraulic to rotation energy conversion process,,,,PlannedProcess
+COPI_0001261,new,,hydraulic to rotation energy converter,,,,hydraulic to mechanical energy converter
+COPI_0001262,new,,hydraulically actuated artefact,,,,hydraulic to mechanical energy converter
+COPI_0001263,new,,impeller vane,,,,MaterialArtifact
+COPI_0001264,new,,indicator housing,,carcaça de indicador,,instrument housing
+COPI_0001265,new,,indirect contact heat exchanger,,,,heat exchanger
+COPI_0001266,new,,inhibiting process,,,,PlannedProcess
+COPI_0001267,new,,instrument equipment,,,,MaterialArtifact
+COPI_0001268,new,,instrument housing,,,,housing
+COPI_0001269,new,,instrumentation item,,,,MaterialArtifact
+COPI_0001270,new,,internal combustion engine,,,,combustion engine
+COPI_0001271,new,,joining process,,,,PlannedProcess
+COPI_0001272,new,,joint,,,,MaterialArtifact
+COPI_0001273,new,,kinetic energy conversion function,,,,conversion function
+COPI_0001274,new,,kinetic energy conversion process,,,,PlannedProcess
+COPI_0001275,new,,kinetic to potential energy conversion function,,,,conversion function
+COPI_0001276,new,,kinetic to potential energy conversion process,,,,PlannedProcess
+COPI_0001277,new,,kinetic to pressure energy conversion function,,,,conversion function
+COPI_0001278,new,,kinetic to pressure energy conversion process,,,,PlannedProcess
+COPI_0001279,new,,level displaying function,,,,displaying function
+COPI_0001280,new,,level displaying process,,,,PlannedProcess
+COPI_0001281,new,,level measuring instrument,,,,measuring instrument
+COPI_0001282,new,,level sensing element,,elemento de nível de sensoriamento,,MaterialArtifact
+COPI_0001283,new,,lift check valve,,,,check valve
+COPI_0001284,new,,linear to rotating motion conversion function,,,,conversion function
+COPI_0001285,new,,linear to rotating motion conversion process,,,,PlannedProcess
+COPI_0001287,new,,liquid level measuring function,,,,measuring function
+COPI_0001288,new,,liquid level measuring process,,,,PlannedProcess
+COPI_0001289,new,,liquid level viewing function,,,,visual inspection function
+COPI_0001290,new,,liquid level viewing process,,,,PlannedProcess
+COPI_0001291,new,,liquid liquid separation function,,,,separating function
+COPI_0001292,new,,liquid liquid separation process,,,,mechanical separation
+COPI_0001294,new,,liquid transporting function,,,,transporting function
+COPI_0001295,new,,liquid transporting process,,,,PlannedProcess
+COPI_0001296,new,,local display,,display local,,MaterialArtifact
+COPI_0001297,new,,machine,,,,MaterialArtifact
+COPI_0001298,new,,machine component,,,,MaterialArtifact
+COPI_0001299,new,,magnitude control process,,,,PlannedProcess; flow control
+COPI_0001300,new,,mass flow measurement function,,,,flow measurement function
+COPI_0001301,new,,mass flow measurement process,,,,PlannedProcess
+COPI_0001302,new,,measurement and protection circuit supplying function,,,,supplying function
+COPI_0001303,new,,measurement and protection circuit supplying process,,,,PlannedProcess
+COPI_0001304,new,,measuring instrument,,,,MaterialArtifact
+COPI_0001305,new,,measuring process,,,,PlannedProcess
+COPI_0001306,new,,mechanical energy export function,,,,exporting function
+COPI_0001307,new,,mechanical energy export process,,,,PlannedProcess
+COPI_0001308,new,,mechanical energy import function,,,,importing function
+COPI_0001309,new,,mechanical energy import process,,,,PlannedProcess
+COPI_0001311,new,,mechanical to mechanical energy conversion function,,,,conversion function
+COPI_0001312,new,,mechanical to mechanical energy conversion process,,,,PlannedProcess
+COPI_0001313,new,,mechanical to mechanical energy converter,,,,energy converter
+COPI_0001314,new,,membrane valve,,,,valve
+COPI_0001316,new,,mixed fluid centrifugal separation function,,,,centrifugal separation function; mechanical separation function
+COPI_0001317,new,,mixed fluid centrifugal separation process,,,,mechanical separation
+COPI_0001318,new,,modifier,,,,MaterialArtifact
+COPI_0001319,new,,molecular property separation function,,,,separating function
+COPI_0001320,new,,molecular property separation process,,,,PlannedProcess
+COPI_0001322,new,,multi way valve,,,,valve
+COPI_0001324,new,,non tubular heat exchanger,,,,indirect contact heat exchanger
+COPI_0001325,new,,object travel prevention function,,,,preventing function
+COPI_0001326,new,,object travel prevention process,,,,PlannedProcess
+COPI_0001328,new,,operated valve,,,,valve
+COPI_0001332,new,,overpressure protector,,,,protector
+COPI_0001334,new,,particle collecting function,,,,collecting function
+COPI_0001335,new,,particle collecting process,,,,PlannedProcess
+COPI_0001337,new,,physical connector,,,,MaterialArtifact
+COPI_0001340,new,,pipe fitting,,,,MaterialArtifact
+COPI_0001341,new,,pipe flange,,,,flange
+COPI_0001342,new,,piping and pipeline equipment,,,,MaterialArtifact
+COPI_0001343,new,,piping end,,,,MaterialArtifact
+COPI_0001344,new,,piping network branch,,,,MaterialArtifact
+COPI_0001345,new,,piping network node,,,,BFO_0000029
+COPI_0001346,new,,piping network segment,,,,fluid conductor
+COPI_0001347,new,,piping network system,,,,fluid system
+COPI_0001348,new,,piping system,,,,piping network system
+COPI_0001349,new,,piston engine,,,,internal combustion engine
+COPI_0001350,new,,piston type closure member,,,,valve closure member
+COPI_0001351,new,,piston valve,,,,globe valve
+COPI_0001352,new,,plate,,,,MaterialArtifact; construction material
+COPI_0001353,new,,plug valve closure member,,,,MaterialArtifact
+COPI_0001354,new,,plunger,,êmbolo,,MaterialArtifact
+COPI_0001355,new,,pneumatic to rotation energy conversion function,,,,energy conversion function
+COPI_0001356,new,,pneumatic to rotation energy conversion process,,,,PlannedProcess
+COPI_0001357,new,,pneumatic to rotation energy converter,,,,energy converter
+COPI_0001358,new,,position measurement function,,,,measuring function
+COPI_0001359,new,,position measurement process,,,,PlannedProcess
+COPI_0001360,new,,position measuring instrument,,,,measuring instrument
+COPI_0001361,new,,position switch,,,,process switch
+COPI_0001363,new,,power supply,,,,energy supply
+COPI_0001364,new,,press,,,,MaterialArtifact
+COPI_0001365,new,,press machine,,,,machine
+COPI_0001366,new,,pressing function,,,,DesignedFunction
+COPI_0001367,new,,pressing process,,,,PlannedProcess
+COPI_0001368,new,,pressure indicating function,,,,indicating function
+COPI_0001369,new,,pressure indicating process,,,,PlannedProcess
+COPI_0001370,new,,pressure measuring element,,,,measuring element
+COPI_0001371,new,,pressure measuring instrument,,,,measuring instrument
+COPI_0001373,new,,pressure relief device,,,,self operating valve
+COPI_0001374,new,,pressure switch,,,,process switch
+COPI_0001375,new,,pressure to rotating energy conversion function,,,,conversion function
+COPI_0001376,new,,pressure to rotating energy conversion process,,,,chemical reaction
+COPI_0001377,new,,pressure transmitting function,,,,transmitting function
+COPI_0001378,new,,pressure transmitting process,,,,PlannedProcess
+COPI_0001379,new,,pressurized liquid conduction function,,,,channelling function
+COPI_0001380,new,,pressurized liquid conduction process,,,,PlannedProcess
+COPI_0001381,new,,preventing process,,,,flow control
+COPI_0001382,new,,process analyser,,,,measuring instrument
+COPI_0001383,new,,process column,,,,vessel
+COPI_0001384,new,,process column bottom,,fundo de processo de coluna,,BFO_0000024
+COPI_0001385,new,,process column middle part,,,,BFO_0000024
+COPI_0001386,new,,process column top,,superior de processo de coluna,,BFO_0000024
+COPI_0001389,new,,process gauge,,,,gauge
+COPI_0001390,new,,process switch,,,,measuring instrument
+COPI_0001392,new,,process variable measuring function,,,,measuring function
+COPI_0001393,new,,process variable measuring process,,,,PlannedProcess
+COPI_0001395,new,,protection system,,,,safety system
+COPI_0001396,new,,protector,,,,MaterialArtifact
+COPI_0001397,new,,ram,,,,closure
+COPI_0001398,new,,reboiler,,,,boiler
+COPI_0001399,new,,receiver,,,,MaterialArtifact
+COPI_0001400,new,,receiving function,,,,DesignedFunction
+COPI_0001401,new,,receiving process,,,,PlannedProcess
+COPI_0001402,new,,reciprocating piston engine,,,,piston engine
+COPI_0001403,new,,reducer,,,,MaterialArtifact
+COPI_0001404,new,,regulating process,,,,PlannedProcess; flow control
+COPI_0001405,new,,regulator,,,,MaterialArtifact
+COPI_0001406,new,,removing process,,,,PlannedProcess
+COPI_0001407,new,,reservoir,,,,containment device
+COPI_0001408,new,,roof,,,,MaterialArtifact
+COPI_0001409,new,,rotary motion conversion function,,,,kinetic energy conversion function
+COPI_0001410,new,,rotary motion conversion process,,,,PlannedProcess
+COPI_0001411,new,,rotary valve,,,,valve
+COPI_0001412,new,,rotating process,,,,PlannedProcess
+COPI_0001413,new,,rotational motion transmission function,,,,transmitting function
+COPI_0001414,new,,rotational motion transmission process,,,,PlannedProcess
+COPI_0001415,new,,rotational power transmission function,,,,transmitting function
+COPI_0001416,new,,rotational power transmission process,,,,PlannedProcess
+COPI_0001417,new,,safety assurance function,,,,DesignedFunction
+COPI_0001418,new,,safety assurance process,,,,PlannedProcess
+COPI_0001419,new,,safety system,,,,EngineeredSystem
+COPI_0001420,new,,seal,,,,closure
+COPI_0001421,new,,segment,,,,MaterialArtifact
+COPI_0001422,new,,sender,,,,MaterialArtifact
+COPI_0001423,new,,sending function,,,,DesignedFunction
+COPI_0001424,new,,sending process,,,,PlannedProcess
+COPI_0001425,new,,separating process,,,,mechanical separation
+COPI_0001426,new,,separation column,,coluna de separação,,MaterialArtifact
+COPI_0001427,new,,sheath,,,,MaterialArtifact
+COPI_0001428,new,,shell and tube heat exchanger tube bundle,,feixe de casco de e de tubo de calor de trocador de tubo,,MaterialArtifact
+COPI_0001429,new,,shell structure,,,,MaterialArtifact
+COPI_0001430,new,,signal sender,,,,sender
+COPI_0001431,new,,signal sending function,,,,sending function
+COPI_0001432,new,,signal sending process,,,,PlannedProcess
+COPI_0001433,new,,signalling process,,,,PlannedProcess
+COPI_0001435,new,,solenoid,,,,MaterialArtifact
+COPI_0001436,new,,solid liquid from gas separation function,,,,separating function
+COPI_0001437,new,,solid liquid from gas separation process,,,,mechanical separation
+COPI_0001438,new,,solid particle separation function,,,,separating function
+COPI_0001439,new,,solid particle separation process,,,,mechanical separation
+COPI_0001441,new,,solids removal function,,,,removing function
+COPI_0001442,new,,solids removal process,,,,mechanical separation
+COPI_0001444,new,,spool,,spool,,MaterialArtifact
+COPI_0001445,new,,standard signal sender,,,,signal sender
+COPI_0001446,new,,standard signal sending function,,,,signal sending function
+COPI_0001447,new,,standard signal sending process,,,,PlannedProcess
+COPI_0001448,new,,stopping process,,,,flow control
+COPI_0001449,new,,storing process,,,,PlannedProcess; material containment
+COPI_0001450,new,,structure mechanical,,,,MaterialArtifact
+COPI_0001451,new,,supplier function,,,,MaterialArtifact
+COPI_0001452,new,,supplying process,,,,PlannedProcess
+COPI_0001453,new,,support device,,dispositivo de suporte,,MaterialArtifact; owl#Thing
+COPI_0001454,new,,support process,,processo de suporte,,PlannedProcess
+COPI_0001456,new,,switching device,,,,MaterialArtifact
+COPI_0001457,new,,tank,,,,containment device
+COPI_0001458,new,,task accomplishment function,,,,DesignedFunction
+COPI_0001459,new,,task accomplishment process,,,,PlannedProcess
+COPI_0001460,new,,temperature indicator housing,,carcaça de temperatura de indicador,,indicator housing
+COPI_0001461,new,,temperature measuring function,,,,measuring function
+COPI_0001462,new,,temperature measuring instrument,,,,measuring instrument
+COPI_0001463,new,,temperature measuring process,,,,PlannedProcess
+COPI_0001464,new,,temperature sensing element receiving function,,,,DesignedFunction
+COPI_0001465,new,,temperature sensing element receiving process,,,,PlannedProcess
+COPI_0001468,new,,thermocouple housing function,,,,enclosing function
+COPI_0001469,new,,thermocouple housing process,,,,PlannedProcess
+COPI_0001470,new,,threaded cap,,,,MaterialArtifact
+COPI_0001471,new,,tool,,,,MaterialArtifact
+COPI_0001472,new,,tool joint,,junta de ferramenta,,MaterialArtifact
+COPI_0001473,new,,tower,,,,building structure
+COPI_0001474,new,,transformer primary winding,,,,transformer winding
+COPI_0001475,new,,transformer secondary winding,,,,transformer winding
+COPI_0001476,new,,transformer winding,,enrolamento de transformador,,MaterialArtifact; winding
+COPI_0001477,new,,transmitter force,,,,MaterialArtifact
+COPI_0001478,new,,transmitting process,,,,PlannedProcess
+COPI_0001479,new,,transporter,,,,MaterialArtifact
+COPI_0001480,new,,transporting process,,,,PlannedProcess
+COPI_0001481,new,,tubing hanger support function,,,,support function
+COPI_0001482,new,,tubing hanger support process,,,,PlannedProcess
+COPI_0001484,new,,tubular,,,,fluid conductor
+COPI_0001485,new,,tubular heat exchanger,,,,indirect contact heat exchanger
+COPI_0001486,new,,turn,,,,electrical conductor
+COPI_0001487,new,,umbilical service function,,,,DesignedFunction
+COPI_0001488,new,,umbilical service process,,,,PlannedProcess
+COPI_0001490,new,,vacuum chamber,,câmara de vácuo,,MaterialArtifact
+COPI_0001491,new,,valve body flanged end,,,,valve body
+COPI_0001492,new,,valve body wafer end,,,,valve body flanged end
+COPI_0001493,new,,valve disc,,,,valve closure member
+COPI_0001494,new,,vane,,palheta,,MaterialArtifact
+COPI_0001495,new,,variable to signal conversion function,,,,conversion function
+COPI_0001496,new,,variable to signal conversion process,,,,PlannedProcess
+COPI_0001497,new,,vessel shell closure function,,,,closure function
+COPI_0001498,new,,vessel shell closure process,,,,PlannedProcess
+COPI_0001499,new,,vibration measurement process,,,,PlannedProcess
+COPI_0001500,new,,vibration measuring instrument,,,,measuring instrument
+COPI_0001502,new,,volute casing,,,,casing
+COPI_0001503,new,,wafer pattern valve,,,,valve
+COPI_0001504,new,,wall,,parede,,MaterialArtifact
+COPI_0001506,new,,well closing function,,,,decreasing function; regulating function
+COPI_0001507,new,,well closing process,,,,flow control
+COPI_0001509,new,,well string hanger,,,,hanger
+COPI_0001510,new,,wellbore condition data transmitting function,,,,transmitting function
+COPI_0001511,new,,wellbore condition data transmitting process,,,,PlannedProcess
+COPI_0001513,new,,wellhead to facility fluid conveying function,,,,fluid conveying function
+COPI_0001514,new,,wellhead to facility fluid conveying process,,,,PlannedProcess
+COPI_0001515,new,,wheel,,,,MaterialArtifact
+COPI_0001516,new,,winding,,enrolamento,,MaterialArtifact; electrical conductor

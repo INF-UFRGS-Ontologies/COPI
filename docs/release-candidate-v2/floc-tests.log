@@ -1,0 +1,90 @@
+== 1. Profile and consistency
+PASS  copi-floc: OWL 2 DL profile
+PASS  copi-floc: consistent, no unsatisfiable class (HermiT)
+PASS  copi-floc + lifecycle: OWL 2 DL profile
+PASS  copi-floc + lifecycle: consistent, no unsatisfiable class (HermiT)
+PASS  copi-floc + lifecycle + copi-core-v2: OWL 2 DL profile
+PASS  copi-floc + lifecycle + copi-core-v2: consistent, no unsatisfiable class (HermiT)
+PASS  copi-floc + lifecycle + functions + copi-core-v2: OWL 2 DL profile
+PASS  copi-floc + lifecycle + functions + copi-core-v2: consistent, no unsatisfiable class (HermiT)
+== 2. Design phase: a position with no site
+PASS  design-phase position: consistent, no unsatisfiable class (HermiT)
+PASS  the position has code, tag, parent and planned period
+PASS  no individual is a bfo:site after reasoning
+== 3. Required function
+PASS  artifact that satisfies a storing position specification: consistent, no unsatisfiable class (HermiT)
+PASS  the artifact is inferred to bear a storing function
+PASS  artifact declared without the function, satisfying the specification: inconsistent, as expected (HermiT)
+== 4. The trap: the site is not a bearer
+PASS  site linked to its specification and declared to bear no function: consistent, no unsatisfiable class (HermiT)
+PASS  the site is not inferred to bear any function
+== 5. Lifecycle
+PASS  four positions with status periods and a supersession: consistent, no unsatisfiable class (HermiT)
+PASS  unoccupied positions (core query, no lifecycle)
+PASS  empty positions (in service, site with no open installation)
+PASS  positions out of service today, with optional successor
+PASS  superseded positions
+PASS  recommissioned positions
+== 6. One site, two specifications over time
+PASS  same site specified by a superseded and a superseding specification: consistent, no unsatisfiable class (HermiT)
+PASS  the site has both specifications
+PASS  specification in service at the site today
+== 7. Tag of an artifact at an instant
+PASS  artifact that changes position, site whose specification is superseded: consistent, no unsatisfiable class (HermiT)
+PASS  tag of each artifact at four instants
+PASS  no artifact has more than one tag at one instant
+PASS  installed at some time at is derived from the installation periods
+== 8. Generated IDs
+PASS  generated IDs (function + 10000) collide with no existing ID
+PASS  make floc-functions without arguments reproduces the committed component byte for byte
+PASS  generator on copi-vocab and copi-enriched functions: same ID rule, no collision
+PASS  specifications generated for copi-vocab and copi-enriched functions: OWL 2 DL profile
+PASS  specifications generated for copi-vocab and copi-enriched functions: consistent, no unsatisfiable class (HermiT)
+PASS  generator refuses a class that is not a function
+== 9. Competency queries
+PASS  competency-query dataset: consistent, no unsatisfiable class (HermiT)
+PASS  cq1
+PASS  cq3
+PASS  cq4
+PASS  cq5
+PASS  cq6
+PASS  cq7
+== 10. Observation bridge
+PASS  copi-floc-observation: OWL 2 DL profile
+PASS  copi-floc-observation: consistent, no unsatisfiable class (HermiT)
+PASS  copi-floc-observation + alignment with SOSA and IAO: OWL 2 DL profile
+PASS  copi-floc-observation + alignment with SOSA and IAO: consistent, no unsatisfiable class (HermiT)
+PASS  pressure, level, composition, skin temperature and flow rate; site drained and filled again; instrument replaced: consistent, no unsatisfiable class (HermiT)
+PASS  label, series, characteristic and bearer: each magnitude has the bearer of its kind
+PASS  no characteristic without a bearer
+PASS  the instrument that measured comes from the installation periods
+PASS  instrument replaced, one series only
+PASS  site drained and filled again: two fluid bodies, the same series
+PASS  a series and its label exist for a position with no site
+PASS  no observed flow rate of a process without a fluid body as participant
+PASS  control: observed flow with no fluid body stated as participant (open world): consistent, no unsatisfiable class (HermiT)
+PASS  control: the participant check names the flow left without a fluid body
+PASS  control: characteristics left without a bearer (open world): consistent, no unsatisfiable class (HermiT)
+PASS  control: the bearer check names the characteristics left without a bearer
+PASS  pressure stated as a quality of the installation site: inconsistent, as expected (HermiT)
+PASS  level stated as a quality of the vessel: inconsistent, as expected (HermiT)
+PASS  observation examples with the alignment: consistent, no unsatisfiable class (HermiT)
+PASS  SOSA reading at an instant: observed property, feature of interest, sensor
+PASS  no installation site is a feature of interest; the bearers are
+PASS  observation with the installation site as feature of interest: inconsistent, as expected (HermiT)
+PASS  every feature of interest is a material entity
+PASS  control: observation with the flow process as feature of interest (not forbidden): consistent, no unsatisfiable class (HermiT)
+PASS  control: the material check names the process given as feature of interest
+== 11. Maintenance bridge
+PASS  copi-floc-maintenance + IOF Maintenance 202603: OWL 2 DL profile
+PASS  copi-floc-maintenance + IOF Maintenance 202603: consistent, no unsatisfiable class (HermiT)
+PASS  work order and note on a position whose item is replaced: consistent, no unsatisfiable class (HermiT)
+PASS  the item that received the maintenance comes from the installation periods
+PASS  order and note stay on the position: item when created, item today
+PASS  no participant stated or derived; records concern the specification
+PASS  work order stated to concern the installation site: inconsistent, as expected (HermiT)
+== 12. Bridges together, and their IDs
+PASS  all modules, both bridges, the alignment, copi-core v2 and copi-vocab, with the examples: OWL 2 DL profile
+PASS  all modules, both bridges, the alignment, copi-core v2 and copi-vocab, with the examples: consistent, no unsatisfiable class (HermiT)
+PASS  bridge IDs (COPI_0009101–COPI_0009199) are in the sub-range of their kind and used nowhere else
+All copi-floc tests passed.
