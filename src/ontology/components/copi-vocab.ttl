@@ -518,8 +518,8 @@ copi:COPI_0000054 a owl:Class ;
         "Uma qualidade inerente a uma corrente fluida que representa o volume ou massa de fluido passando por uma seção transversal por unidade de tempo."@pt-br ;
     rdfs:comment "A quality inhering in a fluid stream that represents the volume or mass of fluid passing a cross-section per unit time."@en ,
                  "Uma qualidade inerente a uma corrente fluida que representa o volume ou massa de fluido passando por uma seção transversal por unidade de tempo."@pt-br ;
-    rdfs:comment "Note: the observed flow rate of a flow (a process) is not modelled by this quality: it is modelled by 'flow rate characteristic' (COPI_0009104), a process characteristic, in the observation bridge copi-floc-observation."@en ,
-        "Nota: a vazão observada de um escoamento (um processo) não é modelada por esta qualidade: é modelada por 'característica de vazão' (COPI_0009104), uma característica de processo, na ponte de observação copi-floc-observation."@pt-br ;
+    rdfs:comment "Note: the observed flow rate of a flow (a process) is not modelled by this quality: it is modelled by the class 'flow rate characteristic', a process characteristic, of the observation bridge copi-floc-observation."@en ,
+        "Nota: a vazão observada de um escoamento (um processo) não é modelada por esta qualidade: é modelada pela classe 'característica de vazão', uma característica de processo, da ponte de observação copi-floc-observation."@pt-br ;
     iof-av:firstOrderLogicAxiom "FlowRate(q) → Quality(q)" ;
     iof-av:semiFormalNaturalLanguageAxiom "if q is a 'flow rate' then q is a 'quality'"@en ,
         "se q é uma 'taxa de vazão' então q é uma 'qualidade'"@pt-br ;
