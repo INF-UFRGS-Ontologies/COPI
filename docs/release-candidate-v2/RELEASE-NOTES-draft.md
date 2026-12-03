@@ -70,11 +70,9 @@ points to the process of that class.
 - The author's review of the open items of the round (114 lines in COPIeditor's
   `author-review.csv`), the method experiment and the expert reviewers' judgment of a sample.
 - 419 live classes of the corpus have no Portuguese label.
-- 81 live classes of the corpus have no English definition; 28 of them are the processes of
-  Functional Basis functions ('regulating process', 'transmitting process' …), for which no row
-  of the corpus is the author.
-- Guard 13 (one label per language) fails on COPI_0000089 'heat exchange': `copi-core.ttl` says
-  'troca de calor' and `copi-core-v2.ttl` says 'troca térmica'.
+- 53 live classes of the corpus have no English definition: 51 part classes that have no row of
+  their own in the corpus and 2 functions. The process of a Functional Basis function has a
+  definition generated from the label of the function, marked as generated (28 classes).
 - The ODK pipeline was not run on the candidate: `update_repo`, `make test` and the release
   targets. `OTHER_SRC` in the generated `Makefile` was edited by hand.
 - The generated documentation was not regenerated.

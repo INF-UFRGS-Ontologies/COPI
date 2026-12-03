@@ -112,3 +112,25 @@ decisão da release pública. As seções acima descrevem os estados anteriores;
 O guard 13 falha em uma classe, fora do export: COPI_0000089 'heat exchange' tem 'troca de calor'
 em `copi-core.ttl` (congelado) e 'troca térmica' em `copi-core-v2.ttl`. Não foi alterado.
 O check do núcleo v2 não foi rodado de novo: não lê o export, e os arquivos que lê não mudaram.
+
+## Últimos ajustes de 2026-12-04
+
+- **COPI_0000089**: em `copi-core-v2.ttl` o rótulo em português volta a "troca de calor", como no
+  núcleo congelado (fonte em `ann_ops.py` e `gen.py`; arquivo regenerado, 4 linhas mudam). Era o
+  único rótulo em que o v2 diferia do núcleo congelado, entre as 25 entidades que os dois rotulam.
+- **Export** do COPIeditor em `d28f347`: os 28 processos de função da Functional Basis saem com
+  definição gerada por regra, em inglês e português, com `skos:editorialNote` dizendo que é
+  gerada; os 4 stubs obsoletos do export têm o mesmo comentário dos outros. Seguem sem definição
+  em inglês 53 das 964 classes vivas do export: 51 classes de parte sem linha própria e 2 funções.
+
+| Verificação | Resultado |
+|---|---|
+| IRIs da release v2026-10-03 presentes | 767 de 767 |
+| Obsoletos | 166: 11 `isReplacedBy`, 90 `consider`, 65 sem ponteiro |
+| HermiT sobre tudo junto | consistente, nenhuma insatisfazível, 12 s |
+| Perfil OWL 2 DL | dentro do perfil |
+| Suíte do copi-floc | 77 de 77 |
+| `floc-functions-check` | em dia |
+| Guards | 13 de 13 |
+| Check do núcleo v2 (`check.py`) | 53 de 53 |
+| Diff contra a release | 553 novos, 166 obsoletos, 601 vivos nas duas; rótulo em inglês mudado em 3; nenhum rótulo em português perdido, 3 mudados; pai mudado em 367; equivalência 161 → 43 |

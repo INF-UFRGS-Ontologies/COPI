@@ -120,7 +120,7 @@ _LEAVES = {
  "copi:COPI_0000012": ("gas pressure increase","aumento de pressão de gás","Compressing gas for export; boosting fuel gas; compressing instrument air.","Comprimir gás para exportação; elevar a pressão do gás combustível; comprimir ar de instrumento."),
  "copi:COPI_0000013": ("gas absorption","absorção de gás","Absorbing CO2 into amine; absorbing water into glycol.","Absorver CO2 em amina; absorver água em glicol."),
  "copi:COPI_0000014": ("vaporization","vaporização","Vaporizing column bottoms in a reboiler; vaporizing LNG in a vaporizer.","Vaporizar o fundo de uma coluna num refervedor; vaporizar GNL num vaporizador."),
- "copi:COPI_0000089": ("heat exchange","troca térmica","Exchanging heat between a hot product and cold crude in a shell-and-tube exchanger.","Trocar calor entre um produto quente e óleo cru frio num trocador casco-e-tubo."),
+ "copi:COPI_0000089": ("heat exchange","troca de calor","Exchanging heat between a hot product and cold crude in a shell-and-tube exchanger.","Trocar calor entre um produto quente e óleo cru frio num trocador casco-e-tubo."),
 }
 for iri,(en,pt,ex_en,ex_pt) in _LEAVES.items():
     A(iri, nld_pt=f"{pt}: folha de operação mantida do v1; sua equivalência a 'processo que realiza alguma <função de termo>' é emitida pelo export",

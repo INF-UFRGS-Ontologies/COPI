@@ -2354,14 +2354,14 @@ copi:COPI_0000014 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0000089 a owl:Class ;
-    rdfs:label "heat exchange"@en , "troca térmica"@pt-br ;
+    rdfs:label "heat exchange"@en , "troca de calor"@pt-br ;
     rdfs:subClassOf copi:COPI_0000004 ;
     iof-av:naturalLanguageDefinition "heat exchange: operation leaf kept from v1; its equivalence to 'process that realizes some <term function>' is emitted by the export"@en ;
-    iof-av:naturalLanguageDefinition "troca térmica: folha de operação mantida do v1; sua equivalência a 'processo que realiza alguma <função de termo>' é emitida pelo export"@pt-br ;
+    iof-av:naturalLanguageDefinition "troca de calor: folha de operação mantida do v1; sua equivalência a 'processo que realiza alguma <função de termo>' é emitida pelo export"@pt-br ;
     rdfs:comment "heat exchange: operation leaf kept from v1; its equivalence to 'process that realizes some <term function>' is emitted by the export"@en ;
-    rdfs:comment "troca térmica: folha de operação mantida do v1; sua equivalência a 'processo que realiza alguma <função de termo>' é emitida pelo export"@pt-br ;
+    rdfs:comment "troca de calor: folha de operação mantida do v1; sua equivalência a 'processo que realiza alguma <função de termo>' é emitida pelo export"@pt-br ;
     iof-av:semiFormalNaturalLanguageAxiom "if p is a 'heat exchange' then p is an instance of its parent operation; the export states p is a 'heat exchange' if and only if p realizes the corresponding term function"@en ;
-    iof-av:semiFormalNaturalLanguageAxiom "se p é uma 'troca térmica' então p é instância da sua operação pai; o export afirma que p é uma 'troca térmica' se e somente se p realiza a função de termo correspondente"@pt-br ;
+    iof-av:semiFormalNaturalLanguageAxiom "se p é uma 'troca de calor' então p é instância da sua operação pai; o export afirma que p é uma 'troca de calor' se e somente se p realiza a função de termo correspondente"@pt-br ;
     iof-av:firstOrderLogicAxiom "∀p (HeatExchange(p) → Process(p))"@en ;
     skos:example "Exchanging heat between a hot product and cold crude in a shell-and-tube exchanger."@en ;
     skos:example "Trocar calor entre um produto quente e óleo cru frio num trocador casco-e-tubo."@pt-br ;

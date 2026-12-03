@@ -82,7 +82,7 @@ COPI_0000084,kept,separator,separator,separador,separador,vessel,vessel
 COPI_0000085,kept: parents changed,sight glass,sight glass,visor,visor,instrument,MaterialArtifact
 COPI_0000086,kept: parents changed,transformer,transformer,transformador,transformador,Assembly,electric to electric energy converter
 COPI_0000087,kept,control valve,control valve,válvula de controle,válvula de controle,Assembly; valve,Assembly; valve
-COPI_0000089,kept: pt-br label changed,heat exchange,heat exchange,troca de calor,troca de calor|troca térmica,heat transfer,heat transfer
+COPI_0000089,kept,heat exchange,heat exchange,troca de calor,troca de calor,heat transfer,heat transfer
 COPI_0000090,kept,pressure vessel,pressure vessel,vaso de pressão,vaso de pressão,vessel,vessel
 COPI_0000091,kept,instrument,instrument,instrumento,instrumento,MaterialArtifact,MaterialArtifact
 COPI_0000092,kept: parents changed,heat exchanger,heat exchanger,trocador de calor,trocador de calor,pressure vessel,exchanger
