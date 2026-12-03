@@ -222,6 +222,7 @@ check_consistent t10-flow-control "control: observed flow with no fluid body sta
 cp $T/t10-flow-no-body.rq "$OUT/t10-flow-no-body-control.rq"
 cp $T/t10-flow-no-body.expected.csv "$OUT/t10-flow-no-body-control.expected.csv"
 check_rows t10-flow-control "$OUT/t10-flow-no-body-control.rq" "control: the participant check names the flow left without a fluid body"
+merge t10-orphan $OBS $T/t10-observation.ttl $T/t10-bearerless.ttl
 check_consistent t10-orphan "control: characteristics left without a bearer (open world)"
 cp $T/t10-no-bearer.rq "$OUT/t10-bearerless.rq"
 cp $T/t10-bearerless.expected.csv "$OUT/t10-bearerless.expected.csv"
