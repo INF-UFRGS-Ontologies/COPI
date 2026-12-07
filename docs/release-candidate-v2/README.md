@@ -134,3 +134,20 @@ O check do núcleo v2 não foi rodado de novo: não lê o export, e os arquivos 
 | Guards | 13 de 13 |
 | Check do núcleo v2 (`check.py`) | 53 de 53 |
 | Diff contra a release | 553 novos, 166 obsoletos, 601 vivos nas duas; rótulo em inglês mudado em 3; nenhum rótulo em português perdido, 3 mudados; pai mudado em 367; equivalência 161 → 43 |
+
+## Ancestrais perdidos: tabela de decisões e guarda 1 (2026-12-07)
+
+`ancestor-decisions.tsv` tem uma linha por grupo de ancestrais que classes vivas da release v2026-10-11 perdem na
+candidata. Os grupos A1–A11 são os de `DECISIONS.md` da auditoria de 7/12 (COPIeditor
+`recovery/candidate-audit-2026-12-07/`). Colunas pedidas: ancestral, número de classes, decisão, razão, data,
+referência. Há duas colunas a mais: `grupo` e `classes`. Em `classes`, vazio quer dizer toda classe viva que perde
+um desses ancestrais; "obsoletas" quer dizer as classes obsoletas na candidata; uma lista restringe a linha a
+essas classes. A coluna separa, por exemplo, Assembly restaurada (130) de Assembly pendente (2).
+
+`scripts/guard_ancestor_decisions.py` (guarda 1): nenhum IRI vivo da v2026-10-11 perde, na candidata, ancestral
+BFO, IOF Core ou do núcleo da COPI sem linha na tabela. Ele lê os dois builds HermiT de `copi-edit.owl` (a
+receita está no cabeçalho do script) e usa a mesma leitura de ancestrais da auditoria. Testes:
+`scripts/tests/test_guard_ancestor_decisions.py` (7, com casos negativos). Em 7/12 a candidata tinha 1253 perdas
+desses grupos, todas com linha. Sem a tabela a guarda falha nas 1253; sem a linha A2, falha nas 36 de
+COPI_0000024. Na candidata `9eaf755`, sem tabela, eram 1383. O script não roda no `make guards`, porque precisa
+do build da release.
