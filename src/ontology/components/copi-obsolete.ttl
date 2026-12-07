@@ -3,6 +3,7 @@
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 dcterms:description a owl:AnnotationProperty .
@@ -89,7 +90,8 @@ copi:COPI_0000195 a owl:Class ;
     rdfs:label "separation function (deprecated)"@en ;
     dcterms:isReplacedBy copi:COPI_0001021 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'separating function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "função de separação"@pt-br .
 
 copi:COPI_0000196 a owl:Class ;
     rdfs:label "coalescence function (deprecated)"@en ;
@@ -101,7 +103,8 @@ copi:COPI_0000197 a owl:Class ;
     rdfs:label "storage function (deprecated)"@en ;
     dcterms:isReplacedBy copi:COPI_0001033 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'storing function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "função de armazenamento"@pt-br .
 
 copi:COPI_0000199 a owl:Class ;
     rdfs:label "electrical power transformation function (deprecated)"@en ;
@@ -140,7 +143,8 @@ copi:COPI_0000406 a owl:Class ;
 copi:COPI_0000407 a owl:Class ;
     rdfs:label "actuation function (deprecated)"@en ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "função de atuação"@pt-br .
 
 copi:COPI_0000408 a owl:Class ;
     rdfs:label "actuation process (deprecated)"@en ;
@@ -273,7 +277,8 @@ copi:COPI_0000465 a owl:Class ;
     rdfs:label "detection function (deprecated)"@en ;
     dcterms:isReplacedBy copi:COPI_0001093 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'detecting function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "função de detecção"@pt-br .
 
 copi:COPI_0000466 a owl:Class ;
     rdfs:label "detection process (deprecated)"@en ;
@@ -296,7 +301,8 @@ copi:COPI_0000472 a owl:Class ;
 copi:COPI_0000473 a owl:Class ;
     rdfs:label "discharge port (deprecated)"@en ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "bocal de descarga"@pt-br .
 
 copi:COPI_0000476 a owl:Class ;
     rdfs:label "diverging channel (deprecated)"@en ;
@@ -731,7 +737,8 @@ copi:COPI_0000658 a owl:Class ;
 copi:COPI_0000660 a owl:Class ;
     rdfs:label "supporting process (deprecated)"@en ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "processo de suporte"@pt-br .
 
 copi:COPI_0000667 a owl:Class ;
     rdfs:label "temperature sensor protection process (deprecated)"@en ;

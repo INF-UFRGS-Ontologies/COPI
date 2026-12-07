@@ -56,6 +56,10 @@ points to the process of that class.
   the source definitions.
 - **`signal transmission process`** (COPI_0000035) and its subclasses are `bfo:process`, no longer
   planned processes (ODR-024).
+- **Two function classes moved to the current core.** COPI_0000068 'heat transfer function' and
+  COPI_0000578 'mixing function' are deprecated with `dcterms:isReplacedBy` COPI_0001055 and
+  COPI_0001028: the term passed to the current core (copi-core v2) with a new IRI and a new
+  definition.
 - **English labels changed** on 3 classes: COPI_0000025 'containment function' → 'material
   storing function'; COPI_0000044 'fluid mixture' → 'portion of fluid mixture'; COPI_0000393
   'fuel portion' → 'portion of fuel'.

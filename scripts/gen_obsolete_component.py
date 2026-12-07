@@ -3,7 +3,7 @@
 Writes src/ontology/components/copi-obsolete.ttl from the list COPIeditor prepares, and checks
 that no IRI of a release is missing from the candidate.
 
-    python3 scripts/gen_obsolete_component.py <prepared ttl of COPIeditor> [<release tag>]
+    python3 scripts/gen_obsolete_component.py <prepared ttl of COPIeditor> [<release tag>] [<labels csv>]
 
 <prepared ttl>: eval/round-odr027-2026-12-01/recovery/obsolescence/copi-obsolete.prepared.ttl
 (obsolescence_module.py): one owl:deprecated class per IRI of the release that the export no
@@ -12,7 +12,12 @@ ontology header and the declarations, replaces the comment of each class (the re
 author's table, which stays in COPIeditor) by a neutral public text, and then counts: every COPI IRI of copi-core, copi-vocab
 and copi-enriched at <release tag> (default v2026-10-03) must be a subject in the components of
 this checkout. Exit code 1 when one is missing.
+
+<labels csv> (optional): COPIeditor enrichment/ontologies/copi-context/release-labels-moved.csv. A label a class
+of the release had and that went to another IRI comes back to its IRI as skos:altLabel, in the same language
+(author's decision of 2026-12-07, items B2 and B3 of the audit of the candidate); only for the classes of this module.
 """
+import csv
 import io
 import subprocess
 import sys
@@ -20,7 +25,7 @@ from pathlib import Path
 
 import rdflib
 from rdflib import Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
 C = ROOT / "src" / "ontology" / "components"
@@ -55,6 +60,11 @@ for s in sorted(set(g.subjects(OWL.deprecated, None))):
     else:
         tail = "No successor."
     g.add((s, RDFS.comment, Literal(f"Obsolete since this version (a class of release {tag}). {tail}", lang="en")))
+if len(sys.argv) > 3:
+    for r in csv.DictReader(open(sys.argv[3], encoding="utf-8")):
+        s = URIRef(NS + r["iri"])
+        if (s, OWL.deprecated, None) in g:
+            g.add((s, SKOS.altLabel, Literal(r["label"], lang=r["lang"])))
 g.add((onto, RDF.type, OWL.Ontology))
 g.add((onto, DCTERMS.title, Literal("COPI — obsolete classes", lang="en")))
 g.add((onto, DCTERMS.description, Literal(
