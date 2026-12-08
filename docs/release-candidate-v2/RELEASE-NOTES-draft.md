@@ -76,8 +76,8 @@ points to the process of that class.
   planned processes (ODR-024).
 - **The equipment categories of the paper core are defined by copi-core v2.** COPI_0000016 to
   COPI_0000023 are defined by bearing a genus-level function of copi-core v2, no longer by a designed
-  function realized in an operation category: 130 classes of the release no longer fall under one or more
-  of COPI_0000016 to COPI_0000023 (by category: 0016 23, 0017 5, 0018 8, 0019 24, 0020 5, 0021 1, 0022 30,
+  function realized in an operation category: 129 classes of the release no longer fall under one or more
+  of COPI_0000016 to COPI_0000023 (by category: 0016 23, 0017 5, 0018 8, 0019 24, 0020 5, 0021 1, 0022 29,
   0023 44). Pump, compressor and centrifugal compressor bear a fluid machine function (verb Convert, by the
   author's decision of 2026-12-08), so they and the nine species of pump fall under COPI_0000016
   'momentum-transfer device'.
@@ -88,6 +88,12 @@ points to the process of that class.
 - **English labels changed** on 3 classes: COPI_0000025 'containment function' → 'material
   storing function'; COPI_0000044 'fluid mixture' → 'portion of fluid mixture'; COPI_0000393
   'fuel portion' → 'portion of fuel'.
+- **Vessel.** drum (COPI_0000794), knock out drum (COPI_0000308) and accumulator (COPI_0000206) keep
+  COPI_0000158 'vessel' as a parent (author's decision of 2026-12-08). The heat exchangers, cooler,
+  condenser, cooling tower, absorber, kettle reboiler and sample cooler are no longer under vessel or
+  pressure vessel (re-read from the sources: a heat exchanger is not a vessel). Storage tank, basin,
+  hopper, silo, sump, sample bomb, pig receiver and demister are no longer under vessel (re-read from the
+  sources: not a vessel).
 - **Definitions.** `level` (copi-vocab) is defined as a quality of the contained fluid, not of the
   vessel. The definition of a class re-described in the corpus is the one of its row; classes
   kept unchanged by the function identity table keep the definition of the release.
