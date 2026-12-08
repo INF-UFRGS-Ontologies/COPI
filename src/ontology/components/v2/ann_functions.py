@@ -2,6 +2,7 @@
 # Fields: nld_pt, sfd_en, sfd_pt, ex_en, ex_pt, note_pt, fol, rat_en, rat_pt, sources (list), adapted.
 # English nld and explanatoryNote are kept in gen.py; everything here completes them.
 from ann_refs import *
+from pt_infinitive import pt_inf
 
 ANN = {}
 def A(key, **f): ANN[key] = f
@@ -362,7 +363,8 @@ for sk,tk,ten,tpt,tfb,tnld,nld_pt,ex_en,ex_pt,xen,xpt in _TER:
       note_en="Tertiary term '"+tfb+"' of the Functional Basis under '"+_SEC_FB[sk]+"'. A term function is asserted here only when its definition states the term; otherwise it stays at the secondary. Sibling tertiaries are not declared disjoint."+xen,
       note_pt="Termo terciário '"+tfb+"' da Functional Basis sob '"+_SEC_FB[sk]+"'. Uma função de termo só é afirmada aqui quando a sua definição traz o termo; caso contrário fica na secundária. Terciárias irmãs não são declaradas disjuntas."+xpt,
       sfd_en=f"if f is a '{ten}' then f is a '{sen}' whose operation on the flow is the tertiary term '{tfb}' of the Functional Basis",
-      sfd_pt=f"se f é uma '{tpt}' então f é uma '{spt}' cuja operação sobre o fluxo é o termo terciário '{tfb}' da Functional Basis",
+      # round 3, step 2 (Q3.1): the semi-formal pt-br text quotes the labels of the two classes as they are now (infinitive)
+      sfd_pt=f"se f é uma '{pt_inf(tpt)}' então f é uma '{pt_inf(spt)}' cuja operação sobre o fluxo é o termo terciário '{tfb}' da Functional Basis",
       fol=f"∀f ({tk}Function(f) → {sk}Function(f))",
       rat_en="Primitive, like its secondary: the Functional Basis gives the tertiary by a natural-language definition that narrows the operation of the secondary, and OWL cannot state that narrowing as a sufficient condition without reifying the operation.",
       rat_pt="Primitiva, como a sua secundária: a Functional Basis dá o terciário por uma definição em linguagem natural que estreita a operação da secundária, e OWL não enuncia esse estreitamento como condição suficiente sem reificar a operação.",

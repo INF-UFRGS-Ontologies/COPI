@@ -1,6 +1,7 @@
 # Annotations: device genera, instruments, operations (defined classes), leaves, annotation properties, header.
 from ann_refs import *
 from ann_functions import ANN, A
+from pt_infinitive import pt_inf
 import ann_flows  # noqa: F401 (registers its entries)
 
 # ---------------------------------------------------------------- device genera (FOMI categories redefined, ODR-025 §4)
@@ -90,6 +91,7 @@ _OPS = {
    "Estrangular um fluxo com uma válvula de controle; bloquear uma linha com uma válvula gaveta; aliviar sobrepressão por uma válvula de alívio."),
 }
 for iri,(en,pt,fnkey,fn_en,fn_pt,ex_en,ex_pt) in _OPS.items():
+    fn_pt = pt_inf(fn_pt)   # round 3, step 2 (Q3.1); these are genus-level functions, not verb classes: no change today
     A(iri, nld_pt=f"processo que realiza uma {fn_pt}",
       sfd_en=f"p is a '{en}' if and only if p is a 'process' that 'realizes' some '{fn_en}'",
       sfd_pt=f"p é uma '{pt}' se e somente se p é um 'processo' que 'realiza' alguma '{fn_pt}'",
@@ -107,6 +109,7 @@ _OPSV = {"Branching":("branching operation","operação de ramificação","Separ
  "Support":("support operation","operação de suporte","Supporting a pipe; positioning a shaft in a bearing; stabilizing a vessel against vibration."," Sustentar um tubo; posicionar um eixo num mancal; estabilizar um vaso contra vibração.")}
 for k,(en,pt,ex_en,ex_pt) in _OPSV.items():
     fn_pt = {"Branching":"função de ramificação","Channelling":"função de canalização","Connecting":"função de conexão","MagnitudeControl":"função de controle de magnitude","Conversion":"função de conversão","Provision":"função de provisão","Signalling":"função de sinalização","Support":"função de suporte"}[k]
+    fn_pt = pt_inf(fn_pt)   # round 3, step 2 (Q3.1): the pt-br definition and semi-formal text quote the label as it is now
     A(k+"Operation", nld_pt=f"processo que realiza alguma {fn_pt}",
       sfd_en=f"p is a '{en}' if and only if p is a 'process' that 'realizes' some '{en.replace(' operation',' function')}'",
       sfd_pt=f"p é uma '{pt}' se e somente se p é um 'processo' que 'realiza' alguma '{fn_pt}'",

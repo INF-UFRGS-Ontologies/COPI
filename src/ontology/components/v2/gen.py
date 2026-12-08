@@ -173,9 +173,12 @@ PT_INFINITIVE = {
 }
 PT_INFINITIVE_USED = set()
 
+from pt_infinitive import NOUN_TO_INFINITIVE   # round 3, step 2: the texts generated from these labels read this table
+
 def cls(key, en, pt, supers=(), equiv=None, nld=None, sfd=None, note=None, adapted=None, primitive=True, source="ODR-024", close=None, related=None, extra=(), fb=None):
     iri = ids.get(key) or nid(key)
     if iri in PT_INFINITIVE:
+        assert NOUN_TO_INFINITIVE.get(pt) == PT_INFINITIVE[iri], (iri, pt, PT_INFINITIVE[iri])
         PT_INFINITIVE_USED.add(iri); pt = PT_INFINITIVE[iri]
     w(f"{iri} a owl:Class ;")
     w(f'    rdfs:label "{esc(en)}"@en , "{esc(pt)}"@pt-br ;')
