@@ -76,9 +76,11 @@ points to the process of that class.
   planned processes (ODR-024).
 - **The equipment categories of the paper core are defined by copi-core v2.** COPI_0000016 to
   COPI_0000023 are defined by bearing a genus-level function of copi-core v2, no longer by a designed
-  function realized in an operation category: 142 classes of the release no longer fall under one of
-  COPI_0000016, 0000018, 0000019, 0000020, 0000022 or 0000023 (COPI_0000017 and COPI_0000021 lose
-  none).
+  function realized in an operation category: 130 classes of the release no longer fall under one or more
+  of COPI_0000016 to COPI_0000023 (by category: 0016 23, 0017 5, 0018 8, 0019 24, 0020 5, 0021 1, 0022 30,
+  0023 44). Pump, compressor and centrifugal compressor bear a fluid machine function (verb Convert, by the
+  author's decision of 2026-12-08), so they and the nine species of pump fall under COPI_0000016
+  'momentum-transfer device'.
 - **Two function classes moved to the current core.** COPI_0000068 'heat transfer function' and
   COPI_0000578 'mixing function' are deprecated with `dcterms:isReplacedBy` COPI_0001055 and
   COPI_0001028: the term passed to the current core (copi-core v2) with a new IRI and a new
