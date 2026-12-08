@@ -17,8 +17,6 @@
     a owl:Ontology ;
     owl:versionIRI <https://www.inf.ufrgs.br/ontologies/copi/releases/2026-06-24/copi-vocab> ;
 
-    owl:imports <https://www.inf.ufrgs.br/ontologies/copi/copi-core> ;
-
     dcterms:title "COPI Vocabulary: function hierarchy, process stubs, and participant types"@en ,
                   "COPI Vocabulário: hierarquia de funções, esboços de processos e tipos de participantes"@pt-br ;
     dcterms:creator "Nicolau Oyhenard dos Santos" , "Mara Abel" ;

@@ -1,16 +1,25 @@
-# Guard 11: copi:participatesIn property chain entailment (TBox check)
+# Guard 11: copi:participatesIn property chain entailment (TBox check), on copi-core v2
 #
-# Chain:  iof-constr:hasFunction ∘ obo:BFO_0000054 ⊑ copi:participatesIn ⊑ obo:BFO_0000056
+# Chain:  iof-constr:hasFunction ∘ obo:BFO_0000054 ⊑ copi:COPI_0000002 (functionally participates in)
+#         ⊑ obo:BFO_0000056 (participates in); both axioms are in copi-core v2.
 #
-# WitnessParticipant ≡ ∃obo:BFO_0000056.copi:MomentumTransfer
-# is defined in test/chain-participates-in-abox.ttl (guards-only test module).
+# In test/chain-participates-in-abox.ttl (guards-only test module):
+#   copi-test:WitnessParticipant ≡ ∃obo:BFO_0000056.copi:COPI_0000003 (momentum transfer)
+#   copi-test:ChainProbe         ≡ iof-constr:MaterialArtifact ⊓
+#                                  ∃iof-constr:hasFunction.(copi:COPI_0001054 ⊓ ∃obo:BFO_0000054.obo:BFO_0000015)
+# copi-core v2 defines momentum transfer as a process that realizes some fluid machine function
+# (COPI_0000003 ≡ process ⊓ ∃obo:BFO_0000055.COPI_0001054). A process that realizes the probe's fluid machine
+# function is therefore a momentum transfer, and if the chain and the sub-property hold, HermiT entails at TBox
+# level ChainProbe ⊑ WitnessParticipant.
 #
-# If the chain and subPropertyOf hold, HermiT entails at TBox level:
-#   copi:MomentumTransferDevice ⊑ WitnessParticipant
-# because MomentumTransferDevice ≡ MaterialArtifact ⊓ ∃hasFunction.(DesignedFunction ⊓ ∃BFO_0000054.MomentumTransfer).
+# Until round 2 of the candidate corrections (2026-12-07) the guard checked MomentumTransferDevice
+# (COPI_0000016) ⊑ WitnessParticipant, through the copi-core.ttl definition of 0016
+# (MaterialArtifact ⊓ ∃hasFunction.(DesignedFunction ⊓ ∃BFO_0000054.COPI_0000003)). copi-core.ttl is no longer in
+# the release build, and copi-core v2 defines 0016 by obo:BFO_0000196 (bearer of) some fluid machine function,
+# which the chain (on iof-constr:hasFunction) does not reach; so the witness is a probe class of the test module.
 #
-# Violation: MomentumTransferDevice NOT entailed ⊑ WitnessParticipant,
-# meaning the chain or the subPropertyOf copi:participatesIn ⊑ bfo:participatesIn broke.
+# Violation: ChainProbe NOT entailed ⊑ WitnessParticipant, meaning the chain, the sub-property of
+# obo:BFO_0000056, or the definition of momentum transfer by the realization of a fluid machine function broke.
 
 PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -18,7 +27,7 @@ PREFIX copi: <https://www.inf.ufrgs.br/ontologies/copi/>
 PREFIX copi-test: <https://www.inf.ufrgs.br/ontologies/copi/test/>
 
 SELECT ?x WHERE {
-  BIND(copi:COPI_0000016 AS ?x)
+  BIND(copi-test:ChainProbe AS ?x)
   ?x a owl:Class .
   FILTER NOT EXISTS {
     ?x rdfs:subClassOf copi-test:WitnessParticipant .

@@ -10,7 +10,10 @@ tip of branch `feat/copi-v2-release-candidate`, pinned by commit, with no tag an
 - **copi-core v2** (`components/v2/copi-core-v2.ttl`). Functions follow the Functional Basis
   (Hirtz et al. 2002): 8 primary, 20 secondary and 24 tertiary function classes, flows of
   material, energy and signal, and the relations `has inflow participant` / `has outflow
-  participant`. `copi-core.ttl` is unchanged and still imported.
+  participant`. copi-core v2 declares the IRIs of the paper core: 'operation' (COPI_0000001), with
+  the labels and the definition it had, and the operation categories under it, the relation
+  'functionally participates in' and the equipment categories. `copi-core.ttl` is unchanged and stays
+  in the repository, but the release no longer imports it (`copi-edit.owl`, `copi-vocab.ttl`).
 - **The corpus re-described on copi-core v2** (`components/copi-enriched.owl`). 964 live classes;
   553 IRIs are new. Every equipment class states its genus, the function it bears and, where the
   sources give them, its parts and the flows of its process.
@@ -71,6 +74,11 @@ points to the process of that class.
   candidate reads its genus as `iof:Assembly`.
 - **`signal transmission process`** (COPI_0000035) and its subclasses are `bfo:process`, no longer
   planned processes (ODR-024).
+- **The equipment categories of the paper core are defined by copi-core v2.** COPI_0000016 to
+  COPI_0000023 are defined by bearing a genus-level function of copi-core v2, no longer by a designed
+  function realized in an operation category: 142 classes of the release no longer fall under one of
+  COPI_0000016, 0000018, 0000019, 0000020, 0000022 or 0000023 (COPI_0000017 and COPI_0000021 lose
+  none).
 - **Two function classes moved to the current core.** COPI_0000068 'heat transfer function' and
   COPI_0000578 'mixing function' are deprecated with `dcterms:isReplacedBy` COPI_0001055 and
   COPI_0001028: the term passed to the current core (copi-core v2) with a new IRI and a new

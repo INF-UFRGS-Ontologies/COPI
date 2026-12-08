@@ -470,7 +470,29 @@ cls(MEAS_INSTR,"measurement instrument","instrumento de medição", supers=[INST
     nld="instrument that bears a signalling function realized in a process whose outflow is a signal flow concretizing measurement content",
     note="MeasurementInstrument ⊑ Instrument is now inferred in the direction ISA 5.1 and ISO 15926 read it. Its realization is a bfo:Process, not iof:MeasurementProcess (planned): continuous sensing is not a planned measurement. Since 2026-11-18 the function is any signalling function, not only a sensing one: a transmitter processes the signal of a sensing element that may be outside it, and is a measurement instrument by the content of the signal it emits. An indicator whose process emits measurement content is one too; a controller (control content) and a switch (status content) are not.")
 
-# ---------------------------------------------------------------- operations as defined classes (keep FOMI IRIs; drop Operation 0000001)
+# ---------------------------------------------------------------- operations as defined classes (keep FOMI IRIs)
+# Author's decision of 2026-12-07 (candidate corrections, round 2, step 5b): the release build no longer imports
+# copi-core.ttl, so copi:COPI_0000001 'operation' is declared here too, with the IRI, labels, definition and
+# annotations it has in copi-core.ttl (copied verbatim below), under iof:PlannedProcess; the eight operation
+# categories 0000003-0000010 stay under it, as they are in the build that imports copi-core.ttl.
+OPERATION_V1 = """copi:COPI_0000001 a owl:Class ;
+    rdfs:label "operation"@en,
+        "operação"@pt-br ;
+    dcterms:source "ODR-009 Amendment A (2026-06-18): copi:Operation as explicit root universal; genus correction to iof-constr:PlannedProcess" ;
+    rdfs:comment "A planned process that an item of process-industry equipment is designed to bring about or take part in; a process-industry unit operation."@en,
+        "Um processo planejado que um item de equipamento de indústria de processo é projetado para causar ou do qual é projetado para participar; uma operação unitária de indústria de processo."@pt-br ;
+    rdfs:isDefinedBy copi:copi-core ;
+    rdfs:subClassOf iof-constr:PlannedProcess ;
+    iof-av:firstOrderLogicAxiom "∀x (Operation(x) → PlannedProcess(x))" ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "A planned process that an item of process-industry equipment is designed to bring about or take part in; a process-industry unit operation."@en,
+        "Um processo planejado que um item de equipamento de indústria de processo é projetado para causar ou do qual é projetado para participar; uma operação unitária de indústria de processo."@pt-br ;
+    iof-av:primitiveRationale "Root universal for process-industry unit operations in the chemical-engineering tradition (cf. each category's adaptedFrom). Members share a typed participation signature (material inputs/outputs) and differ by transformation effected; no single formal condition differentiates Operation from PlannedProcess in OWL — the differentia is OWL-inexpressible, standard for a BFO primitive. (ODR-009 Amendment A, 2026-06-18)"@en,
+        "Universal raiz para operações unitárias de indústria de processo na tradição da engenharia química (cf. adaptedFrom de cada categoria). Os membros compartilham uma assinatura de participação tipada (entradas/saídas materiais) e diferem pela transformação efetuada; nenhuma condição formal única diferencia Operation de PlannedProcess em OWL — a diferença é inexpressível em OWL, padrão para um primitivo BFO. (ODR-009 Emenda A, 2026-06-18)"@pt-br ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'operation' then x is a 'planned process'"@en,
+        "se x é uma 'operação' então x é um 'processo planejado'"@pt-br .
+"""
+w(OPERATION_V1)
 ops = [
  ("copi:COPI_0000003","momentum transfer","transferência de quantidade de movimento",GEN["FluidMachineFunction"]),
  ("copi:COPI_0000004","heat transfer","transferência de calor",GEN["HeatTransferFunction"]),
@@ -483,7 +505,7 @@ ops = [
 ]
 for iri,en,pt,fn in ops:
     ids[iri]=iri
-    cls(iri,en,pt,supers=[PROCESS], equiv=inter(PROCESS, restr(REALIZES,SOME,fn)), primitive=False, source="ODR-024",
+    cls(iri,en,pt,supers=[PROCESS, "copi:COPI_0000001"], equiv=inter(PROCESS, restr(REALIZES,SOME,fn)), primitive=False, source="ODR-024",
         nld=f"process that realizes a {en} function",
         note="Defined class over the genus-level function. Carries no identity (ODR-011 superseded); copi:Operation ⊑ PlannedProcess (COPI_0000001) is removed; planned-ness is orthogonal (ODR-009).")
 for key,en,pt in [("Branching","branching operation","operação de ramificação"),("Channelling","channelling operation","operação de canalização"),("Connecting","connecting operation","operação de conexão"),("MagnitudeControl","magnitude control operation","operação de controle de magnitude"),("Conversion","conversion operation","operação de conversão"),("Provision","provision operation","operação de provisão"),("Signalling","signalling operation","operação de sinalização"),("Support","support operation","operação de suporte")]:

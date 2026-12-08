@@ -1909,9 +1909,27 @@ copi:COPI_0000024 a owl:Class ;
     dcterms:source "Industrial Ontologies Foundry, IOF Core 202603 (spec.industrialontologies.org/ontology/core/Core/): MeasurementProcess (planned)" ;
     rdfs:isDefinedBy copi:copi-core .
 
+copi:COPI_0000001 a owl:Class ;
+    rdfs:label "operation"@en,
+        "operação"@pt-br ;
+    dcterms:source "ODR-009 Amendment A (2026-06-18): copi:Operation as explicit root universal; genus correction to iof-constr:PlannedProcess" ;
+    rdfs:comment "A planned process that an item of process-industry equipment is designed to bring about or take part in; a process-industry unit operation."@en,
+        "Um processo planejado que um item de equipamento de indústria de processo é projetado para causar ou do qual é projetado para participar; uma operação unitária de indústria de processo."@pt-br ;
+    rdfs:isDefinedBy copi:copi-core ;
+    rdfs:subClassOf iof-constr:PlannedProcess ;
+    iof-av:firstOrderLogicAxiom "∀x (Operation(x) → PlannedProcess(x))" ;
+    iof-av:isPrimitive true ;
+    iof-av:naturalLanguageDefinition "A planned process that an item of process-industry equipment is designed to bring about or take part in; a process-industry unit operation."@en,
+        "Um processo planejado que um item de equipamento de indústria de processo é projetado para causar ou do qual é projetado para participar; uma operação unitária de indústria de processo."@pt-br ;
+    iof-av:primitiveRationale "Root universal for process-industry unit operations in the chemical-engineering tradition (cf. each category's adaptedFrom). Members share a typed participation signature (material inputs/outputs) and differ by transformation effected; no single formal condition differentiates Operation from PlannedProcess in OWL — the differentia is OWL-inexpressible, standard for a BFO primitive. (ODR-009 Amendment A, 2026-06-18)"@en,
+        "Universal raiz para operações unitárias de indústria de processo na tradição da engenharia química (cf. adaptedFrom de cada categoria). Os membros compartilham uma assinatura de participação tipada (entradas/saídas materiais) e diferem pela transformação efetuada; nenhuma condição formal única diferencia Operation de PlannedProcess em OWL — a diferença é inexpressível em OWL, padrão para um primitivo BFO. (ODR-009 Emenda A, 2026-06-18)"@pt-br ;
+    iof-av:semiFormalNaturalLanguageAxiom "if x is an 'operation' then x is a 'planned process'"@en,
+        "se x é uma 'operação' então x é um 'processo planejado'"@pt-br .
+
 copi:COPI_0000003 a owl:Class ;
     rdfs:label "momentum transfer"@en , "transferência de quantidade de movimento"@pt-br ;
     rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:subClassOf copi:COPI_0000001 ;
     owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000015 [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom copi:COPI_0001054 ] ) ] ;
     iof-av:naturalLanguageDefinition "process that realizes a momentum transfer function"@en ;
     iof-av:naturalLanguageDefinition "processo que realiza uma função de máquina de fluxo"@pt-br ;
@@ -1935,6 +1953,7 @@ copi:COPI_0000003 a owl:Class ;
 copi:COPI_0000004 a owl:Class ;
     rdfs:label "heat transfer"@en , "transferência de calor"@pt-br ;
     rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:subClassOf copi:COPI_0000001 ;
     owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000015 [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom copi:COPI_0001055 ] ) ] ;
     iof-av:naturalLanguageDefinition "process that realizes a heat transfer function"@en ;
     iof-av:naturalLanguageDefinition "processo que realiza uma função de transferência de calor"@pt-br ;
@@ -1958,6 +1977,7 @@ copi:COPI_0000004 a owl:Class ;
 copi:COPI_0000005 a owl:Class ;
     rdfs:label "mass transfer"@en , "transferência de massa"@pt-br ;
     rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:subClassOf copi:COPI_0000001 ;
     owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000015 [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom copi:COPI_0001056 ] ) ] ;
     iof-av:naturalLanguageDefinition "process that realizes a mass transfer function"@en ;
     iof-av:naturalLanguageDefinition "processo que realiza uma função de transferência de massa"@pt-br ;
@@ -1981,6 +2001,7 @@ copi:COPI_0000005 a owl:Class ;
 copi:COPI_0000006 a owl:Class ;
     rdfs:label "mechanical separation"@en , "separação mecânica"@pt-br ;
     rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:subClassOf copi:COPI_0000001 ;
     owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000015 [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom copi:COPI_0001057 ] ) ] ;
     iof-av:naturalLanguageDefinition "process that realizes a mechanical separation function"@en ;
     iof-av:naturalLanguageDefinition "processo que realiza uma função de separação mecânica"@pt-br ;
@@ -2004,6 +2025,7 @@ copi:COPI_0000006 a owl:Class ;
 copi:COPI_0000007 a owl:Class ;
     rdfs:label "chemical reaction"@en , "reação química"@pt-br ;
     rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:subClassOf copi:COPI_0000001 ;
     owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000015 [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom copi:COPI_0001058 ] ) ] ;
     iof-av:naturalLanguageDefinition "process that realizes a chemical reaction function"@en ;
     iof-av:naturalLanguageDefinition "processo que realiza uma função de reação química"@pt-br ;
@@ -2027,6 +2049,7 @@ copi:COPI_0000007 a owl:Class ;
 copi:COPI_0000008 a owl:Class ;
     rdfs:label "phase change"@en , "mudança de fase"@pt-br ;
     rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:subClassOf copi:COPI_0000001 ;
     owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000015 [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom copi:COPI_0001059 ] ) ] ;
     iof-av:naturalLanguageDefinition "process that realizes a phase change function"@en ;
     iof-av:naturalLanguageDefinition "processo que realiza uma função de mudança de fase"@pt-br ;
@@ -2050,6 +2073,7 @@ copi:COPI_0000008 a owl:Class ;
 copi:COPI_0000009 a owl:Class ;
     rdfs:label "material containment"@en , "contenção de material"@pt-br ;
     rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:subClassOf copi:COPI_0000001 ;
     owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000015 [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom copi:COPI_0000025 ] ) ] ;
     iof-av:naturalLanguageDefinition "process that realizes a material containment function"@en ;
     iof-av:naturalLanguageDefinition "processo que realiza uma função de armazenamento de material"@pt-br ;
@@ -2073,6 +2097,7 @@ copi:COPI_0000009 a owl:Class ;
 copi:COPI_0000010 a owl:Class ;
     rdfs:label "flow control"@en , "controle de fluxo"@pt-br ;
     rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:subClassOf copi:COPI_0000001 ;
     owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000015 [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom copi:COPI_0000026 ] ) ] ;
     iof-av:naturalLanguageDefinition "process that realizes a flow control function"@en ;
     iof-av:naturalLanguageDefinition "processo que realiza uma função de controle de fluxo"@pt-br ;

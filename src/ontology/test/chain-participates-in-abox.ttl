@@ -41,6 +41,25 @@ copi-test:WitnessParticipant
     ] .
 
 # ABox: minimal witness triple set
+# copi-core v2 (round 2 of the candidate corrections, 2026-12-07): the TBox witness of guard 11.
+copi-test:ChainProbe
+    a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            iof-constr:MaterialArtifact
+            [ a owl:Restriction ;
+              owl:onProperty iof-constr:hasFunction ;
+              owl:someValuesFrom [
+                  a owl:Class ;
+                  owl:intersectionOf (
+                      copi:COPI_0001054
+                      [ a owl:Restriction ; owl:onProperty obo:BFO_0000054 ; owl:someValuesFrom obo:BFO_0000015 ]
+                  )
+              ] ]
+        )
+    ] .
+
 copi-test:test-valve  a iof-constr:MaterialArtifact .
 copi-test:test-fn     a iof-constr:DesignedFunction .
 copi-test:test-op     a copi:COPI_0000003 .

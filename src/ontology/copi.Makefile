@@ -28,7 +28,7 @@ $(ONT).ttl: $(ONT).owl
 		convert --check false -f ttl -o $@.tmp.ttl && mv $@.tmp.ttl $@
 
 # Scoped HermiT guard target (ODR-015)
-# Merges copi-core + copi-core v2 + copi-vocab + copi-enriched + copi-obsolete + the functional
+# Merges copi-core v2 + copi-vocab + copi-enriched + copi-obsolete + the functional
 # location module (copi-floc, lifecycle, functions) + mirrors; reasons with HermiT;
 # then verifies violation-style SPARQL guards.
 # CHAIN_TEST_ABOX is test-only: not in OTHER_SRC, not imported by copi-edit.owl,
@@ -41,7 +41,6 @@ $(REASONED_GRAPH): $(OTHER_SRC) $(CHAIN_TEST_ABOX) | $(TMPDIR)
 	$(ROBOT) merge \
 		-i mirror/bfo.owl \
 		-i mirror/iof-core.owl \
-		-i $(COMPONENTSDIR)/copi-core.ttl \
 		-i $(COMPONENTSDIR)/copi-vocab.ttl \
 		-i $(COMPONENTSDIR)/copi-enriched.owl \
 		-i $(COMPONENTSDIR)/copi-floc.ttl \
