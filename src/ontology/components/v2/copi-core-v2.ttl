@@ -310,7 +310,7 @@ copi:COPI_0001012 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001013 a owl:Class ;
-    rdfs:label "branching function"@en , "função de ramificação"@pt-br ;
+    rdfs:label "branching function"@en , "função de ramificar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001012 ;
     copi:COPI_0001072 "Function/Branch" ;
     iof-av:naturalLanguageDefinition "function to cause a flow to no longer be joined or mixed, or to be distributed"@en ;
@@ -334,7 +334,7 @@ copi:COPI_0001013 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001014 a owl:Class ;
-    rdfs:label "channelling function"@en , "função de canalização"@pt-br ;
+    rdfs:label "channelling function"@en , "função de canalizar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001012 ;
     copi:COPI_0001072 "Function/Channel" ;
     iof-av:naturalLanguageDefinition "function to cause a flow to move from one location to another"@en ;
@@ -358,7 +358,7 @@ copi:COPI_0001014 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001015 a owl:Class ;
-    rdfs:label "connecting function"@en , "função de conexão"@pt-br ;
+    rdfs:label "connecting function"@en , "função de conectar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001012 ;
     copi:COPI_0001072 "Function/Connect" ;
     iof-av:naturalLanguageDefinition "function to bring two or more flows together"@en ;
@@ -382,7 +382,7 @@ copi:COPI_0001015 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001016 a owl:Class ;
-    rdfs:label "magnitude control function"@en , "função de controle de magnitude"@pt-br ;
+    rdfs:label "magnitude control function"@en , "função de controlar magnitude"@pt-br ;
     rdfs:subClassOf copi:COPI_0001012 ;
     copi:COPI_0001072 "Function/Control magnitude" ;
     iof-av:naturalLanguageDefinition "function to alter or govern the size or amplitude of a flow"@en ;
@@ -406,7 +406,7 @@ copi:COPI_0001016 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001017 a owl:Class ;
-    rdfs:label "conversion function"@en , "função de conversão"@pt-br ;
+    rdfs:label "conversion function"@en , "função de converter"@pt-br ;
     rdfs:subClassOf copi:COPI_0001012 ;
     copi:COPI_0001072 "Function/Convert" ;
     skos:altLabel "condense"@en , "create"@en , "decode"@en , "differentiate"@en , "digitize"@en , "encode"@en , "evaporate"@en , "generate"@en , "integrate"@en , "liquefy"@en , "process"@en , "solidify"@en , "transform"@en ;
@@ -444,7 +444,7 @@ copi:COPI_0001017 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001017 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "transform"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001018 a owl:Class ;
-    rdfs:label "provision function"@en , "função de provisão"@pt-br ;
+    rdfs:label "provision function"@en , "função de prover"@pt-br ;
     rdfs:subClassOf copi:COPI_0001012 ;
     copi:COPI_0001072 "Function/Provision" ;
     iof-av:naturalLanguageDefinition "function to accumulate or provide a flow"@en ;
@@ -468,7 +468,7 @@ copi:COPI_0001018 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001019 a owl:Class ;
-    rdfs:label "signalling function"@en , "função de sinalização"@pt-br ;
+    rdfs:label "signalling function"@en , "função de sinalizar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001012 ;
     copi:COPI_0001072 "Function/Signal" ;
     iof-av:naturalLanguageDefinition "function to provide information on a flow: to sense, indicate or process a signal"@en ;
@@ -492,7 +492,7 @@ copi:COPI_0001019 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001020 a owl:Class ;
-    rdfs:label "support function"@en , "função de suporte"@pt-br ;
+    rdfs:label "support function"@en , "função de suportar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001012 ;
     copi:COPI_0001072 "Function/Support" ;
     iof-av:naturalLanguageDefinition "function to firmly fix a flow (an object) into a defined location, or secure or position it"@en ;
@@ -516,7 +516,7 @@ copi:COPI_0001020 a owl:Class ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001021 a owl:Class ;
-    rdfs:label "separating function"@en , "função de separação"@pt-br ;
+    rdfs:label "separating function"@en , "função de separar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001013 ;
     copi:COPI_0001072 "Function/Branch/Separate" ;
     skos:altLabel "isolate"@en , "sever"@en , "disjoin"@en ;
@@ -544,7 +544,7 @@ copi:COPI_0001021 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001021 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "disjoin"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001022 a owl:Class ;
-    rdfs:label "distributing function"@en , "função de distribuição"@pt-br ;
+    rdfs:label "distributing function"@en , "função de distribuir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001013 ;
     copi:COPI_0001072 "Function/Branch/Distribute" ;
     skos:altLabel "diffuse"@en , "dispel"@en , "disperse"@en , "dissipate"@en , "diverge"@en , "scatter"@en ;
@@ -575,7 +575,7 @@ copi:COPI_0001022 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001022 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "scatter"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001023 a owl:Class ;
-    rdfs:label "importing function"@en , "função de importação"@pt-br ;
+    rdfs:label "importing function"@en , "função de importar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001014 ;
     copi:COPI_0001072 "Function/Channel/Import" ;
     skos:altLabel "form entrance"@en , "allow"@en , "input"@en , "capture"@en ;
@@ -604,7 +604,7 @@ copi:COPI_0001023 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001023 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "capture"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001024 a owl:Class ;
-    rdfs:label "exporting function"@en , "função de exportação"@pt-br ;
+    rdfs:label "exporting function"@en , "função de exportar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001014 ;
     copi:COPI_0001072 "Function/Channel/Export" ;
     skos:altLabel "dispose"@en , "eject"@en , "emit"@en , "empty"@en , "remove"@en , "destroy"@en , "eliminate"@en ;
@@ -636,7 +636,7 @@ copi:COPI_0001024 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001024 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "eliminate"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001025 a owl:Class ;
-    rdfs:label "transferring function"@en , "função de transferência"@pt-br ;
+    rdfs:label "transferring function"@en , "função de transferir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001014 ;
     copi:COPI_0001072 "Function/Channel/Transfer" ;
     skos:altLabel "carry"@en , "deliver"@en ;
@@ -663,7 +663,7 @@ copi:COPI_0001025 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001025 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "deliver"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001026 a owl:Class ;
-    rdfs:label "guiding function"@en , "função de guia"@pt-br ;
+    rdfs:label "guiding function"@en , "função de guiar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001014 ;
     copi:COPI_0001072 "Function/Channel/Guide" ;
     skos:altLabel "direct"@en , "shift"@en , "steer"@en , "straighten"@en , "switch"@en ;
@@ -693,7 +693,7 @@ copi:COPI_0001026 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001026 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "switch"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001027 a owl:Class ;
-    rdfs:label "coupling function"@en , "função de acoplamento"@pt-br ;
+    rdfs:label "coupling function"@en , "função de acoplar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001015 ;
     copi:COPI_0001072 "Function/Connect/Couple" ;
     skos:altLabel "associate"@en , "connect"@en ;
@@ -720,7 +720,7 @@ copi:COPI_0001027 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001027 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "connect"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001028 a owl:Class ;
-    rdfs:label "mixing function"@en , "função de mistura"@pt-br ;
+    rdfs:label "mixing function"@en , "função de misturar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001015 ;
     copi:COPI_0001072 "Function/Connect/Mix" ;
     skos:altLabel "add"@en , "blend"@en , "coalesce"@en , "combine"@en , "pack"@en ;
@@ -750,7 +750,7 @@ copi:COPI_0001028 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001028 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "pack"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001029 a owl:Class ;
-    rdfs:label "actuating function"@en , "função de atuação"@pt-br ;
+    rdfs:label "actuating function"@en , "função de atuar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001016 ;
     copi:COPI_0001072 "Function/Control magnitude/Actuate" ;
     skos:altLabel "enable"@en , "initiate"@en , "start"@en , "turn-on"@en ;
@@ -779,7 +779,7 @@ copi:COPI_0001029 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001029 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "turn-on"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001030 a owl:Class ;
-    rdfs:label "regulating function"@en , "função de regulação"@pt-br ;
+    rdfs:label "regulating function"@en , "função de regular"@pt-br ;
     rdfs:subClassOf copi:COPI_0001016 ;
     copi:COPI_0001072 "Function/Control magnitude/Regulate" ;
     skos:altLabel "control"@en , "equalize"@en , "limit"@en , "maintain"@en ;
@@ -808,7 +808,7 @@ copi:COPI_0001030 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001030 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "maintain"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001031 a owl:Class ;
-    rdfs:label "changing function"@en , "função de mudança"@pt-br ;
+    rdfs:label "changing function"@en , "função de mudar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001016 ;
     copi:COPI_0001072 "Function/Control magnitude/Change" ;
     skos:altLabel "adjust"@en , "modulate"@en , "clear"@en , "demodulate"@en , "invert"@en , "normalize"@en , "rectify"@en , "reset"@en , "scale"@en , "vary"@en , "modify"@en ;
@@ -844,7 +844,7 @@ copi:COPI_0001031 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001031 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "modify"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001032 a owl:Class ;
-    rdfs:label "stopping function"@en , "função de interrupção"@pt-br ;
+    rdfs:label "stopping function"@en , "função de interromper"@pt-br ;
     rdfs:subClassOf copi:COPI_0001016 ;
     copi:COPI_0001072 "Function/Control magnitude/Stop" ;
     skos:altLabel "end"@en , "halt"@en , "pause"@en , "interrupt"@en , "restrain"@en ;
@@ -874,7 +874,7 @@ copi:COPI_0001032 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001032 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "restrain"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001033 a owl:Class ;
-    rdfs:label "storing function"@en , "função de armazenamento"@pt-br ;
+    rdfs:label "storing function"@en , "função de armazenar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001018 ;
     copi:COPI_0001072 "Function/Provision/Store" ;
     skos:altLabel "accumulate"@en ;
@@ -900,7 +900,7 @@ copi:COPI_0001033 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001033 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "accumulate"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001034 a owl:Class ;
-    rdfs:label "supplying function"@en , "função de suprimento"@pt-br ;
+    rdfs:label "supplying function"@en , "função de suprir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001018 ;
     copi:COPI_0001072 "Function/Provision/Supply" ;
     skos:altLabel "provide"@en , "replenish"@en , "retrieve"@en ;
@@ -928,7 +928,7 @@ copi:COPI_0001034 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001034 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "retrieve"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001035 a owl:Class ;
-    rdfs:label "sensing function"@en , "função de sensoriamento"@pt-br ;
+    rdfs:label "sensing function"@en , "função de sensoriar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001019 ;
     copi:COPI_0001072 "Function/Signal/Sense" ;
     skos:altLabel "feel"@en , "determine"@en ;
@@ -955,7 +955,7 @@ copi:COPI_0001035 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001035 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "determine"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001036 a owl:Class ;
-    rdfs:label "indicating function"@en , "função de indicação"@pt-br ;
+    rdfs:label "indicating function"@en , "função de indicar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001019 ;
     copi:COPI_0001072 "Function/Signal/Indicate" ;
     skos:altLabel "announce"@en , "show"@en , "denote"@en , "record"@en , "register"@en ;
@@ -985,7 +985,7 @@ copi:COPI_0001036 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001036 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "register"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001037 a owl:Class ;
-    rdfs:label "processing function"@en , "função de processamento de sinal"@pt-br ;
+    rdfs:label "processing function"@en , "função de processar sinal"@pt-br ;
     rdfs:subClassOf copi:COPI_0001019 ;
     copi:COPI_0001072 "Function/Signal/Process" ;
     skos:altLabel "compare"@en , "calculate"@en , "check"@en ;
@@ -1013,7 +1013,7 @@ copi:COPI_0001037 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001037 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "check"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001038 a owl:Class ;
-    rdfs:label "stabilizing function"@en , "função de estabilização"@pt-br ;
+    rdfs:label "stabilizing function"@en , "função de estabilizar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001020 ;
     copi:COPI_0001072 "Function/Support/Stabilize" ;
     skos:altLabel "steady"@en ;
@@ -1039,7 +1039,7 @@ copi:COPI_0001038 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001038 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "steady"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001039 a owl:Class ;
-    rdfs:label "securing function"@en , "função de fixação"@pt-br ;
+    rdfs:label "securing function"@en , "função de fixar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001020 ;
     copi:COPI_0001072 "Function/Support/Secure" ;
     skos:altLabel "constrain"@en , "hold"@en , "place"@en , "fix"@en ;
@@ -1068,7 +1068,7 @@ copi:COPI_0001039 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001039 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "fix"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001040 a owl:Class ;
-    rdfs:label "positioning function"@en , "função de posicionamento"@pt-br ;
+    rdfs:label "positioning function"@en , "função de posicionar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001020 ;
     copi:COPI_0001072 "Function/Support/Position" ;
     skos:altLabel "align"@en , "locate"@en , "orient"@en ;
@@ -2465,7 +2465,7 @@ copi:COPI_0001072 a owl:AnnotationProperty ;
     rdfs:isDefinedBy copi:copi-core .
 
 copi:COPI_0001073 a owl:Class ;
-    rdfs:label "dividing function"@en , "função de divisão"@pt-br ;
+    rdfs:label "dividing function"@en , "função de dividir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001021 ;
     copi:COPI_0001072 "Function/Branch/Separate/Divide" ;
     skos:altLabel "detach"@en , "isolate"@en , "release"@en , "sort"@en , "split"@en , "disconnect"@en , "subtract"@en ;
@@ -2497,7 +2497,7 @@ copi:COPI_0001073 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001073 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "subtract"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001074 a owl:Class ;
-    rdfs:label "extracting function"@en , "função de extração"@pt-br ;
+    rdfs:label "extracting function"@en , "função de extrair"@pt-br ;
     rdfs:subClassOf copi:COPI_0001021 ;
     copi:COPI_0001072 "Function/Branch/Separate/Extract" ;
     skos:altLabel "refine"@en , "filter"@en , "purify"@en , "percolate"@en , "strain"@en , "clear"@en ;
@@ -2528,7 +2528,7 @@ copi:COPI_0001074 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001074 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "clear"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001075 a owl:Class ;
-    rdfs:label "removing function"@en , "função de remoção"@pt-br ;
+    rdfs:label "removing function"@en , "função de remover"@pt-br ;
     rdfs:subClassOf copi:COPI_0001021 ;
     copi:COPI_0001072 "Function/Branch/Separate/Remove" ;
     skos:altLabel "cut"@en , "drill"@en , "lathe"@en , "polish"@en , "sand"@en ;
@@ -2558,7 +2558,7 @@ copi:COPI_0001075 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001075 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "sand"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001076 a owl:Class ;
-    rdfs:label "transporting function"@en , "função de transporte"@pt-br ;
+    rdfs:label "transporting function"@en , "função de transportar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001025 ;
     copi:COPI_0001072 "Function/Channel/Transfer/Transport" ;
     skos:altLabel "advance"@en , "lift"@en , "move"@en ;
@@ -2586,7 +2586,7 @@ copi:COPI_0001076 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001076 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "move"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001077 a owl:Class ;
-    rdfs:label "transmitting function"@en , "função de transmissão"@pt-br ;
+    rdfs:label "transmitting function"@en , "função de transmitir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001025 ;
     copi:COPI_0001072 "Function/Channel/Transfer/Transmit" ;
     skos:altLabel "conduct"@en , "convey"@en ;
@@ -2613,7 +2613,7 @@ copi:COPI_0001077 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001077 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "convey"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001078 a owl:Class ;
-    rdfs:label "translating function"@en , "função de translação"@pt-br ;
+    rdfs:label "translating function"@en , "função de transladar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001026 ;
     copi:COPI_0001072 "Function/Channel/Guide/Translate" ;
     skos:altLabel "move"@en , "relocate"@en ;
@@ -2640,7 +2640,7 @@ copi:COPI_0001078 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001078 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "relocate"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001079 a owl:Class ;
-    rdfs:label "rotating function"@en , "função de rotação"@pt-br ;
+    rdfs:label "rotating function"@en , "função de rotacionar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001026 ;
     copi:COPI_0001072 "Function/Channel/Guide/Rotate" ;
     skos:altLabel "spin"@en , "turn"@en ;
@@ -2667,7 +2667,7 @@ copi:COPI_0001079 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001079 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "turn"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001080 a owl:Class ;
-    rdfs:label "allowing degree of freedom function"@en , "função de permissão de grau de liberdade"@pt-br ;
+    rdfs:label "allowing degree of freedom function"@en , "função de permitir grau de liberdade"@pt-br ;
     rdfs:subClassOf copi:COPI_0001026 ;
     copi:COPI_0001072 "Function/Channel/Guide/Allow DOF" ;
     skos:altLabel "constrain"@en , "unfasten"@en , "unlock"@en ;
@@ -2695,7 +2695,7 @@ copi:COPI_0001080 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001080 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "unlock"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001081 a owl:Class ;
-    rdfs:label "joining function"@en , "função de união"@pt-br ;
+    rdfs:label "joining function"@en , "função de unir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001027 ;
     copi:COPI_0001072 "Function/Connect/Couple/Join" ;
     skos:altLabel "assemble"@en , "fasten"@en ;
@@ -2722,7 +2722,7 @@ copi:COPI_0001081 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001081 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "fasten"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001082 a owl:Class ;
-    rdfs:label "linking function"@en , "função de ligação"@pt-br ;
+    rdfs:label "linking function"@en , "função de ligar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001027 ;
     copi:COPI_0001072 "Function/Connect/Couple/Link" ;
     skos:altLabel "attach"@en ;
@@ -2748,7 +2748,7 @@ copi:COPI_0001082 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001082 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "attach"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001083 a owl:Class ;
-    rdfs:label "increasing function"@en , "função de aumento"@pt-br ;
+    rdfs:label "increasing function"@en , "função de aumentar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001030 ;
     copi:COPI_0001072 "Function/Control magnitude/Regulate/Increase" ;
     skos:altLabel "allow"@en , "open"@en ;
@@ -2775,7 +2775,7 @@ copi:COPI_0001083 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001083 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "open"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001084 a owl:Class ;
-    rdfs:label "decreasing function"@en , "função de diminuição"@pt-br ;
+    rdfs:label "decreasing function"@en , "função de diminuir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001030 ;
     copi:COPI_0001072 "Function/Control magnitude/Regulate/Decrease" ;
     skos:altLabel "close"@en , "delay"@en , "interrupt"@en ;
@@ -2803,7 +2803,7 @@ copi:COPI_0001084 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001084 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "interrupt"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001085 a owl:Class ;
-    rdfs:label "incrementing function"@en , "função de incremento"@pt-br ;
+    rdfs:label "incrementing function"@en , "função de incrementar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001031 ;
     copi:COPI_0001072 "Function/Control magnitude/Change/Increment" ;
     skos:altLabel "amplify"@en , "enhance"@en , "magnify"@en , "multiply"@en ;
@@ -2832,7 +2832,7 @@ copi:COPI_0001085 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001085 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "multiply"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001086 a owl:Class ;
-    rdfs:label "decrementing function"@en , "função de decremento"@pt-br ;
+    rdfs:label "decrementing function"@en , "função de decrementar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001031 ;
     copi:COPI_0001072 "Function/Control magnitude/Change/Decrement" ;
     skos:altLabel "attenuate"@en , "dampen"@en , "reduce"@en ;
@@ -2860,7 +2860,7 @@ copi:COPI_0001086 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001086 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "reduce"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001087 a owl:Class ;
-    rdfs:label "shaping function"@en , "função de conformação"@pt-br ;
+    rdfs:label "shaping function"@en , "função de conformar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001031 ;
     copi:COPI_0001072 "Function/Control magnitude/Change/Shape" ;
     skos:altLabel "compact"@en , "compress"@en , "crush"@en , "pierce"@en , "deform"@en , "form"@en ;
@@ -2891,7 +2891,7 @@ copi:COPI_0001087 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001087 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "form"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001088 a owl:Class ;
-    rdfs:label "conditioning function"@en , "função de condicionamento"@pt-br ;
+    rdfs:label "conditioning function"@en , "função de condicionar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001031 ;
     copi:COPI_0001072 "Function/Control magnitude/Change/Condition" ;
     skos:altLabel "prepare"@en , "adapt"@en , "treat"@en ;
@@ -2919,7 +2919,7 @@ copi:COPI_0001088 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001088 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "treat"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001089 a owl:Class ;
-    rdfs:label "preventing function"@en , "função de impedimento"@pt-br ;
+    rdfs:label "preventing function"@en , "função de impedir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001032 ;
     copi:COPI_0001072 "Function/Control magnitude/Stop/Prevent" ;
     skos:altLabel "disable"@en , "turn-off"@en ;
@@ -2946,7 +2946,7 @@ copi:COPI_0001089 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001089 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "turn-off"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001090 a owl:Class ;
-    rdfs:label "inhibiting function"@en , "função de inibição"@pt-br ;
+    rdfs:label "inhibiting function"@en , "função de inibir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001032 ;
     copi:COPI_0001072 "Function/Control magnitude/Stop/Inhibit" ;
     skos:altLabel "shield"@en , "insulate"@en , "protect"@en , "resist"@en ;
@@ -2975,7 +2975,7 @@ copi:COPI_0001090 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001090 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "resist"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001091 a owl:Class ;
-    rdfs:label "containing function"@en , "função de contenção"@pt-br ;
+    rdfs:label "containing function"@en , "função de conter"@pt-br ;
     rdfs:subClassOf copi:COPI_0001033 ;
     copi:COPI_0001072 "Function/Provision/Store/Contain" ;
     skos:altLabel "capture"@en , "enclose"@en ;
@@ -3002,7 +3002,7 @@ copi:COPI_0001091 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001091 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "enclose"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001092 a owl:Class ;
-    rdfs:label "collecting function"@en , "função de coleta"@pt-br ;
+    rdfs:label "collecting function"@en , "função de coletar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001033 ;
     copi:COPI_0001072 "Function/Provision/Store/Collect" ;
     skos:altLabel "absorb"@en , "consume"@en , "fill"@en , "reserve"@en ;
@@ -3031,7 +3031,7 @@ copi:COPI_0001092 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001092 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "reserve"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001093 a owl:Class ;
-    rdfs:label "detecting function"@en , "função de detecção"@pt-br ;
+    rdfs:label "detecting function"@en , "função de detectar"@pt-br ;
     rdfs:subClassOf copi:COPI_0001035 ;
     copi:COPI_0001072 "Function/Signal/Sense/Detect" ;
     skos:altLabel "discern"@en , "perceive"@en , "recognize"@en ;
@@ -3059,7 +3059,7 @@ copi:COPI_0001093 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001093 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "recognize"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001094 a owl:Class ;
-    rdfs:label "measuring function"@en , "função de medição"@pt-br ;
+    rdfs:label "measuring function"@en , "função de medir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001035 ;
     copi:COPI_0001072 "Function/Signal/Sense/Measure" ;
     skos:altLabel "identify"@en , "locate"@en ;
@@ -3086,7 +3086,7 @@ copi:COPI_0001094 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001094 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "locate"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001095 a owl:Class ;
-    rdfs:label "tracking function"@en , "função de rastreamento"@pt-br ;
+    rdfs:label "tracking function"@en , "função de rastrear"@pt-br ;
     rdfs:subClassOf copi:COPI_0001036 ;
     copi:COPI_0001072 "Function/Signal/Indicate/Track" ;
     skos:altLabel "mark"@en , "time"@en ;
@@ -3113,7 +3113,7 @@ copi:COPI_0001095 a owl:Class ;
 [] a owl:Axiom ; owl:annotatedSource copi:COPI_0001095 ; owl:annotatedProperty skos:altLabel ; owl:annotatedTarget "time"@en ; dcterms:source "Hirtz et al. (2002), NIST Technical Note 1447, Table 5, column Correspondents" .
 
 copi:COPI_0001096 a owl:Class ;
-    rdfs:label "displaying function"@en , "função de exibição"@pt-br ;
+    rdfs:label "displaying function"@en , "função de exibir"@pt-br ;
     rdfs:subClassOf copi:COPI_0001036 ;
     copi:COPI_0001072 "Function/Signal/Indicate/Display" ;
     skos:altLabel "emit"@en , "expose"@en , "select"@en ;

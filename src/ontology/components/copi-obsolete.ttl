@@ -18,918 +18,1395 @@ oboInOwl:consider a owl:AnnotationProperty ;
     rdfs:label "consider"@en .
 
 copi:COPI_0000069 a owl:Class ;
-    rdfs:label "gas absorption function (deprecated)"@en ;
+    rdfs:label "gas absorption function (deprecated)"@en,
+        "função de absorção de gás (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001092 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'collecting function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "gas absorption function"@en,
+        "função de absorção de gás"@pt-br .
 
 copi:COPI_0000163 a owl:Class ;
-    rdfs:label "flow restriction function (deprecated)"@en ;
+    rdfs:label "flow restriction function (deprecated)"@en,
+        "função de restrição de fluxo (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001016 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'magnitude control function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "flow restriction function"@en,
+        "função de restrição de fluxo"@pt-br .
 
 copi:COPI_0000165 a owl:Class ;
-    rdfs:label "emergency shut down function (deprecated)"@en ;
+    rdfs:label "emergency shut down function (deprecated)"@en,
+        "função de parada de emergência (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001030 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'regulating function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "emergency shut down function"@en,
+        "função de parada de emergência"@pt-br .
 
 copi:COPI_0000168 a owl:Class ;
-    rdfs:label "safety venting function (deprecated)"@en ;
+    rdfs:label "safety venting function (deprecated)"@en,
+        "função de ventilação de segurança (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000169 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'pressure relief function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "safety venting function"@en,
+        "função de ventilação de segurança"@pt-br .
 
 copi:COPI_0000170 a owl:Class ;
-    rdfs:label "subsurface safety function (deprecated)"@en ;
+    rdfs:label "subsurface safety function (deprecated)"@en,
+        "função de segurança subsuperficial (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001016 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'magnitude control function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "subsurface safety function"@en,
+        "função de segurança subsuperficial"@pt-br .
 
 copi:COPI_0000172 a owl:Class ;
-    rdfs:label "level indication function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "level indication function (deprecated)"@en,
+        "função de indicação de nível (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: LevelDisplayingFunction ×1; LiquidLevelViewingFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "level indication function"@en,
+        "função de indicação de nível"@pt-br .
 
 copi:COPI_0000176 a owl:Class ;
-    rdfs:label "level detection function (deprecated)"@en ;
+    rdfs:label "level detection function (deprecated)"@en,
+        "função de detecção de nível (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001495 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'variable to signal conversion function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "level detection function"@en,
+        "função de detecção de nível"@pt-br .
 
 copi:COPI_0000183 a owl:Class ;
-    rdfs:label "position limit detection function (deprecated)"@en ;
+    rdfs:label "position limit detection function (deprecated)"@en,
+        "função de detecção de limite de posição (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001325 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'object travel prevention function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "position limit detection function"@en,
+        "função de detecção de limite de posição"@pt-br .
 
 copi:COPI_0000189 a owl:Class ;
-    rdfs:label "vibration transmission function (deprecated)"@en ;
+    rdfs:label "vibration transmission function (deprecated)"@en,
+        "função de transmissão de vibração (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001077 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'transmitting function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "vibration transmission function"@en,
+        "função de transmissão de vibração"@pt-br .
 
 copi:COPI_0000191 a owl:Class ;
-    rdfs:label "gas movement function (deprecated)"@en ;
+    rdfs:label "gas movement function (deprecated)"@en,
+        "função de movimentação de gás (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001229 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'gas delivery and exhaust function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "gas movement function"@en,
+        "função de movimentação de gás"@pt-br .
 
 copi:COPI_0000192 a owl:Class ;
-    rdfs:label "power transmission function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "power transmission function (deprecated)"@en,
+        "função de transmissão de potência (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: TransmittingFunction ×3; RotationalPowerTransmissionFunction ×1; RotationalMotionTransmissionFunction ×1; MechanicalEnergyImportFunction ×1; MechanicalEnergyExportFunction ×1; SupportFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "power transmission function"@en,
+        "função de transmissão de potência"@pt-br .
 
 copi:COPI_0000194 a owl:Class ;
-    rdfs:label "filtration function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "filtration function (deprecated)"@en,
+        "função de filtração (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: SolidsRemovalFunction ×3; ParticleCollectingFunction ×1; CompressionSeparationFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "filtration function"@en,
+        "função de filtração"@pt-br .
 
 copi:COPI_0000195 a owl:Class ;
-    rdfs:label "separation function (deprecated)"@en ;
+    rdfs:label "separation function (deprecated)"@en,
+        "função de separação (termo obsoleto)"@pt-br ;
     dcterms:isReplacedBy copi:COPI_0001021 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'separating function'."@en ;
     owl:deprecated true ;
-    skos:altLabel "função de separação"@pt-br .
+    skos:altLabel "separation function"@en,
+        "função de separação"@pt-br .
 
 copi:COPI_0000196 a owl:Class ;
-    rdfs:label "coalescence function (deprecated)"@en ;
+    rdfs:label "coalescence function (deprecated)"@en,
+        "função de coalescência (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001291 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'liquid liquid separation function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "coalescence function"@en,
+        "função de coalescência"@pt-br .
 
 copi:COPI_0000197 a owl:Class ;
-    rdfs:label "storage function (deprecated)"@en ;
+    rdfs:label "storage function (deprecated)"@en,
+        "função de armazenamento (termo obsoleto)"@pt-br ;
     dcterms:isReplacedBy copi:COPI_0001033 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'storing function'."@en ;
     owl:deprecated true ;
-    skos:altLabel "função de armazenamento"@pt-br .
+    skos:altLabel "storage function"@en,
+        "função de armazenamento"@pt-br .
 
 copi:COPI_0000199 a owl:Class ;
-    rdfs:label "electrical power transformation function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "electrical power transformation function (deprecated)"@en,
+        "função de transformação de energia elétrica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: ElectricalPowerTransmittingFunction ×1; (no function of its own) ×1; MeasurementAndProtectionCircuitSupplyingFunction ×1; ElectricToElectricEnergyConversionFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "electrical power transformation function"@en,
+        "função de transformação de energia elétrica"@pt-br .
 
 copi:COPI_0000201 a owl:Class ;
-    rdfs:label "temperature sensor protection function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "temperature sensor protection function (deprecated)"@en,
+        "função de proteção de sensor de temperatura (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: TemperatureSensingElementReceivingFunction ×1; ThermocoupleHousingFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "temperature sensor protection function"@en,
+        "função de proteção de sensor de temperatura"@pt-br .
 
 copi:COPI_0000381 a owl:Class ;
-    rdfs:label "pressure containment function (deprecated)"@en ;
+    rdfs:label "pressure containment function (deprecated)"@en,
+        "função de contenção de pressão (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001033 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'storing function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "pressure containment function"@en,
+        "função de contenção de pressão"@pt-br .
 
 copi:COPI_0000404 a owl:Class ;
-    rdfs:label "absorption process (deprecated)"@en ;
+    rdfs:label "absorption process (deprecated)"@en,
+        "processo de absorção (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000862 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'collecting process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "absorption process"@en,
+        "processo de absorção"@pt-br .
 
 copi:COPI_0000405 a owl:Class ;
-    rdfs:label "accumulation function (deprecated)"@en ;
+    rdfs:label "accumulation function (deprecated)"@en,
+        "função de acumulação (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001033 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'storing function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "accumulation function"@en,
+        "função de acumulação"@pt-br .
 
 copi:COPI_0000406 a owl:Class ;
-    rdfs:label "accumulation process (deprecated)"@en ;
+    rdfs:label "accumulation process (deprecated)"@en,
+        "processo de acumulação (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001449 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'storing process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "accumulation process"@en,
+        "processo de acumulação"@pt-br .
 
 copi:COPI_0000407 a owl:Class ;
-    rdfs:label "actuation function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
+    rdfs:label "actuation function (deprecated)"@en,
+        "função de atuação (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: KineticEnergyConversionFunction ×5; HydraulicToKineticEnergyConversionFunction ×1; RotaryMotionConversionFunction ×1; ElectricToMechanicalEnergyConversionFunction ×1."@en ;
     owl:deprecated true ;
-    skos:altLabel "função de atuação"@pt-br .
+    skos:altLabel "actuation function"@en,
+        "função de atuação"@pt-br .
 
 copi:COPI_0000408 a owl:Class ;
-    rdfs:label "actuation process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "actuation process (deprecated)"@en,
+        "processo de atuação (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000407 (actuation function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "actuation process"@en,
+        "processo de atuação"@pt-br .
 
 copi:COPI_0000409 a owl:Class ;
-    rdfs:label "agitation function (deprecated)"@en ;
+    rdfs:label "agitation function (deprecated)"@en,
+        "função de agitação (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001028 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'mixing function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "agitation function"@en,
+        "função de agitação"@pt-br .
 
 copi:COPI_0000410 a owl:Class ;
-    rdfs:label "agitation process (deprecated)"@en ;
+    rdfs:label "agitation process (deprecated)"@en,
+        "processo de agitação (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000579 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'mixing process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "agitation process"@en,
+        "processo de agitação"@pt-br .
 
 copi:COPI_0000411 a owl:Class ;
-    rdfs:label "anode function (deprecated)"@en ;
+    rdfs:label "anode function (deprecated)"@en,
+        "função de proteção anódica (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001024 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'exporting function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "anode function"@en,
+        "função de proteção anódica"@pt-br .
 
 copi:COPI_0000412 a owl:Class ;
-    rdfs:label "axial displacement measuring probe (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "axial displacement measuring probe (deprecated)"@en,
+        "sonda axial de deslocamento de medição (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "axial displacement measuring probe"@en,
+        "sonda axial de deslocamento de medição"@pt-br .
 
 copi:COPI_0000416 a owl:Class ;
-    rdfs:label "binary flow control process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "binary flow control process (deprecated)"@en,
+        "processo de controle binário de fluxo (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000162 (binary flow control function) is alive and has 0 processes now."@en ;
+    owl:deprecated true ;
+    skos:altLabel "binary flow control process"@en,
+        "processo de controle binário de fluxo"@pt-br .
 
 copi:COPI_0000417 a owl:Class ;
-    rdfs:label "boiling function (deprecated)"@en ;
+    rdfs:label "boiling function (deprecated)"@en,
+        "função de ebulição (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000190 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'heating function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "boiling function"@en,
+        "função de ebulição"@pt-br .
 
 copi:COPI_0000418 a owl:Class ;
-    rdfs:label "boiling process (deprecated)"@en ;
+    rdfs:label "boiling process (deprecated)"@en,
+        "processo de ebulição (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000548 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'heating process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "boiling process"@en,
+        "processo de ebulição"@pt-br .
 
 copi:COPI_0000419 a owl:Class ;
-    rdfs:label "bottom hole drilling function (deprecated)"@en ;
+    rdfs:label "bottom hole drilling function (deprecated)"@en,
+        "função de perfuração de fundo de poço (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000828 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'bit force supplying function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "bottom hole drilling function"@en,
+        "função de perfuração de fundo de poço"@pt-br .
 
 copi:COPI_0000420 a owl:Class ;
-    rdfs:label "bottom hole drilling process (deprecated)"@en ;
+    rdfs:label "bottom hole drilling process (deprecated)"@en,
+        "processo de perfuração de fundo de poço (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000829 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'bit force supplying process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "bottom hole drilling process"@en,
+        "processo de perfuração de fundo de poço"@pt-br .
 
 copi:COPI_0000421 a owl:Class ;
     rdfs:label "braided conductor (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
     owl:deprecated true .
 
 copi:COPI_0000424 a owl:Class ;
-    rdfs:label "branch port (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "branch port (deprecated)"@en,
+        "bocal de ramal (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "branch port"@en,
+        "bocal de ramal"@pt-br .
 
 copi:COPI_0000427 a owl:Class ;
-    rdfs:label "cathodic protection function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "cathodic protection function (deprecated)"@en,
+        "função de proteção catódica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: (no function of its own) ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "cathodic protection function"@en,
+        "função de proteção catódica"@pt-br .
 
 copi:COPI_0000428 a owl:Class ;
-    rdfs:label "cathodic protection process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "cathodic protection process (deprecated)"@en,
+        "processo de proteção catódica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000427 (cathodic protection function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "cathodic protection process"@en,
+        "processo de proteção catódica"@pt-br .
 
 copi:COPI_0000431 a owl:Class ;
-    rdfs:label "chromatographic analysis process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "chromatographic analysis process (deprecated)"@en,
+        "processo de análise cromatográfica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000430 (chromatographic analysis function) is alive and has 0 processes now."@en ;
+    owl:deprecated true ;
+    skos:altLabel "chromatographic analysis process"@en,
+        "processo de análise cromatográfica"@pt-br .
 
 copi:COPI_0000432 a owl:Class ;
-    rdfs:label "coalescence process (deprecated)"@en ;
+    rdfs:label "coalescence process (deprecated)"@en,
+        "processo de coalescência (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001292 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'liquid liquid separation process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "coalescence process"@en,
+        "processo de coalescência"@pt-br .
 
 copi:COPI_0000443 a owl:Class ;
-    rdfs:label "containment process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "containment process (deprecated)"@en,
+        "processo de contenção (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. No function of the release is realized in it."@en ;
+    owl:deprecated true ;
+    skos:altLabel "containment process"@en,
+        "processo de contenção"@pt-br .
 
 copi:COPI_0000446 a owl:Class ;
-    rdfs:label "control indicator (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "control indicator (deprecated)"@en,
+        "indicador de controle (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "control indicator"@en,
+        "indicador de controle"@pt-br .
 
 copi:COPI_0000449 a owl:Class ;
-    rdfs:label "cooling process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "cooling process (deprecated)"@en,
+        "processo de resfriamento (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000448 (cooling function) is alive and has 0 processes now."@en ;
+    owl:deprecated true ;
+    skos:altLabel "cooling process"@en,
+        "processo de resfriamento"@pt-br .
 
 copi:COPI_0000451 a owl:Class ;
-    rdfs:label "damping function (deprecated)"@en ;
+    rdfs:label "damping function (deprecated)"@en,
+        "função de amortecimento (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001086 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'decrementing function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "damping function"@en,
+        "função de amortecimento"@pt-br .
 
 copi:COPI_0000452 a owl:Class ;
-    rdfs:label "damping process (deprecated)"@en ;
+    rdfs:label "damping process (deprecated)"@en,
+        "processo de amortecimento (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000895 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'decrementing process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "damping process"@en,
+        "processo de amortecimento"@pt-br .
 
 copi:COPI_0000455 a owl:Class ;
-    rdfs:label "degassing function (deprecated)"@en ;
+    rdfs:label "degassing function (deprecated)"@en,
+        "função de degaseificação (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001237 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'gas removal function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "degassing function"@en,
+        "função de degaseificação"@pt-br .
 
 copi:COPI_0000456 a owl:Class ;
-    rdfs:label "degassing process (deprecated)"@en ;
+    rdfs:label "degassing process (deprecated)"@en,
+        "processo de degaseificação (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001238 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'gas removal process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "degassing process"@en,
+        "processo de degaseificação"@pt-br .
 
 copi:COPI_0000465 a owl:Class ;
-    rdfs:label "detection function (deprecated)"@en ;
+    rdfs:label "detection function (deprecated)"@en,
+        "função de detecção (termo obsoleto)"@pt-br ;
     dcterms:isReplacedBy copi:COPI_0001093 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'detecting function'."@en ;
     owl:deprecated true ;
-    skos:altLabel "função de detecção"@pt-br .
+    skos:altLabel "detection function"@en,
+        "função de detecção"@pt-br .
 
 copi:COPI_0000466 a owl:Class ;
-    rdfs:label "detection process (deprecated)"@en ;
+    rdfs:label "detection process (deprecated)"@en,
+        "processo de detecção (termo obsoleto)"@pt-br ;
     dcterms:isReplacedBy copi:COPI_0000897 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'detecting process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "detection process"@en,
+        "processo de detecção"@pt-br .
 
 copi:COPI_0000471 a owl:Class ;
-    rdfs:label "differential pressure switching function (deprecated)"@en ;
+    rdfs:label "differential pressure switching function (deprecated)"@en,
+        "função de chaveamento por pressão diferencial (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001094 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'measuring function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "differential pressure switching function"@en,
+        "função de chaveamento por pressão diferencial"@pt-br .
 
 copi:COPI_0000472 a owl:Class ;
-    rdfs:label "differential pressure switching process (deprecated)"@en ;
+    rdfs:label "differential pressure switching process (deprecated)"@en,
+        "processo de chaveamento por pressão diferencial (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001305 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'measuring process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "differential pressure switching process"@en,
+        "processo de chaveamento por pressão diferencial"@pt-br .
 
 copi:COPI_0000473 a owl:Class ;
-    rdfs:label "discharge port (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
+    rdfs:label "discharge port (deprecated)"@en,
+        "bocal de descarga (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
     owl:deprecated true ;
-    skos:altLabel "bocal de descarga"@pt-br .
+    skos:altLabel "discharge port"@en,
+        "bocal de descarga"@pt-br .
 
 copi:COPI_0000476 a owl:Class ;
-    rdfs:label "diverging channel (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "diverging channel (deprecated)"@en,
+        "canal divergente (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "diverging channel"@en,
+        "canal divergente"@pt-br .
 
 copi:COPI_0000481 a owl:Class ;
-    rdfs:label "drilling fluid conduction function (deprecated)"@en ;
+    rdfs:label "drilling fluid conduction function (deprecated)"@en,
+        "função de condução de fluido de perfuração (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000927 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'drilling fluid return channelling function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "drilling fluid conduction function"@en,
+        "função de condução de fluido de perfuração"@pt-br .
 
 copi:COPI_0000482 a owl:Class ;
-    rdfs:label "drilling fluid conduction process (deprecated)"@en ;
+    rdfs:label "drilling fluid conduction process (deprecated)"@en,
+        "processo de condução de fluido de perfuração (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000928 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'drilling fluid return channelling process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "drilling fluid conduction process"@en,
+        "processo de condução de fluido de perfuração"@pt-br .
 
 copi:COPI_0000483 a owl:Class ;
-    rdfs:label "drilling tool (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "drilling tool (deprecated)"@en,
+        "ferramenta de perfuração (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "drilling tool"@en,
+        "ferramenta de perfuração"@pt-br .
 
 copi:COPI_0000490 a owl:Class ;
-    rdfs:label "electrical circuit control function (deprecated)"@en ;
+    rdfs:label "electrical circuit control function (deprecated)"@en,
+        "função de controle de circuito elétrico (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000853 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'circuit connecting function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "electrical circuit control function"@en,
+        "função de controle de circuito elétrico"@pt-br .
 
 copi:COPI_0000491 a owl:Class ;
-    rdfs:label "electrical circuit control process (deprecated)"@en ;
+    rdfs:label "electrical circuit control process (deprecated)"@en,
+        "processo de controle de circuito elétrico (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000854 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'circuit connecting process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "electrical circuit control process"@en,
+        "processo de controle de circuito elétrico"@pt-br .
 
 copi:COPI_0000492 a owl:Class ;
-    rdfs:label "electrical conduction function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "electrical conduction function (deprecated)"@en,
+        "função de condução elétrica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: (term not in the export) ×1; TransmittingFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "electrical conduction function"@en,
+        "função de condução elétrica"@pt-br .
 
 copi:COPI_0000493 a owl:Class ;
-    rdfs:label "electrical conduction process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "electrical conduction process (deprecated)"@en,
+        "processo de condução elétrica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000492 (electrical conduction function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "electrical conduction process"@en,
+        "processo de condução elétrica"@pt-br .
 
 copi:COPI_0000497 a owl:Class ;
-    rdfs:label "electrical power transformation process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "electrical power transformation process (deprecated)"@en,
+        "processo de transformação de energia elétrica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000199 (electrical power transformation function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "electrical power transformation process"@en,
+        "processo de transformação de energia elétrica"@pt-br .
 
 copi:COPI_0000498 a owl:Class ;
-    rdfs:label "electrochemical oxidation process (deprecated)"@en ;
+    rdfs:label "electrochemical oxidation process (deprecated)"@en,
+        "processo de oxidação eletroquímica (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000986 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'exporting process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "electrochemical oxidation process"@en,
+        "processo de oxidação eletroquímica"@pt-br .
 
 copi:COPI_0000499 a owl:Class ;
-    rdfs:label "emergency shut down process (deprecated)"@en ;
+    rdfs:label "emergency shut down process (deprecated)"@en,
+        "processo de parada de emergência (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001404 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'regulating process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "emergency shut down process"@en,
+        "processo de parada de emergência"@pt-br .
 
 copi:COPI_0000501 a owl:Class ;
-    rdfs:label "enclosure process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "enclosure process (deprecated)"@en,
+        "processo de proteção e invólucro (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000500 (enclosure function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "enclosure process"@en,
+        "processo de proteção e invólucro"@pt-br .
 
 copi:COPI_0000502 a owl:Class ;
-    rdfs:label "energy diffusion function (deprecated)"@en ;
+    rdfs:label "energy diffusion function (deprecated)"@en,
+        "função de difusão de energia (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001277 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'kinetic to pressure energy conversion function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "energy diffusion function"@en,
+        "função de difusão de energia"@pt-br .
 
 copi:COPI_0000503 a owl:Class ;
-    rdfs:label "energy diffusion process (deprecated)"@en ;
+    rdfs:label "energy diffusion process (deprecated)"@en,
+        "processo de difusão de energia (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001278 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'kinetic to pressure energy conversion process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "energy diffusion process"@en,
+        "processo de difusão de energia"@pt-br .
 
 copi:COPI_0000508 a owl:Class ;
-    rdfs:label "equipment support function (deprecated)"@en ;
+    rdfs:label "equipment support function (deprecated)"@en,
+        "função de suporte de equipamento (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001020 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'support function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "equipment support function"@en,
+        "função de suporte de equipamento"@pt-br .
 
 copi:COPI_0000509 a owl:Class ;
-    rdfs:label "equipment support process (deprecated)"@en ;
+    rdfs:label "equipment support process (deprecated)"@en,
+        "processo de suporte de equipamento (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001454 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'support process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "equipment support process"@en,
+        "processo de suporte de equipamento"@pt-br .
 
 copi:COPI_0000510 a owl:Class ;
-    rdfs:label "filtration process (deprecated)"@en ;
+    rdfs:label "filtration process (deprecated)"@en,
+        "processo de filtração (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001425 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'separating process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "filtration process"@en,
+        "processo de filtração"@pt-br .
 
 copi:COPI_0000511 a owl:Class ;
-    rdfs:label "fired heating function (deprecated)"@en ;
+    rdfs:label "fired heating function (deprecated)"@en,
+        "função de aquecimento a combustão (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000433 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'combustion function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "fired heating function"@en,
+        "função de aquecimento a combustão"@pt-br .
 
 copi:COPI_0000512 a owl:Class ;
-    rdfs:label "fired heating process (deprecated)"@en ;
+    rdfs:label "fired heating process (deprecated)"@en,
+        "processo de aquecimento a combustão (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000434 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'combustion process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "fired heating process"@en,
+        "processo de aquecimento a combustão"@pt-br .
 
 copi:COPI_0000519 a owl:Class ;
-    rdfs:label "flexible diaphragm (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "flexible diaphragm (deprecated)"@en,
+        "diafragma flexível (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "flexible diaphragm"@en,
+        "diafragma flexível"@pt-br .
 
 copi:COPI_0000520 a owl:Class ;
-    rdfs:label "flow control process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "flow control process (deprecated)"@en,
+        "processo de controle de fluxo (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. No function of the release is realized in it."@en ;
+    owl:deprecated true ;
+    skos:altLabel "flow control process"@en,
+        "processo de controle de fluxo"@pt-br .
 
 copi:COPI_0000523 a owl:Class ;
-    rdfs:label "flow modification function (deprecated)"@en ;
+    rdfs:label "flow modification function (deprecated)"@en,
+        "função de modificação de fluxo (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001031 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'changing function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "flow modification function"@en,
+        "função de modificação de fluxo"@pt-br .
 
 copi:COPI_0000524 a owl:Class ;
-    rdfs:label "flow modification process (deprecated)"@en ;
+    rdfs:label "flow modification process (deprecated)"@en,
+        "processo de modificação de fluxo (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000851 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'changing process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "flow modification process"@en,
+        "processo de modificação de fluxo"@pt-br .
 
 copi:COPI_0000525 a owl:Class ;
-    rdfs:label "flow restriction process (deprecated)"@en ;
+    rdfs:label "flow restriction process (deprecated)"@en,
+        "processo de restrição de fluxo (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001299 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'magnitude control process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "flow restriction process"@en,
+        "processo de restrição de fluxo"@pt-br .
 
 copi:COPI_0000531 a owl:Class ;
-    rdfs:label "fluid direction function (deprecated)"@en ;
+    rdfs:label "fluid direction function (deprecated)"@en,
+        "função de direcionamento de fluido (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001026 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'guiding function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "fluid direction function"@en,
+        "função de direcionamento de fluido"@pt-br .
 
 copi:COPI_0000532 a owl:Class ;
-    rdfs:label "fluid direction process (deprecated)"@en ;
+    rdfs:label "fluid direction process (deprecated)"@en,
+        "processo de direcionamento de fluido (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001243 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'guiding process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "fluid direction process"@en,
+        "processo de direcionamento de fluido"@pt-br .
 
 copi:COPI_0000538 a owl:Class ;
-    rdfs:label "fluid transport process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "fluid transport process (deprecated)"@en,
+        "processo de transporte de fluido (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000537 (fluid transport function) is alive and has 0 processes now."@en ;
+    owl:deprecated true ;
+    skos:altLabel "fluid transport process"@en,
+        "processo de transporte de fluido"@pt-br .
 
 copi:COPI_0000543 a owl:Class ;
-    rdfs:label "gas detection function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "gas detection function (deprecated)"@en,
+        "função de detecção de gás (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: GasDetectingFunction ×1; GasConcentrationSensingFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "gas detection function"@en,
+        "função de detecção de gás"@pt-br .
 
 copi:COPI_0000544 a owl:Class ;
-    rdfs:label "gas detection process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "gas detection process (deprecated)"@en,
+        "processo de detecção de gás (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000543 (gas detection function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "gas detection process"@en,
+        "processo de detecção de gás"@pt-br .
 
 copi:COPI_0000545 a owl:Class ;
-    rdfs:label "gas movement process (deprecated)"@en ;
+    rdfs:label "gas movement process (deprecated)"@en,
+        "processo de movimentação de gás (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001230 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'gas delivery and exhaust process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "gas movement process"@en,
+        "processo de movimentação de gás"@pt-br .
 
 copi:COPI_0000552 a owl:Class ;
-    rdfs:label "indication process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "indication process (deprecated)"@en,
+        "processo de indicação (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. No function of the release is realized in it."@en ;
+    owl:deprecated true ;
+    skos:altLabel "indication process"@en,
+        "processo de indicação"@pt-br .
 
 copi:COPI_0000554 a owl:Class ;
-    rdfs:label "information display function (deprecated)"@en ;
+    rdfs:label "information display function (deprecated)"@en,
+        "função de exibição de informação (termo obsoleto)"@pt-br ;
     dcterms:isReplacedBy copi:COPI_0001096 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'displaying function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "information display function"@en,
+        "função de exibição de informação"@pt-br .
 
 copi:COPI_0000555 a owl:Class ;
-    rdfs:label "information display process (deprecated)"@en ;
+    rdfs:label "information display process (deprecated)"@en,
+        "processo de exibição de informação (termo obsoleto)"@pt-br ;
     dcterms:isReplacedBy copi:COPI_0000918 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'displaying process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "information display process"@en,
+        "processo de exibição de informação"@pt-br .
 
 copi:COPI_0000563 a owl:Class ;
-    rdfs:label "level detection process (deprecated)"@en ;
+    rdfs:label "level detection process (deprecated)"@en,
+        "processo de detecção de nível (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001496 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'variable to signal conversion process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "level detection process"@en,
+        "processo de detecção de nível"@pt-br .
 
 copi:COPI_0000564 a owl:Class ;
-    rdfs:label "level indication process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "level indication process (deprecated)"@en,
+        "processo de indicação de nível (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000172 (level indication function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "level indication process"@en,
+        "processo de indicação de nível"@pt-br .
 
 copi:COPI_0000565 a owl:Class ;
-    rdfs:label "level measurement and transmission process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "level measurement and transmission process (deprecated)"@en,
+        "processo de medição e transmissão de nível (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000187 (level measurement and transmission function) is alive and has 0 processes now."@en ;
+    owl:deprecated true ;
+    skos:altLabel "level measurement and transmission process"@en,
+        "processo de medição e transmissão de nível"@pt-br .
 
 copi:COPI_0000566 a owl:Class ;
-    rdfs:label "level switching function (deprecated)"@en ;
+    rdfs:label "level switching function (deprecated)"@en,
+        "função de chaveamento de nível (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001287 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'liquid level measuring function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "level switching function"@en,
+        "função de chaveamento de nível"@pt-br .
 
 copi:COPI_0000567 a owl:Class ;
-    rdfs:label "level switching process (deprecated)"@en ;
+    rdfs:label "level switching process (deprecated)"@en,
+        "processo de chaveamento de nível (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001288 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'liquid level measuring process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "level switching process"@en,
+        "processo de chaveamento de nível"@pt-br .
 
 copi:COPI_0000569 a owl:Class ;
-    rdfs:label "material processing function (deprecated)"@en ;
+    rdfs:label "material processing function (deprecated)"@en,
+        "função de processamento de material (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001075 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'removing function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "material processing function"@en,
+        "função de processamento de material"@pt-br .
 
 copi:COPI_0000570 a owl:Class ;
-    rdfs:label "material processing process (deprecated)"@en ;
+    rdfs:label "material processing process (deprecated)"@en,
+        "processo de processamento de material (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001406 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'removing process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "material processing process"@en,
+        "processo de processamento de material"@pt-br .
 
 copi:COPI_0000574 a owl:Class ;
-    rdfs:label "mechanical energy generation function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "mechanical energy generation function (deprecated)"@en,
+        "função de geração de energia mecânica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: LinearToRotatingMotionConversionFunction ×2; EnergyToMechanicalForceAndMotionConversionFunction ×1; HydraulicToRotationEnergyConversionFunction ×1; EnergyConversionFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "mechanical energy generation function"@en,
+        "função de geração de energia mecânica"@pt-br .
 
 copi:COPI_0000575 a owl:Class ;
-    rdfs:label "mechanical energy generation process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "mechanical energy generation process (deprecated)"@en,
+        "processo de geração de energia mecânica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000574 (mechanical energy generation function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "mechanical energy generation process"@en,
+        "processo de geração de energia mecânica"@pt-br .
 
 copi:COPI_0000583 a owl:Class ;
-    rdfs:label "moving vane (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "moving vane (deprecated)"@en,
+        "palheta móvel (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "moving vane"@en,
+        "palheta móvel"@pt-br .
 
 copi:COPI_0000584 a owl:Class ;
-    rdfs:label "multi service transmission function (deprecated)"@en ;
+    rdfs:label "multi service transmission function (deprecated)"@en,
+        "função de transmissão de múltiplos serviços (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001487 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'umbilical service function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "multi service transmission function"@en,
+        "função de transmissão de múltiplos serviços"@pt-br .
 
 copi:COPI_0000585 a owl:Class ;
-    rdfs:label "multi service transmission process (deprecated)"@en ;
+    rdfs:label "multi service transmission process (deprecated)"@en,
+        "processo de transmissão de múltiplos serviços (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001488 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'umbilical service process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "multi service transmission process"@en,
+        "processo de transmissão de múltiplos serviços"@pt-br .
 
 copi:COPI_0000598 a owl:Class ;
-    rdfs:label "pipeline pig (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "pipeline pig (deprecated)"@en,
+        "pig de pipeline (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "pipeline pig"@en,
+        "pig de pipeline"@pt-br .
 
 copi:COPI_0000601 a owl:Class ;
-    rdfs:label "position limit detection process (deprecated)"@en ;
+    rdfs:label "position limit detection process (deprecated)"@en,
+        "processo de detecção de limite de posição (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001326 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'object travel prevention process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "position limit detection process"@en,
+        "processo de detecção de limite de posição"@pt-br .
 
 copi:COPI_0000604 a owl:Class ;
-    rdfs:label "power transmission process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "power transmission process (deprecated)"@en,
+        "processo de transmissão de potência (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000192 (power transmission function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "power transmission process"@en,
+        "processo de transmissão de potência"@pt-br .
 
 copi:COPI_0000605 a owl:Class ;
-    rdfs:label "pressure containment process (deprecated)"@en ;
+    rdfs:label "pressure containment process (deprecated)"@en,
+        "processo de contenção de pressão (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001449 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'storing process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "pressure containment process"@en,
+        "processo de contenção de pressão"@pt-br .
 
 copi:COPI_0000606 a owl:Class ;
-    rdfs:label "pressure indicating and transmission function (deprecated)"@en ;
+    rdfs:label "pressure indicating and transmission function (deprecated)"@en,
+        "função de indicação e transmissão de pressão (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001368 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'pressure indicating function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "pressure indicating and transmission function"@en,
+        "função de indicação e transmissão de pressão"@pt-br .
 
 copi:COPI_0000607 a owl:Class ;
-    rdfs:label "pressure indicating and transmission process (deprecated)"@en ;
+    rdfs:label "pressure indicating and transmission process (deprecated)"@en,
+        "processo de indicação e transmissão de pressão (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001369 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'pressure indicating process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "pressure indicating and transmission process"@en,
+        "processo de indicação e transmissão de pressão"@pt-br .
 
 copi:COPI_0000612 a owl:Class ;
-    rdfs:label "pressure sensor (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "pressure sensor (deprecated)"@en,
+        "sensor de pressão (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "pressure sensor"@en,
+        "sensor de pressão"@pt-br .
 
 copi:COPI_0000613 a owl:Class ;
-    rdfs:label "pressure signal transmission process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "pressure signal transmission process (deprecated)"@en,
+        "processo de transmissão de sinal de pressão (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. No function of the release is realized in it."@en ;
+    owl:deprecated true ;
+    skos:altLabel "pressure signal transmission process"@en,
+        "processo de transmissão de sinal de pressão"@pt-br .
 
 copi:COPI_0000614 a owl:Class ;
-    rdfs:label "pressure transmission process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "pressure transmission process (deprecated)"@en,
+        "processo de transmissão de pressão (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. No function of the release is realized in it."@en ;
+    owl:deprecated true ;
+    skos:altLabel "pressure transmission process"@en,
+        "processo de transmissão de pressão"@pt-br .
 
 copi:COPI_0000615 a owl:Class ;
-    rdfs:label "pump chamber (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "pump chamber (deprecated)"@en,
+        "câmara de bomba (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "pump chamber"@en,
+        "câmara de bomba"@pt-br .
 
 copi:COPI_0000619 a owl:Class ;
-    rdfs:label "reactive heating function (deprecated)"@en ;
+    rdfs:label "reactive heating function (deprecated)"@en,
+        "função de aquecimento reativo (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000190 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'heating function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "reactive heating function"@en,
+        "função de aquecimento reativo"@pt-br .
 
 copi:COPI_0000620 a owl:Class ;
-    rdfs:label "reactive heating process (deprecated)"@en ;
+    rdfs:label "reactive heating process (deprecated)"@en,
+        "processo de aquecimento reativo (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000548 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'heating process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "reactive heating process"@en,
+        "processo de aquecimento reativo"@pt-br .
 
 copi:COPI_0000624 a owl:Class ;
-    rdfs:label "rotating vanes (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "rotating vanes (deprecated)"@en,
+        "palhetas rotativo (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "rotating vanes"@en,
+        "palhetas rotativo"@pt-br .
 
 copi:COPI_0000625 a owl:Class ;
-    rdfs:label "rotational energy transfer function (deprecated)"@en ;
+    rdfs:label "rotational energy transfer function (deprecated)"@en,
+        "função de transferência de energia rotacional (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001079 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'rotating function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "rotational energy transfer function"@en,
+        "função de transferência de energia rotacional"@pt-br .
 
 copi:COPI_0000626 a owl:Class ;
-    rdfs:label "rotational energy transfer process (deprecated)"@en ;
+    rdfs:label "rotational energy transfer process (deprecated)"@en,
+        "processo de transferência de energia rotacional (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001412 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'rotating process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "rotational energy transfer process"@en,
+        "processo de transferência de energia rotacional"@pt-br .
 
 copi:COPI_0000630 a owl:Class ;
-    rdfs:label "sealing function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "sealing function (deprecated)"@en,
+        "função de vedação (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. Its former bearers bear now: FluidPassagePreventionFunction ×1; (row merged into another class) ×1; StoppingFunction ×1."@en ;
+    owl:deprecated true ;
+    skos:altLabel "sealing function"@en,
+        "função de vedação"@pt-br .
 
 copi:COPI_0000631 a owl:Class ;
-    rdfs:label "sealing process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "sealing process (deprecated)"@en,
+        "processo de vedação (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000630 (sealing function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "sealing process"@en,
+        "processo de vedação"@pt-br .
 
 copi:COPI_0000634 a owl:Class ;
-    rdfs:label "separate vapour space (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "separate vapour space (deprecated)"@en,
+        "espaço separado de vapor (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "separate vapour space"@en,
+        "espaço separado de vapor"@pt-br .
 
 copi:COPI_0000635 a owl:Class ;
-    rdfs:label "separation process (deprecated)"@en ;
+    rdfs:label "separation process (deprecated)"@en,
+        "processo de separação (termo obsoleto)"@pt-br ;
     dcterms:isReplacedBy copi:COPI_0001425 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'separating process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "separation process"@en,
+        "processo de separação"@pt-br .
 
 copi:COPI_0000636 a owl:Class ;
-    rdfs:label "shaking function (deprecated)"@en ;
+    rdfs:label "shaking function (deprecated)"@en,
+        "função de agitação mecânica (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000924 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'drilled solids removal function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "shaking function"@en,
+        "função de agitação mecânica"@pt-br .
 
 copi:COPI_0000637 a owl:Class ;
-    rdfs:label "shaking process (deprecated)"@en ;
+    rdfs:label "shaking process (deprecated)"@en,
+        "processo de agitação mecânica (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000925 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'drilled solids removal process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "shaking process"@en,
+        "processo de agitação mecânica"@pt-br .
 
 copi:COPI_0000638 a owl:Class ;
-    rdfs:label "shearing blade (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "shearing blade (deprecated)"@en,
+        "lâmina de cisalhamento (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "shearing blade"@en,
+        "lâmina de cisalhamento"@pt-br .
 
 copi:COPI_0000639 a owl:Class ;
-    rdfs:label "side outlet (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "side outlet (deprecated)"@en,
+        "saída lateral (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "side outlet"@en,
+        "saída lateral"@pt-br .
 
 copi:COPI_0000640 a owl:Class ;
-    rdfs:label "signal relay function (deprecated)"@en ;
+    rdfs:label "signal relay function (deprecated)"@en,
+        "função de retransmissão de sinal (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000855 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'circuit opening and closing function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "signal relay function"@en,
+        "função de retransmissão de sinal"@pt-br .
 
 copi:COPI_0000641 a owl:Class ;
-    rdfs:label "signal relay process (deprecated)"@en ;
+    rdfs:label "signal relay process (deprecated)"@en,
+        "processo de retransmissão de sinal (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000856 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'circuit opening and closing process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "signal relay process"@en,
+        "processo de retransmissão de sinal"@pt-br .
 
 copi:COPI_0000648 a owl:Class ;
-    rdfs:label "stationary machine component function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "stationary machine component function (deprecated)"@en,
+        "função de componente estacionário de máquina (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. The bearer no longer has a function of its own."@en ;
+    owl:deprecated true ;
+    skos:altLabel "stationary machine component function"@en,
+        "função de componente estacionário de máquina"@pt-br .
 
 copi:COPI_0000649 a owl:Class ;
-    rdfs:label "stationary machine component process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "stationary machine component process (deprecated)"@en,
+        "processo de componente estacionário de máquina (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000648 (stationary machine component function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "stationary machine component process"@en,
+        "processo de componente estacionário de máquina"@pt-br .
 
 copi:COPI_0000651 a owl:Class ;
-    rdfs:label "storage process (deprecated)"@en ;
+    rdfs:label "storage process (deprecated)"@en,
+        "processo de armazenamento (termo obsoleto)"@pt-br ;
     dcterms:isReplacedBy copi:COPI_0001449 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). Replaced by 'storing process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "storage process"@en,
+        "processo de armazenamento"@pt-br .
 
 copi:COPI_0000652 a owl:Class ;
-    rdfs:label "structural support function (deprecated)"@en ;
+    rdfs:label "structural support function (deprecated)"@en,
+        "função de suporte estrutural (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000873 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'construction use function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "structural support function"@en,
+        "função de suporte estrutural"@pt-br .
 
 copi:COPI_0000653 a owl:Class ;
-    rdfs:label "structural support process (deprecated)"@en ;
+    rdfs:label "structural support process (deprecated)"@en,
+        "processo de suporte estrutural (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000874 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'construction use process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "structural support process"@en,
+        "processo de suporte estrutural"@pt-br .
 
 copi:COPI_0000657 a owl:Class ;
-    rdfs:label "subsurface safety process (deprecated)"@en ;
+    rdfs:label "subsurface safety process (deprecated)"@en,
+        "processo de segurança subsuperficial (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001299 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'magnitude control process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "subsurface safety process"@en,
+        "processo de segurança subsuperficial"@pt-br .
 
 copi:COPI_0000658 a owl:Class ;
-    rdfs:label "suction port (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "suction port (deprecated)"@en,
+        "porta de sucção (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "suction port"@en,
+        "porta de sucção"@pt-br .
 
 copi:COPI_0000660 a owl:Class ;
-    rdfs:label "supporting process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
+    rdfs:label "supporting process (deprecated)"@en,
+        "processo de suporte (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000659 (support function) points to positioning function, which has 0 processes of its own."@en ;
     owl:deprecated true ;
-    skos:altLabel "processo de suporte"@pt-br .
+    skos:altLabel "supporting process"@en,
+        "processo de suporte"@pt-br .
 
 copi:COPI_0000667 a owl:Class ;
-    rdfs:label "temperature sensor protection process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "temperature sensor protection process (deprecated)"@en,
+        "processo de proteção de sensor de temperatura (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000201 (temperature sensor protection function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "temperature sensor protection process"@en,
+        "processo de proteção de sensor de temperatura"@pt-br .
 
 copi:COPI_0000668 a owl:Class ;
-    rdfs:label "thermal expansion accommodation function (deprecated)"@en ;
+    rdfs:label "thermal expansion accommodation function (deprecated)"@en,
+        "função de acomodação de expansão térmica (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001081 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'joining function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "thermal expansion accommodation function"@en,
+        "função de acomodação de expansão térmica"@pt-br .
 
 copi:COPI_0000669 a owl:Class ;
-    rdfs:label "thermal expansion accommodation process (deprecated)"@en ;
+    rdfs:label "thermal expansion accommodation process (deprecated)"@en,
+        "processo de acomodação de expansão térmica (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001271 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'joining process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "thermal expansion accommodation process"@en,
+        "processo de acomodação de expansão térmica"@pt-br .
 
 copi:COPI_0000674 a owl:Class ;
-    rdfs:label "tubing string (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "tubing string (deprecated)"@en,
+        "coluna de coluna de produção (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "tubing string"@en,
+        "coluna de coluna de produção"@pt-br .
 
 copi:COPI_0000675 a owl:Class ;
-    rdfs:label "tubing support and connection function (deprecated)"@en ;
+    rdfs:label "tubing support and connection function (deprecated)"@en,
+        "função de suporte e conexão de coluna de produção (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001481 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'tubing hanger support function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "tubing support and connection function"@en,
+        "função de suporte e conexão de coluna de produção"@pt-br .
 
 copi:COPI_0000676 a owl:Class ;
-    rdfs:label "tubing support and connection process (deprecated)"@en ;
+    rdfs:label "tubing support and connection process (deprecated)"@en,
+        "processo de suporte e conexão de coluna de produção (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001482 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'tubing hanger support process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "tubing support and connection process"@en,
+        "processo de suporte e conexão de coluna de produção"@pt-br .
 
 copi:COPI_0000684 a owl:Class ;
-    rdfs:label "vacuum reference chamber (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "vacuum reference chamber (deprecated)"@en,
+        "câmara de vácuo de referência (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "vacuum reference chamber"@en,
+        "câmara de vácuo de referência"@pt-br .
 
 copi:COPI_0000685 a owl:Class ;
-    rdfs:label "vibration measurement and transmission process (deprecated)"@en ;
+    rdfs:label "vibration measurement and transmission process (deprecated)"@en,
+        "processo de medição e transmissão de vibração (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001478 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'transmitting process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "vibration measurement and transmission process"@en,
+        "processo de medição e transmissão de vibração"@pt-br .
 
 copi:COPI_0000690 a owl:Class ;
-    rdfs:label "waste gas burning process (deprecated)"@en ;
+    rdfs:label "waste gas burning process (deprecated)"@en,
+        "processo de queima de gás residual (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000434 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'combustion process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "waste gas burning process"@en,
+        "processo de queima de gás residual"@pt-br .
 
 copi:COPI_0000691 a owl:Class ;
-    rdfs:label "waste gas disposal function (deprecated)"@en ;
+    rdfs:label "waste gas disposal function (deprecated)"@en,
+        "função de descarte de gás residual (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000433 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'combustion function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "waste gas disposal function"@en,
+        "função de descarte de gás residual"@pt-br .
 
 copi:COPI_0000692 a owl:Class ;
-    rdfs:label "waste gas disposal process (deprecated)"@en ;
+    rdfs:label "waste gas disposal process (deprecated)"@en,
+        "processo de descarte de gás residual (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000434 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'combustion process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "waste gas disposal process"@en,
+        "processo de descarte de gás residual"@pt-br .
 
 copi:COPI_0000693 a owl:Class ;
-    rdfs:label "well fluid control function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "well fluid control function (deprecated)"@en,
+        "função de controle de fluido de poço (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. The bearer no longer has a function of its own."@en ;
+    owl:deprecated true ;
+    skos:altLabel "well fluid control function"@en,
+        "função de controle de fluido de poço"@pt-br .
 
 copi:COPI_0000694 a owl:Class ;
-    rdfs:label "well fluid control process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "well fluid control process (deprecated)"@en,
+        "processo de controle de fluido de poço (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000693 (well fluid control function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "well fluid control process"@en,
+        "processo de controle de fluido de poço"@pt-br .
 
 copi:COPI_0000695 a owl:Class ;
-    rdfs:label "well surface control function (deprecated)"@en ;
+    rdfs:label "well surface control function (deprecated)"@en,
+        "função de controle de superfície do poço (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000999 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'flow control equipment mounting function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "well surface control function"@en,
+        "função de controle de superfície do poço"@pt-br .
 
 copi:COPI_0000696 a owl:Class ;
-    rdfs:label "well surface control process (deprecated)"@en ;
+    rdfs:label "well surface control process (deprecated)"@en,
+        "processo de controle de superfície do poço (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001200 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'flow control equipment mounting process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "well surface control process"@en,
+        "processo de controle de superfície do poço"@pt-br .
 
 copi:COPI_0000697 a owl:Class ;
-    rdfs:label "wellhead spool (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "wellhead spool (deprecated)"@en,
+        "spool de cabeçal de poço (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "wellhead spool"@en,
+        "spool de cabeçal de poço"@pt-br .
 
 copi:COPI_0000698 a owl:Class ;
-    rdfs:label "wireline logging function (deprecated)"@en ;
+    rdfs:label "wireline logging function (deprecated)"@en,
+        "função de perfilagem por wireline (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001510 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'wellbore condition data transmitting function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "wireline logging function"@en,
+        "função de perfilagem por wireline"@pt-br .
 
 copi:COPI_0000699 a owl:Class ;
-    rdfs:label "wireline logging process (deprecated)"@en ;
+    rdfs:label "wireline logging process (deprecated)"@en,
+        "processo de perfilagem por wireline (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001511 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'wellbore condition data transmitting process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "wireline logging process"@en,
+        "processo de perfilagem por wireline"@pt-br .
 
 copi:COPI_0000700 a owl:Class ;
-    rdfs:label "cable bundle (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "cable bundle (deprecated)"@en,
+        "feixe de cabo (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "cable bundle"@en,
+        "feixe de cabo"@pt-br .
 
 copi:COPI_0000701 a owl:Class ;
-    rdfs:label "surface sealing process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "surface sealing process (deprecated)"@en,
+        "processo de vedação por superfície (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000630 (sealing function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "surface sealing process"@en,
+        "processo de vedação por superfície"@pt-br .
 
 copi:COPI_0000702 a owl:Class ;
-    rdfs:label "extended surface heat transfer function (deprecated)"@en ;
+    rdfs:label "extended surface heat transfer function (deprecated)"@en,
+        "função de transferência de calor por superfície estendida (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001076 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'transporting function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "extended surface heat transfer function"@en,
+        "função de transferência de calor por superfície estendida"@pt-br .
 
 copi:COPI_0000703 a owl:Class ;
-    rdfs:label "extended surface heat transfer process (deprecated)"@en ;
+    rdfs:label "extended surface heat transfer process (deprecated)"@en,
+        "processo de transferência de calor por superfície estendida (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001480 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'transporting process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "extended surface heat transfer process"@en,
+        "processo de transferência de calor por superfície estendida"@pt-br .
 
 copi:COPI_0000713 a owl:Class ;
-    rdfs:label "property measurement process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "property measurement process (deprecated)"@en,
+        "processo de medição de propriedade (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000712 (property measurement function) is alive and has 0 processes now."@en ;
+    owl:deprecated true ;
+    skos:altLabel "property measurement process"@en,
+        "processo de medição de propriedade"@pt-br .
 
 copi:COPI_0000718 a owl:Class ;
-    rdfs:label "selective permeability function (deprecated)"@en ;
+    rdfs:label "selective permeability function (deprecated)"@en,
+        "função de permeabilidade seletiva (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001021 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'separating function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "selective permeability function"@en,
+        "função de permeabilidade seletiva"@pt-br .
 
 copi:COPI_0000743 a owl:Class ;
-    rdfs:label "bimetallic coil (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "bimetallic coil (deprecated)"@en,
+        "espiral bimetálica (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "bimetallic coil"@en,
+        "espiral bimetálica"@pt-br .
 
 copi:COPI_0000747 a owl:Class ;
-    rdfs:label "carrier gas cylinder (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "carrier gas cylinder (deprecated)"@en,
+        "cilindro de portador de gás (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. A class of the release that no row of the corpus mentions any more."@en ;
+    owl:deprecated true ;
+    skos:altLabel "carrier gas cylinder"@en,
+        "cilindro de portador de gás"@pt-br .
 
 copi:COPI_0000763 a owl:Class ;
-    rdfs:label "pipe end closure function (deprecated)"@en ;
+    rdfs:label "pipe end closure function (deprecated)"@en,
+        "função de fechamento de extremidade de tubo (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001032 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'stopping function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "pipe end closure function"@en,
+        "função de fechamento de extremidade de tubo"@pt-br .
 
 copi:COPI_0000764 a owl:Class ;
-    rdfs:label "pipe end closure process (deprecated)"@en ;
+    rdfs:label "pipe end closure process (deprecated)"@en,
+        "processo de fechamento de extremidade de tubo (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001448 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'stopping process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "pipe end closure process"@en,
+        "processo de fechamento de extremidade de tubo"@pt-br .
 
 copi:COPI_0000774 a owl:Class ;
-    rdfs:label "rapid actuation function (deprecated)"@en ;
+    rdfs:label "rapid actuation function (deprecated)"@en,
+        "função de atuação rápida (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001030 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'regulating function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "rapid actuation function"@en,
+        "função de atuação rápida"@pt-br .
 
 copi:COPI_0000775 a owl:Class ;
-    rdfs:label "rapid actuation process (deprecated)"@en ;
+    rdfs:label "rapid actuation process (deprecated)"@en,
+        "processo de atuação rápida (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001404 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'regulating process'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "rapid actuation process"@en,
+        "processo de atuação rápida"@pt-br .
 
 copi:COPI_0000791 a owl:Class ;
-    rdfs:label "electromagnetic field generation function (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "electromagnetic field generation function (deprecated)"@en,
+        "função de geração de campo eletromagnético (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. The bearer no longer has a function of its own."@en ;
+    owl:deprecated true ;
+    skos:altLabel "electromagnetic field generation function"@en,
+        "função de geração de campo eletromagnético"@pt-br .
 
 copi:COPI_0000792 a owl:Class ;
-    rdfs:label "electromagnetic field generation process (deprecated)"@en ;
-    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor."@en ;
-    owl:deprecated true .
+    rdfs:label "electromagnetic field generation process (deprecated)"@en,
+        "processo de geração de campo eletromagnético (termo obsoleto)"@pt-br ;
+    rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No successor. COPI_0000791 (electromagnetic field generation function) is obsolete with no pointer."@en ;
+    owl:deprecated true ;
+    skos:altLabel "electromagnetic field generation process"@en,
+        "processo de geração de campo eletromagnético"@pt-br .
 
 copi:COPI_0000799 a owl:Class ;
-    rdfs:label "sample cooling function (deprecated)"@en ;
+    rdfs:label "sample cooling function (deprecated)"@en,
+        "função de resfriamento de amostra (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0001055 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'heat transfer function'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "sample cooling function"@en,
+        "função de resfriamento de amostra"@pt-br .
 
 copi:COPI_0000800 a owl:Class ;
-    rdfs:label "sample cooling process (deprecated)"@en ;
+    rdfs:label "sample cooling process (deprecated)"@en,
+        "processo de resfriamento de amostra (termo obsoleto)"@pt-br ;
     oboInOwl:consider copi:COPI_0000004 ;
     rdfs:comment "Obsolete since this version (a class of release v2026-10-03). No exact successor; consider 'heat transfer'."@en ;
-    owl:deprecated true .
+    owl:deprecated true ;
+    skos:altLabel "sample cooling process"@en,
+        "processo de resfriamento de amostra"@pt-br .
 
 copi:copi-obsolete a owl:Ontology ;
     dcterms:description "Classes of COPI release v2026-10-03 that the corpus of copi-core v2 no longer has. Each one is kept on its IRI as an owl:deprecated class, with dcterms:isReplacedBy when another class replaces it exactly, oboInOwl:consider when there is a class to look at that is not an exact substitute, and no pointer otherwise. Generated (scripts/gen_obsolete_component.py) from the list COPIeditor prepares out of the author's function identity table; never edited by hand. The rdfs:comment of each class says only since when it is obsolete and what its successor is."@en ;

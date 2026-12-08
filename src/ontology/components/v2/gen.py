@@ -113,8 +113,70 @@ with open(CORR_FILE, encoding="utf-8") as _fh:
         CORR[_path] = [x.strip().lower() for x in _r["correspondents"].split(",") if x.strip()]
 CORR_USED = set()
 
+# P3.3 (author's decision of 2026-12-07): in pt-br, the verb classes take the infinitive of the verb, "função de
+# separar", not "função de separação". Only the rdfs:label@pt-br changes (cls() reads this table); the tuples below
+# keep the noun form, which the semi-formal pt-br texts quote. Table: COPIeditor
+# recovery/candidate-corrections-2026-12-07/round2/step3/3d-fb-function-labels-pt.tsv.
+PT_INFINITIVE = {
+ "copi:COPI_0001013": "função de ramificar",  # função de ramificação
+ "copi:COPI_0001022": "função de distribuir",  # função de distribuição
+ "copi:COPI_0001021": "função de separar",  # função de separação
+ "copi:COPI_0001073": "função de dividir",  # função de divisão
+ "copi:COPI_0001074": "função de extrair",  # função de extração
+ "copi:COPI_0001075": "função de remover",  # função de remoção
+ "copi:COPI_0001014": "função de canalizar",  # função de canalização
+ "copi:COPI_0001024": "função de exportar",  # função de exportação
+ "copi:COPI_0001026": "função de guiar",  # função de guia
+ "copi:COPI_0001080": "função de permitir grau de liberdade",  # função de permissão de grau de liberdade
+ "copi:COPI_0001079": "função de rotacionar",  # função de rotação
+ "copi:COPI_0001078": "função de transladar",  # função de translação
+ "copi:COPI_0001023": "função de importar",  # função de importação
+ "copi:COPI_0001025": "função de transferir",  # função de transferência
+ "copi:COPI_0001077": "função de transmitir",  # função de transmissão
+ "copi:COPI_0001076": "função de transportar",  # função de transporte
+ "copi:COPI_0001015": "função de conectar",  # função de conexão
+ "copi:COPI_0001027": "função de acoplar",  # função de acoplamento
+ "copi:COPI_0001081": "função de unir",  # função de união
+ "copi:COPI_0001082": "função de ligar",  # função de ligação
+ "copi:COPI_0001028": "função de misturar",  # função de mistura
+ "copi:COPI_0001016": "função de controlar magnitude",  # função de controle de magnitude
+ "copi:COPI_0001029": "função de atuar",  # função de atuação
+ "copi:COPI_0001031": "função de mudar",  # função de mudança
+ "copi:COPI_0001088": "função de condicionar",  # função de condicionamento
+ "copi:COPI_0001086": "função de decrementar",  # função de decremento
+ "copi:COPI_0001085": "função de incrementar",  # função de incremento
+ "copi:COPI_0001087": "função de conformar",  # função de conformação
+ "copi:COPI_0001030": "função de regular",  # função de regulação
+ "copi:COPI_0001084": "função de diminuir",  # função de diminuição
+ "copi:COPI_0001083": "função de aumentar",  # função de aumento
+ "copi:COPI_0001032": "função de interromper",  # função de interrupção
+ "copi:COPI_0001090": "função de inibir",  # função de inibição
+ "copi:COPI_0001089": "função de impedir",  # função de impedimento
+ "copi:COPI_0001017": "função de converter",  # função de conversão
+ "copi:COPI_0001018": "função de prover",  # função de provisão
+ "copi:COPI_0001033": "função de armazenar",  # função de armazenamento
+ "copi:COPI_0001092": "função de coletar",  # função de coleta
+ "copi:COPI_0001091": "função de conter",  # função de contenção
+ "copi:COPI_0001034": "função de suprir",  # função de suprimento
+ "copi:COPI_0001019": "função de sinalizar",  # função de sinalização
+ "copi:COPI_0001036": "função de indicar",  # função de indicação
+ "copi:COPI_0001096": "função de exibir",  # função de exibição
+ "copi:COPI_0001095": "função de rastrear",  # função de rastreamento
+ "copi:COPI_0001037": "função de processar sinal",  # função de processamento de sinal
+ "copi:COPI_0001035": "função de sensoriar",  # função de sensoriamento
+ "copi:COPI_0001093": "função de detectar",  # função de detecção
+ "copi:COPI_0001094": "função de medir",  # função de medição
+ "copi:COPI_0001020": "função de suportar",  # função de suporte
+ "copi:COPI_0001040": "função de posicionar",  # função de posicionamento
+ "copi:COPI_0001039": "função de fixar",  # função de fixação
+ "copi:COPI_0001038": "função de estabilizar",  # função de estabilização
+}
+PT_INFINITIVE_USED = set()
+
 def cls(key, en, pt, supers=(), equiv=None, nld=None, sfd=None, note=None, adapted=None, primitive=True, source="ODR-024", close=None, related=None, extra=(), fb=None):
     iri = ids.get(key) or nid(key)
+    if iri in PT_INFINITIVE:
+        PT_INFINITIVE_USED.add(iri); pt = PT_INFINITIVE[iri]
     w(f"{iri} a owl:Class ;")
     w(f'    rdfs:label "{esc(en)}"@en , "{esc(pt)}"@pt-br ;')
     for s in supers: w(f"    rdfs:subClassOf {s} ;")
@@ -480,6 +542,7 @@ for iri,path in [(PORTION_GAS,"Flow/Material/Gas"),(PORTION_LIQ,"Flow/Material/L
 w()
 
 assert CORR_USED == set(CORR), sorted(set(CORR) - CORR_USED)      # every row of Table 5 found its class
+assert PT_INFINITIVE_USED == set(PT_INFINITIVE), sorted(set(PT_INFINITIVE) - PT_INFINITIVE_USED)
 print("\n".join(OUT))
 import sys
 if MISSING:

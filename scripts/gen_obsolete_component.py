@@ -3,7 +3,7 @@
 Writes src/ontology/components/copi-obsolete.ttl from the list COPIeditor prepares, and checks
 that no IRI of a release is missing from the candidate.
 
-    python3 scripts/gen_obsolete_component.py <prepared ttl of COPIeditor> [<release tag>] [<labels csv>]
+    python3 scripts/gen_obsolete_component.py <prepared ttl of COPIeditor> [<release tag>] [<labels csv>] [<reasons csv>]
 
 <prepared ttl>: eval/round-odr027-2026-12-01/recovery/obsolescence/copi-obsolete.prepared.ttl
 (obsolescence_module.py): one owl:deprecated class per IRI of the release that the export no
@@ -13,9 +13,15 @@ author's table, which stays in COPIeditor) by a neutral public text, and then co
 and copi-enriched at <release tag> (default v2026-10-03) must be a subject in the components of
 this checkout. Exit code 1 when one is missing.
 
-<labels csv> (optional): COPIeditor enrichment/ontologies/copi-context/release-labels-moved.csv. A label a class
-of the release had and that went to another IRI comes back to its IRI as skos:altLabel, in the same language
-(author's decision of 2026-12-07, items B2 and B3 of the audit of the candidate); only for the classes of this module.
+<labels csv> (optional): COPIeditor enrichment/ontologies/copi-context/release-labels.csv, every rdfs:label of
+the live classes of release v2026-10-11 (iri, lang, label). Author's decisions of 2026-12-07 (round 2, items 3b and
+3c), only for the classes of this module: the class gets as rdfs:label@pt-br its pt-br label of the release followed
+by " (termo obsoleto)"; and every label of the release that is not an rdfs:label of the class comes back to it as
+skos:altLabel, in the same language.
+
+<reasons csv> (optional): COPIeditor eval/round-odr027-2026-12-01/recovery/obsolescence/obsolete-iris.csv. For a
+class with no successor (pointer "none"), the reason of the author's table is written, as it is, after "No
+successor." in the comment (author's decision of 2026-12-07, round 2, item 3f, P3.4).
 """
 import csv
 import io
@@ -49,6 +55,10 @@ def label_of(u):
     return labs[0]
 
 
+reasons = {}
+if len(sys.argv) > 4:
+    reasons = {r["iri"]: r["reason"].strip() for r in csv.DictReader(open(sys.argv[4], encoding="utf-8"))
+               if r["pointer"] == "none" and r["reason"].strip()}
 for s in sorted(set(g.subjects(OWL.deprecated, None))):
     for c in list(g.objects(s, RDFS.comment)):
         g.remove((s, RDFS.comment, c))
@@ -58,13 +68,18 @@ for s in sorted(set(g.subjects(OWL.deprecated, None))):
     elif consider:
         tail = "No exact successor; consider " + ", ".join(f"'{label_of(t)}'" for t in consider) + "."
     else:
-        tail = "No successor."
+        tail = "No successor." + (f" {reasons[str(s)[len(NS):]]}" if str(s)[len(NS):] in reasons else "")
     g.add((s, RDFS.comment, Literal(f"Obsolete since this version (a class of release {tag}). {tail}", lang="en")))
 if len(sys.argv) > 3:
-    for r in csv.DictReader(open(sys.argv[3], encoding="utf-8")):
+    labels = [r for r in csv.DictReader(open(sys.argv[3], encoding="utf-8")) if (URIRef(NS + r["iri"]), OWL.deprecated, None) in g]
+    for r in labels:                                   # 3b: the pt-br label of the release, marked obsolete
         s = URIRef(NS + r["iri"])
-        if (s, OWL.deprecated, None) in g:
-            g.add((s, SKOS.altLabel, Literal(r["label"], lang=r["lang"])))
+        if r["lang"] == "pt-br" and not any(getattr(o, "language", None) == "pt-br" for o in g.objects(s, RDFS.label)):
+            g.add((s, RDFS.label, Literal(r["label"] + " (termo obsoleto)", lang="pt-br")))
+    for r in labels:                                   # 3c: every label of the release that is not a label now
+        s, lit = URIRef(NS + r["iri"]), Literal(r["label"], lang=r["lang"] or None)
+        if (s, RDFS.label, lit) not in g:
+            g.add((s, SKOS.altLabel, lit))
 g.add((onto, RDF.type, OWL.Ontology))
 g.add((onto, DCTERMS.title, Literal("COPI — obsolete classes", lang="en")))
 g.add((onto, DCTERMS.description, Literal(
@@ -108,4 +123,10 @@ twice = sorted(str(s)[len(NS):] for s in g.subjects(OWL.deprecated, None) if (s,
 print(f"release {tag}: {len(R)} COPI IRIs | present in this checkout: {len(R & N)} | missing: {len(R - N)}")
 print(f"deprecated: {dep} (of the release: {len(deprecated & R)}) | with isReplacedBy: {rep} | with consider: {con} | with no pointer: {dep - rep - con}")
 print(f"pointer targets missing or deprecated: {bad_targets} | deprecated here and declared in the export too: {twice}")
+if len(sys.argv) > 3:
+    print(f"labels: pt-br marked obsolete: {sum(1 for _, o in g.subject_objects(RDFS.label) if getattr(o, 'language', None) == 'pt-br')} "
+          f"| skos:altLabel: {len(list(g.triples((None, SKOS.altLabel, None))))}")
+if len(sys.argv) > 4:
+    print(f"reasons written on classes with no successor: {sum(1 for x in deprecated if str(x)[len(NS):] in reasons)} "
+          f"| reasons of the table for classes not in this module: {sorted(k for k in reasons if URIRef(NS + k) not in deprecated)}")
 sys.exit(1 if R - N or bad_targets or twice else 0)
