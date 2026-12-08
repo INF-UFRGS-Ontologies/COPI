@@ -100,6 +100,19 @@ points to the process of that class.
 - **Examples.** The functional-location codes and tags of the examples changed
   (`1000.U100.A.01.001`, three-digit tags).
 
+## Known limits
+
+- **Functional participation is not inferred at the level of classes.** The chain of COPI_0000002
+  'functionally participates in' is `hasFunction ∘ realized in`; the export writes the function of an
+  equipment class with `bearer of` (IOF has `hasFunction ⊑ bearer of`, not the converse), so no class
+  of the corpus comes under a class defined by functional participation. An individual with an
+  asserted `hasFunction` does. Guard 11 tests the chain on a probe class of the test module.
+  (A participação funcional não é inferida no nível das classes, porque o export escreve a função com
+  bearer of. Author's decision of 2026-12-08: the chain stays on `hasFunction`. No query or mapping of
+  the tep3 dataset or of the comparison uses COPI_0000002 or COPI_0000805.)
+- **The operations by primary verb (COPI_0001060 to COPI_0001067) are not under 'operation'
+  (COPI_0000001)** (author's decision of 2026-12-08).
+
 ## Before a public release
 
 - The author's review of the open items of the round (114 lines in COPIeditor's
