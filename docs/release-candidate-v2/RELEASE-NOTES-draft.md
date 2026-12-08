@@ -54,6 +54,21 @@ points to the process of that class.
   were direct subclasses of `iof:DesignedFunction` are now under a Functional Basis class, and
   their processes under the corresponding process; equipment classes follow the genus read from
   the source definitions.
+- **Classes that now fall under `iof:Assembly`.** `iof:Assembly`, asserted in the release on the
+  equipment classes, is kept as an additional parent (ODR-013) where the reading of the genus had
+  dropped it. Through the genus chains of the candidate, 26 more classes now fall under it: two of
+  the release, COPI_0000152 'strainer' and COPI_0000336 'pump shaft', and 24 new IRIs:
+  COPI_0000850 'centrifugal separator', COPI_0000863 'combustion engine', COPI_0000881 'controlled
+  actuator', COPI_0000889 'crankshaft', COPI_0000890 'cyclone', COPI_0000893 'cylindrical vessel',
+  COPI_0000920 'distillation separator', COPI_0000932 'dynamic mixer', COPI_0000997 'flash
+  separator', COPI_0001207 'fluid filter', COPI_0001217 'fluid separator', COPI_0001234 'gas
+  filter', COPI_0001264 'indicator housing', COPI_0001265 'indirect contact heat exchanger',
+  COPI_0001268 'instrument housing', COPI_0001270 'internal combustion engine', COPI_0001324 'non
+  tubular heat exchanger', COPI_0001349 'piston engine', COPI_0001383 'process column',
+  COPI_0001398 'reboiler', COPI_0001402 'reciprocating piston engine', COPI_0001460 'temperature
+  indicator housing', COPI_0001485 'tubular heat exchanger', COPI_0001502 'volute casing'. One more
+  class of the release, COPI_0000744 'blanking cap pipe union', falls under it because the
+  candidate reads its genus as `iof:Assembly`.
 - **`signal transmission process`** (COPI_0000035) and its subclasses are `bfo:process`, no longer
   planned processes (ODR-024).
 - **Two function classes moved to the current core.** COPI_0000068 'heat transfer function' and
