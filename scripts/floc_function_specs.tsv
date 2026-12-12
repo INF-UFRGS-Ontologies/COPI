@@ -16,7 +16,7 @@
 COPI_0001021	separating function	module tests: competency-query dataset (test/floc/cq/data.ttl); tep3 dataset: required by stripping column positions (E050), replaces the obsolete COPI_0000195
 COPI_0001033	storing function	module tests: required-function scenario (test/floc/t3-required-function.ttl)
 COPI_0001035	sensing function	module tests: competency-query dataset (test/floc/cq/data.ttl)
-COPI_0000025	material storing function	tep3 dataset: required by reactor positions (catalogue code E010)
+COPI_0000025	material storing function	tep3 dataset: required by no position since the reactor positions (E010) require the chemical reaction function COPI_0001058; kept so that COPI_0010025 stays in the candidate
 COPI_0000027	process-controlled flow function	tep3 dataset: required by control valve positions (V010)
 COPI_0000067	compression function	tep3 dataset: required by compressor positions (E040)
 COPI_0000070	temperature sensing function	tep3 dataset: required by temperature transmitter and indicator positions (I010, I080)
@@ -34,3 +34,4 @@ COPI_0000537	fluid transport function	tep3 dataset: required by pump positions (
 COPI_0000546	gravity separation function	tep3 dataset: required by gravity separator positions (E030)
 COPI_0000712	property measurement function	tep3 dataset: required by power transmitter positions (I050)
 COPI_0001055	heat transfer function	tep3 dataset: required by heat exchanger positions (E020); replaces the deprecated COPI_0000068
+COPI_0001058	chemical reaction function	tep3 dataset: required by reactor positions (E010), replaces COPI_0000025 (material storing function), which a reactor does not bear as its primary function
